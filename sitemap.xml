@@ -141,6 +141,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://distancecalculator-theta.vercel.app/blog/road-trip-essentials-for-families.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://distancecalculator-theta.vercel.app/blog/how-to-plan-a-road-trip.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
 
   <!-- Trust, Methodology & Legal Pages -->
   <url>
