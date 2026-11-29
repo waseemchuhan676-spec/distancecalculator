@@ -35,6 +35,15 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.25;margin:0 0 14px;color:#0b1f33
 .content h3{font-size:19px;margin:24px 0 10px;color:#1e293b}
 .callout{background:#eff6ff;border-left:4px solid var(--blue);border-radius:8px;padding:18px 20px;margin:20px 0;font-size:15.5px}
 .tools-banner{background:linear-gradient(135deg,#0b1f33,#1565c0);color:#fff;border-radius:14px;padding:24px;margin:36px 0;text-align:center}
+.formula-box{background:#f1f5f9;border:1px solid #cbd5e1;padding:14px 18px;border-radius:8px;font-family:monospace;font-size:14px;margin:16px 0}
+.faq-box{margin-top:30px}
+.faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq-item h4{margin:0 0 8px;font-size:16.5px;color:#0f172a}
+.faq-item p{margin:0;font-size:15px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:20px 0}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:15px}
+.table-wrap th,.table-wrap td{border:1px solid var(--line);padding:9px 12px;text-align:left}
+.table-wrap th{background:#eef4fb}
 .tools-banner h3{color:#fff;margin:0 0 8px;font-size:20px}
 .tools-banner p{color:#e2e8f0;margin:0 0 18px;font-size:14.5px}
 .btn-cta{display:inline-block;background:#fff;color:var(--blue);font-weight:800;padding:12px 24px;border-radius:10px;text-decoration:none;transition:transform 0.15s}
@@ -52,7 +61,57 @@ footer a{color:#93c5fd;text-decoration:none}
   "author":{"@type":"Organization","name":"World Distance Calculator"},
   "publisher":{"@type":"Organization","name":"World Distance Calculator"},
   "datePublished":"2026-10-28",
+  "dateModified":"2026-11-29",
   "mainEntityOfPage":"https://distancecalculator-theta.vercel.app/blog/factors-that-affect-driving-time.html"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I estimate driving time for a road trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the road distance by a realistic average speed — not the speed limit — then add 15 minutes for every 2 hours of driving, plus time for fuel and meals. For example, 500 km at a 95 km/h average is 5 hours 16 minutes of moving time, plus about an hour of stops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I stop on a long drive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Safety guidance from NHTSA and AAA recommends a break every 2 hours or 100 miles, whichever comes first, for at least 15 minutes. On drives over 4 to 6 hours, plan one longer 30 to 60 minute break as well."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my GPS arrival time longer than distance divided by the speed limit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your average speed is always below the posted limit — junctions, traffic, towns and roadworks slow you down. On motorways a realistic average is 55 to 65 mph (90 to 105 km/h), even where the limit is 70 mph."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra time does traffic add?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In rush hour, urban interstates commonly run 30 to 100% slower than free-flow, and congestion on one route can double or triple the trip. Holiday weekends typically add 20 to 40%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does bad weather slow a drive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rain, snow, fog and wind typically add 10 to 30% to a trip. Heavy rain alone can cut highway speeds by 10 to 15 mph, and fog with visibility below 100 metres forces speeds under 30 mph."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -81,7 +140,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <header class="article-header">
     <span class="article-tag">Driving & Safety</span>
     <h1>What Factors Affect Road Travel Time?</h1>
-    <div class="meta">Published on October 28, 2026 · 6 min read</div>
+    <div class="meta">Published on October 28, 2026 · Updated 29 November 2026 · 6 min read</div>
   </header>
 
   <article class="content">
@@ -110,12 +169,54 @@ footer a{color:#93c5fd;text-decoration:none}
     <p>Taking an Interstate highway allows steady 70 mph (110 km/h) speeds with grade-separated interchanges. Conversely, scenic national or state routes pass through small townships with 25 mph speed limits, school zones, and pedestrian traffic signals every few miles.</p>
 
     <h2>5. Human Fatigue & Planned Stops</h2>
-    <p>On long road trips exceeding 300 miles (500 km), stopping for vehicle refueling, restrooms, meals, and driver rotation is unavoidable. As a general rule, add <strong>15 minutes for every 2 hours of travel</strong> to obtain a realistic arrival schedule.</p>
+    <p>On long road trips exceeding 300 miles (500 km), stopping for vehicle refueling, restrooms, meals, and driver rotation is unavoidable. As a general rule, add <strong>15 minutes for every 2 hours of travel (or 100 miles)</strong> to obtain a realistic arrival schedule.</p>
+
+
+    <h2>6. Roadworks, Tolls &amp; Border Crossings</h2>
+    <p>Planned pauses are easy to forget when you divide distance by speed. Roadworks can cut speeds to 45 mph or lower for miles at a time, and a single major work zone can add 15 to 30 minutes. Toll booths add a few minutes each, and an international border crossing can add 15 to 60 minutes depending on checks and queues. Check your route for closures and works before you leave, and add a buffer for them just as you would for traffic.</p>
+
+    <h2>Realistic Average Speeds by Road Type</h2>
+    <p>The number on the speed-limit sign is not your average speed. Use these typical sustained speeds when you estimate a trip:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Road type</th><th>Typical sustained speed</th><th>Time for 100 miles</th></tr>
+      <tr><td>Motorway / interstate</td><td>65&ndash;75 mph (105&ndash;120 km/h)</td><td>~1 h 25 min</td></tr>
+      <tr><td>Major highway</td><td>50&ndash;55 mph (80&ndash;90 km/h)</td><td>~1 h 50 min</td></tr>
+      <tr><td>Rural two-lane road</td><td>35&ndash;45 mph (55&ndash;70 km/h)</td><td>~2 h 30 min</td></tr>
+      <tr><td>Mountain or coastal road</td><td>25&ndash;35 mph (40&ndash;55 km/h)</td><td>~3 h 20 min</td></tr>
+      <tr><td>Urban / city streets</td><td>15&ndash;25 mph (25&ndash;40 km/h)</td><td>~4&ndash;6 hours</td></tr>
+    </table></div>
+
+    <h2>Worked Example: A 500 km Motorway Trip</h2>
+    <p>Take a 500 km trip, mostly motorway, at a realistic average of 95 km/h. Moving time is 500 &divide; 95 = 5 hours 16 minutes. Add two 15-minute breaks and a 30-minute lunch stop, and the door-to-door trip is 6 hours 16 minutes &mdash; not the 4 hours 10 minutes the 120 km/h speed limit suggests. That gap between the limit and reality is why navigation apps almost always show a longer time than a simple division.</p>
 
     <div class="tools-banner">
       <h3>Calculate Realistic Journey Times with Rest Stops</h3>
       <p>Estimate pure moving time versus total journey duration with our custom travel calculator.</p>
       <a href="/tools/travel-time-calculator.html" class="btn-cta">Open Travel Time Calculator →</a>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-box">
+      <div class="faq-item">
+        <h4>How do I estimate driving time for a road trip?</h4>
+        <p>Divide the road distance by a realistic average speed — not the speed limit — then add 15 minutes for every 2 hours of driving, plus time for fuel and meals. For example, 500 km at a 95 km/h average is 5 hours 16 minutes of moving time, plus about an hour of stops.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How often should I stop on a long drive?</h4>
+        <p>Safety guidance from NHTSA and AAA recommends a break every 2 hours or 100 miles, whichever comes first, for at least 15 minutes. On drives over 4 to 6 hours, plan one longer 30 to 60 minute break as well.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Why is my GPS arrival time longer than distance divided by the speed limit?</h4>
+        <p>Your average speed is always below the posted limit — junctions, traffic, towns and roadworks slow you down. On motorways a realistic average is 55 to 65 mph (90 to 105 km/h), even where the limit is 70 mph.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How much extra time does traffic add?</h4>
+        <p>In rush hour, urban interstates commonly run 30 to 100% slower than free-flow, and congestion on one route can double or triple the trip. Holiday weekends typically add 20 to 40%.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How much does bad weather slow a drive?</h4>
+        <p>Rain, snow, fog and wind typically add 10 to 30% to a trip. Heavy rain alone can cut highway speeds by 10 to 15 mph, and fog with visibility below 100 metres forces speeds under 30 mph.</p>
+      </div>
     </div>
 
     <h2>Related Guides</h2>
