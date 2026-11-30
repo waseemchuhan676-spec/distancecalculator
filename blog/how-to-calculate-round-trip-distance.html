@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>How to Calculate Round-Trip Distance & Travel Expenses</title>
-<meta name="description" content="Learn how to calculate round-trip mileage accurately. Understand why return routes differ from outbound routes, and how to budget return fuel and tolls.">
+<meta name="description" content="Learn how to calculate round-trip distance: the 2× formula, a worked New York–Boston example, Google Maps steps, and fuel, toll and IRS mileage budgeting.">
 <meta name="keywords" content="calculate round trip distance, round trip mileage, return travel distance, round trip gas cost, driving route distance">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/blog/how-to-calculate-round-trip-distance.html">
@@ -34,6 +34,15 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.25;margin:0 0 14px;color:#0b1f33
 .content h2{font-size:24px;margin:32px 0 14px;color:#0f172a;border-bottom:2px solid #f1f5f9;padding-bottom:8px}
 .content h3{font-size:19px;margin:24px 0 10px;color:#1e293b}
 .callout{background:#eff6ff;border-left:4px solid var(--blue);border-radius:8px;padding:18px 20px;margin:20px 0;font-size:15.5px}
+.formula-box{background:#f1f5f9;border:1px solid #cbd5e1;padding:14px 18px;border-radius:8px;font-family:monospace;font-size:14px;margin:16px 0}
+.faq-box{margin-top:30px}
+.faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq-item h4{margin:0 0 8px;font-size:16.5px;color:#0f172a}
+.faq-item p{margin:0;font-size:15px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:20px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:11px 14px;border:1px solid #e2e8f0;text-align:left}
+th{background:#f8fafc;font-weight:700}
 .tools-banner{background:linear-gradient(135deg,#0b1f33,#1565c0);color:#fff;border-radius:14px;padding:24px;margin:36px 0;text-align:center}
 .tools-banner h3{color:#fff;margin:0 0 8px;font-size:20px}
 .tools-banner p{color:#e2e8f0;margin:0 0 18px;font-size:14.5px}
@@ -52,7 +61,57 @@ footer a{color:#93c5fd;text-decoration:none}
   "author":{"@type":"Organization","name":"World Distance Calculator"},
   "publisher":{"@type":"Organization","name":"World Distance Calculator"},
   "datePublished":"2026-10-28",
+  "dateModified":"2026-11-30",
   "mainEntityOfPage":"https://distancecalculator-theta.vercel.app/blog/how-to-calculate-round-trip-distance.html"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I calculate round-trip distance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the one-way driving distance by 2. If the return route differs from the outbound route, measure each leg separately and add them up instead of doubling."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a round trip exactly double the one-way distance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if you take the same route back. A different return route, detours, one-way streets or extra stops change the total — Google Maps may pick a different road home than the one it picked on the way out."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate round-trip mileage in Google Maps?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your destination and tap Directions, then add your starting address as the last stop. Google Maps shows the total for the whole out-and-back route. If you only enter the destination, you get the one-way distance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate round-trip fuel cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the round-trip distance by your car's MPG to get gallons, then multiply by the price per gallon. In metric: litres = kilometres × L/100 km ÷ 100, then multiply by the price per litre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the IRS mileage rate for a round trip in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "76 cents per mile for business use from 1 July to 31 December 2026 (72.5 cents in January–June 2026). A 430-mile round trip reimburses $326.80 at the current rate — check your employer's policy, as rates change."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -81,11 +140,34 @@ footer a{color:#93c5fd;text-decoration:none}
   <header class="article-header">
     <span class="article-tag">Road Trips & Navigation</span>
     <h1>How to Calculate Round-Trip Distance & Travel Expenses</h1>
-    <div class="meta">Published on October 28, 2026 · 5 min read</div>
+    <div class="meta">Published on October 28, 2026 · Updated November 30, 2026 · 6 min read</div>
   </header>
 
   <article class="content">
     <p>At first glance, calculating a round-trip distance appears simple: take your one-way driving distance and multiply it by two. While this works well for high-level estimations, real-world road trips often reveal subtle differences between the journey out and the journey back.</p>
+
+    <h2>The Round-Trip Formula</h2>
+    <p>For a simple out-and-back trip on the same route, the maths is one line:</p>
+    <div class="formula-box">Round-Trip Distance = 2 × One-Way Distance</div>
+    <p>With stops or a different return route, add each leg separately instead of doubling — never double-count a leg a planner already totals for you:</p>
+    <div class="formula-box">Round-Trip Distance = Leg 1 + Leg 2 + … + Return Leg</div>
+    <p>Fuel cost follows from the same total:</p>
+    <div class="formula-box">Fuel Used = Round-Trip Distance ÷ MPG &nbsp;·&nbsp; Fuel Cost = Fuel Used × Price per Gallon</div>
+    <p>In metric units the fuel formula is: litres = kilometres × L/100 km ÷ 100, then multiply by the price per litre. Keep the units matched — miles with MPG and a price per gallon, kilometres with L/100 km and a price per litre.</p>
+
+    <h2>Worked Example: New York to Boston and Back</h2>
+    <p>New York to Boston is 190 miles as the crow flies and 215 miles (346 km) by road. The round trip:</p>
+    <div class="table-wrap"><table>
+      <tr><th>Step</th><th>Working</th><th>Result</th></tr>
+      <tr><td>Round-trip distance</td><td>2 × 215 miles</td><td><strong>430 miles (692 km)</strong></td></tr>
+      <tr><td>Fuel used (30 mpg)</td><td>430 ÷ 30</td><td><strong>14.3 gallons</strong></td></tr>
+      <tr><td>Fuel cost ($3.50/gal)</td><td>14.3 × $3.50</td><td><strong>about $50</strong></td></tr>
+      <tr><td>IRS reimbursement (76¢/mile)</td><td>430 × $0.76</td><td><strong>$326.80</strong></td></tr>
+    </table></div>
+    <p>Metric check: 692 km at 8.0 L/100 km needs 55.4 litres. The MPG and fuel price above are assumptions for the example — use your car's real economy and the pump price you actually pay. Try the numbers for your own trip in our <a href="/tools/fuel-cost-calculator.html" style="color:var(--blue);font-weight:700">Fuel Cost Calculator</a>, which has a round-trip toggle.</p>
+
+    <h3>How to Calculate Round-Trip Mileage in Google Maps</h3>
+    <p>Google Maps has no round-trip button, but the total is one extra stop away: enter your destination, tap Directions, then add your starting address as the last stop. The distance shown is the whole out-and-back route — including any different road Maps picks for the return leg. If you only enter the destination, you get the one-way distance, not the round trip.</p>
 
     <h2>Why Return Routes Differ from Outbound Routes</h2>
     <p>Drivers frequently find that their vehicle's odometer records slightly different mileage on the return leg. The primary reasons include:</p>
@@ -97,7 +179,7 @@ footer a{color:#93c5fd;text-decoration:none}
     </ul>
 
     <div class="callout">
-      🔄 <strong>Estimation Rule:</strong> Multiplying one-way distance by 2 gives a baseline estimate accurate to within <strong>1% to 3%</strong> for most intercity highways.
+      🔄 <strong>Estimation Rule:</strong> If you drive the same route back, doubling is exact — the round trip is precisely twice the one-way distance. The gap appears only when the return route differs (different roads, detours or stops); then measure each leg separately and add them up.
     </div>
 
     <h2>Budgetary Implications for Fuel and Tolls</h2>
@@ -106,11 +188,36 @@ footer a{color:#93c5fd;text-decoration:none}
       <li><strong>One-Direction Toll Crossings:</strong> Many major river bridges and highway tunnels (such as those entering New York City or San Francisco) collect tolls only in one direction (usually inbound).</li>
       <li><strong>Dynamic Congestion Pricing:</strong> Peak-hour toll rates on express toll lanes can vary dramatically between morning and evening commutes.</li>
     </ul>
+    <p>For business trips, the IRS standard mileage rate for 2026 is <strong>76 cents per mile</strong> (1 July–31 December 2026; 72.5 cents in January–June 2026). A 430-mile New York–Boston round trip reimburses $326.80 at the current rate — but check your employer's policy, as rates and rules change.</p>
 
     <div class="tools-banner">
       <h3>Calculate Round-Trip Travel Expenses Automatically</h3>
       <p>Use our dedicated Fuel Calculator and Road Trip Planner with built-in One-Way vs. Round-Trip toggles.</p>
       <a href="/tools/fuel-cost-calculator.html" class="btn-cta">Try Fuel Cost Calculator →</a>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-box">
+      <div class="faq-item">
+        <h4>How do I calculate round-trip distance?</h4>
+        <p>Multiply the one-way driving distance by 2. If the return route differs from the outbound route, measure each leg separately and add them up instead of doubling.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is a round trip exactly double the one-way distance?</h4>
+        <p>Only if you take the same route back. A different return route, detours, one-way streets or extra stops change the total — Google Maps may pick a different road home than the one it picked on the way out.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I calculate round-trip mileage in Google Maps?</h4>
+        <p>Enter your destination and tap Directions, then add your starting address as the last stop. Google Maps shows the total for the whole out-and-back route. If you only enter the destination, you get the one-way distance.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I calculate round-trip fuel cost?</h4>
+        <p>Divide the round-trip distance by your car's MPG to get gallons, then multiply by the price per gallon. In metric: litres = kilometres × L/100 km ÷ 100, then multiply by the price per litre.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What is the IRS mileage rate for a round trip in 2026?</h4>
+        <p>76 cents per mile for business use from 1 July to 31 December 2026 (72.5 cents in January–June 2026). A 430-mile round trip reimburses $326.80 at the current rate — check your employer's policy, as rates change.</p>
+      </div>
     </div>
 
     <h2>Related Helpful Tools</h2>
