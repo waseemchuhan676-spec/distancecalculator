@@ -53,7 +53,72 @@ footer a{color:#93c5fd;text-decoration:none}
   "author":{"@type":"Organization","name":"World Distance Calculator"},
   "publisher":{"@type":"Organization","name":"World Distance Calculator"},
   "datePublished":"2026-10-28",
+  "dateModified":"2026-12-01",
   "mainEntityOfPage":"https://distancecalculator-theta.vercel.app/blog/how-to-estimate-driving-time.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate driving time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the distance by your average speed to get moving time, then add the time for every planned stop. The full formula is: total travel time = (distance ÷ average speed) + stop time. Use a realistic average speed for the road type, not the posted speed limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to drive 100 miles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At an average of 50 mph, 100 miles takes 2 hours; at 60 mph it takes 1 hour 40 minutes; at 65 mph it takes about 1 hour 32 minutes. Add time for fuel, food and rest stops on top of those moving times."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What average speed should I use to estimate driving time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use 65–70 mph for pure interstate driving, 50–55 mph for mixed highway and city driving, 35–45 mph for rural roads, and 15–25 mph for city streets. These are planning figures that already allow for junctions, signals and ordinary traffic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much time should I add for rest stops?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan a 15-minute break every two hours of driving, as recommended by the UK Highway Code and the AAA. On an 8-hour drive that adds about 45 minutes, plus extra time for a longer meal stop."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I estimate driving time for a trip with several legs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Calculate the time for each leg separately and add the times together. Never average the speeds: 300 miles at 60 mph (5 hours) plus 300 miles at 30 mph (10 hours) is a 600-mile trip at 40 mph overall, not 45 mph."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to adjust my arrival time for time zones?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Work out the trip duration on the departure clock first, then add or subtract the time-zone difference. Driving east adds hours to the arrival clock; driving west subtracts them. A 10-hour-20-minute trip leaving at 7:00 AM Pacific arrives at 5:20 PM Pacific, which is 6:20 PM Mountain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my actual drive longer than the GPS estimate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Navigation apps estimate moving time for current road conditions. Your door-to-door time is longer because fuel stops, food breaks, rest breaks and unexpected delays are not in that figure. Add your planned stops and a small buffer to the app's estimate."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -82,7 +147,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <header class="article-header">
     <span class="article-tag">Travel Time & Planning</span>
     <h1>How to Estimate Driving Time Between Cities</h1>
-    <div class="meta">Published on October 28, 2026 · 5 min read</div>
+    <div class="meta">Published on October 28, 2026 · Updated December 1, 2026 · 8 min read</div>
   </header>
 
   <article class="content">
@@ -102,9 +167,20 @@ Total Elapsed Travel Time = Moving Time + Rest Breaks
       <li>If you schedule a 30-minute lunch stop and a 15-minute fuel break, your total journey duration will be <strong>4 hours and 52 minutes</strong>.</li>
     </ul>
 
+    <h3>Worked Example in Miles</h3>
+    <p>A 300-mile trip at a realistic average of 60 mph takes 300 ÷ 60 = <strong>5 hours</strong> of moving time. Add two 20-minute stops (40 minutes) and the door-to-door total is <strong>5 hours 40 minutes</strong>.</p>
+
+    <h3>Quick Reference: How Long Common Distances Take</h3>
+    <p>Moving time only, before stops. Divide the distance by your own average speed for any other case:</p>
+    <ul>
+      <li><strong>100 miles:</strong> 2 hours at 50 mph · 1 hour 40 minutes at 60 mph · 1 hour 32 minutes at 65 mph</li>
+      <li><strong>200 miles:</strong> 4 hours at 50 mph · 3 hours 20 minutes at 60 mph · 3 hours 5 minutes at 65 mph</li>
+      <li><strong>300 miles:</strong> 6 hours at 50 mph · 5 hours at 60 mph · 4 hours 37 minutes at 65 mph</li>
+    </ul>
+
     <h2>Why Highway Speed Limits Do Not Equal Average Speed</h2>
     <p>A common error is assuming that if the posted highway speed limit is 70 mph (110 km/h), your average speed for the entire trip will be 70 mph.</p>
-    <p>In reality, your true trip average speed is virtually always <strong>10 to 20 mph lower</strong> than the posted speed limit due to:</p>
+    <p>In reality, your true trip average speed is almost always lower than the posted speed limit. On mixed highway-and-city trips it typically runs <strong>10 to 20 mph lower</strong> than the limit, because of:</p>
     <ul>
       <li>Exiting the highway through signalized intersections and suburban arterials.</li>
       <li>Toll plaza slowdowns and merge lanes.</li>
@@ -112,13 +188,34 @@ Total Elapsed Travel Time = Moving Time + Rest Breaks
       <li>Heavy traffic density around metropolitan bypasses.</li>
     </ul>
 
+    <h3>Realistic Average Speeds by Road Type</h3>
+    <p>Use these planning figures instead of the posted limit. They already allow for junctions, signals, towns and ordinary traffic:</p>
+    <ul>
+      <li><strong>Interstate / motorway, light traffic:</strong> 65–70 mph (105–113 km/h)</li>
+      <li><strong>Major highway, mixed with towns:</strong> 50–55 mph (80–90 km/h)</li>
+      <li><strong>Rural two-lane road:</strong> 35–45 mph (56–72 km/h)</li>
+      <li><strong>City streets:</strong> 15–25 mph (24–40 km/h)</li>
+    </ul>
+    <p>If you have driven the route before, divide the distance by the time it actually took — that is your most reliable average for next time. Our guide to the <a href="/blog/factors-that-affect-driving-time.html" style="color:var(--blue);font-weight:700">factors that affect driving time</a> explains each of these slowdowns in detail.</p>
+
     <div class="callout">
       ⏱️ <strong>Planning Rule:</strong> For mixed highway and city trips, plan around an effective average speed of <strong>50–55 mph (80–90 km/h)</strong> rather than full maximum highway speeds.
     </div>
 
     <h2>Factoring in Physiological Rest Stops</h2>
-    <p>Driver fatigue is one of the leading causes of highway accidents. Road safety organizations (such as the UK AA and US NHTSA) recommend taking a <strong>15-minute break every two hours</strong> of driving.</p>
+    <p>Driver fatigue is a factor in a large share of serious crashes — AAA Foundation for Traffic Safety research estimates drowsy driving is involved in roughly 16–21% of fatal crashes. The UK Highway Code and the AAA both recommend taking a <strong>15-minute break every two hours</strong> of driving (the AAA also suggests every 100 miles, whichever comes first).</p>
     <p>On an 8-hour drive, scheduled rest stops will naturally add 45 minutes to 1 hour to your arrival time. Factor these into your departure schedule so you don't feel pressured to speed.</p>
+
+    <h2>Multi-Leg Trips: Add the Times, Never the Speeds</h2>
+    <p>If your route has legs with very different speeds, work out each leg separately and add the times. Averaging the speeds gives the wrong answer. For example, 300 miles at 60 mph takes 5 hours and 300 miles at 30 mph takes 10 hours — a 600-mile trip in 15 hours, which is a 40 mph average overall, not 45 mph.</p>
+
+    <h2>Traffic Delays and a Schedule Buffer</h2>
+    <p>Navigation apps estimate moving time for current conditions; they do not know about the roadworks or rush hour you will hit later. As a planning allowance, trip calculators commonly add 5–10% of moving time for light congestion, and 25% or more for a metro rush hour. Add your planned stops and a small buffer on top of the app's figure.</p>
+    <p>Worked example: 300 miles at 60 mph is 5 hours of moving time. A 10% traffic allowance adds 30 minutes, and two 20-minute stops add 40 minutes — a realistic door-to-door total of <strong>6 hours 10 minutes</strong>.</p>
+
+    <h2>Time Zones and Arrival Time</h2>
+    <p>Work out the trip duration on your departure clock first, then add or subtract the time-zone difference. Driving east adds hours to the arrival clock; driving west subtracts them.</p>
+    <p>Worked example: a 560-mile trip at 60 mph takes 9 hours 20 minutes of driving. With two 30-minute stops the total is 10 hours 20 minutes. Leaving at 7:00 AM Pacific, you arrive at 5:20 PM Pacific — which is <strong>6:20 PM Mountain</strong> if your destination is one zone east.</p>
 
     <div class="tools-banner">
       <h3>Estimate Your Driving Time and Arrival ETA</h3>
@@ -126,11 +223,30 @@ Total Elapsed Travel Time = Moving Time + Rest Breaks
       <a href="/tools/travel-time-calculator.html" class="btn-cta">Open Travel Time Calculator →</a>
     </div>
 
+    <h2>Frequently Asked Questions</h2>
+    <h3>How do you calculate driving time?</h3>
+    <p>Divide the distance by your average speed to get moving time, then add the time for every planned stop. The full formula is: total travel time = (distance ÷ average speed) + stop time. Use a realistic average speed for the road type, not the posted speed limit.</p>
+    <h3>How long does it take to drive 100 miles?</h3>
+    <p>At an average of 50 mph, 100 miles takes 2 hours; at 60 mph it takes 1 hour 40 minutes; at 65 mph it takes about 1 hour 32 minutes. Add time for fuel, food and rest stops on top of those moving times.</p>
+    <h3>What average speed should I use to estimate driving time?</h3>
+    <p>Use 65–70 mph for pure interstate driving, 50–55 mph for mixed highway and city driving, 35–45 mph for rural roads, and 15–25 mph for city streets. These are planning figures that already allow for junctions, signals and ordinary traffic.</p>
+    <h3>How much time should I add for rest stops?</h3>
+    <p>Plan a 15-minute break every two hours of driving, as recommended by the UK Highway Code and the AAA. On an 8-hour drive that adds about 45 minutes, plus extra time for a longer meal stop.</p>
+    <h3>How do I estimate driving time for a trip with several legs?</h3>
+    <p>Calculate the time for each leg separately and add the times together. Never average the speeds: 300 miles at 60 mph (5 hours) plus 300 miles at 30 mph (10 hours) is a 600-mile trip at 40 mph overall, not 45 mph.</p>
+    <h3>Do I need to adjust my arrival time for time zones?</h3>
+    <p>Yes. Work out the trip duration on the departure clock first, then add or subtract the time-zone difference. Driving east adds hours to the arrival clock; driving west subtracts them. A 10-hour-20-minute trip leaving at 7:00 AM Pacific arrives at 5:20 PM Pacific, which is 6:20 PM Mountain.</p>
+    <h3>Why is my actual drive longer than the GPS estimate?</h3>
+    <p>Navigation apps estimate moving time for current road conditions. Your door-to-door time is longer because fuel stops, food breaks, rest breaks and unexpected delays are not in that figure. Add your planned stops and a small buffer to the app's estimate.</p>
+
     <h2>Next Steps & Tools</h2>
     <p>
       👉 <a href="/tools/travel-time-calculator.html" style="color:var(--blue);font-weight:700">Travel Time Calculator</a><br>
       👉 <a href="/tools/fuel-cost-calculator.html" style="color:var(--blue);font-weight:700">Trip Fuel Cost Calculator</a><br>
-      👉 <a href="/" style="color:var(--blue);font-weight:700">Interactive Distance Calculator Map</a>
+      👉 <a href="/" style="color:var(--blue);font-weight:700">Interactive Distance Calculator Map</a><br>
+      👉 <a href="/blog/factors-that-affect-driving-time.html" style="color:var(--blue);font-weight:700">Factors That Affect Driving Time</a><br>
+      👉 <a href="/blog/how-to-calculate-round-trip-distance.html" style="color:var(--blue);font-weight:700">How to Calculate Round-Trip Distance</a><br>
+      👉 <a href="/blog/driving-distance-vs-straight-line-distance.html" style="color:var(--blue);font-weight:700">Driving Distance vs Straight-Line Distance</a>
     </p>
   </article>
 </main>
