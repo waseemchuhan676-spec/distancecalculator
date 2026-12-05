@@ -38,6 +38,10 @@ h1{font-size:clamp(28px,4vw,38px);line-height:1.25;margin:0 0 14px;color:#0b1f33
 table{width:100%;border-collapse:collapse;font-size:14.5px}
 th,td{padding:10px 14px;border:1px solid #e2e8f0;text-align:left}
 th{background:#f8fafc;font-weight:700}
+.faq-box{margin-top:30px}
+.faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+.faq-item h4{margin:0 0 8px;font-size:16.5px;color:#0f172a}
+.faq-item p{margin:0;font-size:15px;color:var(--muted)}
 .tools-banner{background:linear-gradient(135deg,#0b1f33,#1565c0);color:#fff;border-radius:14px;padding:24px;margin:36px 0;text-align:center}
 .tools-banner h3{color:#fff;margin:0 0 8px;font-size:20px}
 .tools-banner p{color:#e2e8f0;margin:0 0 18px;font-size:14.5px}
@@ -56,7 +60,72 @@ footer a{color:#93c5fd;text-decoration:none}
   "author":{"@type":"Organization","name":"World Distance Calculator"},
   "publisher":{"@type":"Organization","name":"World Distance Calculator"},
   "datePublished":"2026-10-28",
+  "dateModified":"2026-12-05",
   "mainEntityOfPage":"https://distancecalculator-theta.vercel.app/blog/road-trip-budget-planning.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does a road trip cost per day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In 2026, a road trip costs roughly $80 to $120 per person per day on a budget (motels or camping, groceries and fast food), $150 to $250 per person per day mid-range (3-star hotels, a mix of casual restaurants and self-catering), and $250 to $400 or more for comfort travel. Sharing a car and a room is what keeps the per-person figure down \u2014 solo travellers pay considerably more because nothing is shared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate fuel cost for a road trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the total distance by your car's fuel economy, then multiply by the fuel price: fuel cost = (distance \u00f7 MPG) \u00d7 price per gallon. For example, an 800-mile trip in a car that does 28 MPG uses about 28.6 gallons \u2014 at the US average of $3.505 per gallon (EIA, week of 30 November 2026) that is about $100.14. In metric units the same formula works: litres = kilometres \u00f7 km per litre, then multiply by the price per litre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much should I budget for food on a road trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Plan $30 to $40 per person per day if you rely on groceries and a cooler, $50 to $70 for a mix of grocery meals and casual restaurants, and $85 to $100 if you eat out for most meals. Breakfast and lunch are the biggest swing: a cooler with breakfast food, sandwiches, fruit and drinks can cut a family's daily food bill dramatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big should my emergency reserve be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add a contingency of 10 to 15% on top of your subtotal for everything you did not think of \u2014 you will use it. On top of that, keep a separate emergency reserve for roadside problems such as a tyre repair, oil top-up or towing. A 10% buffer is a sensible first-estimate default, not a researched average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I split road trip costs fairly with friends?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If everyone rides the whole way, split fuel equally per seat, driver included. If people join or leave partway, split by miles ridden: divide the fuel total by total occupant-miles to get a price per person-mile. Tolls and parking are shared on top, usually per seat. As a wear-and-tear reference, the IRS standard business mileage rate is 76 cents per mile for the second half of 2026 (IRS Announcement 2026-11) \u2014 a small fraction of it is a common compromise for compensating the car's owner. Agree on the method before you leave, not at the last pump."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What costs do people forget when budgeting a road trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tolls and parking, national park entrance fees (most big US parks charge about $30 to $35 per vehicle, valid for a week), rental-car and one-way drop-off fees, activities and tours, and wear on the car \u2014 tyres, oil and depreciation. Fuel is the line everyone calculates and usually the smallest one on the bill; lodging and food dominate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it cheaper to drive or fly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For distances under about 500 miles, driving is almost always cheaper than flying once airport fees, baggage and transport to and from the airport are counted \u2014 especially with two or more people sharing the car. On longer routes, compare the full driving cost (fuel, lodging, food, tolls) against the flight plus a rental car at the far end."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -85,29 +154,63 @@ footer a{color:#93c5fd;text-decoration:none}
   <header class="article-header">
     <span class="article-tag">Trip Planning & Budget</span>
     <h1>How to Plan a Complete Road Trip Budget</h1>
-    <div class="meta">Published on October 28, 2026 · 7 min read</div>
+    <div class="meta">Published on October 28, 2026 · Updated December 5, 2026 · 6 min read</div>
   </header>
 
   <article class="content">
-    <p>A memorable road trip offers unparalleled freedom to explore scenic backroads, discover historic small towns, and travel on your own schedule. However, without a transparent budget, unexpected toll fees, premium fuel prices at highway plazas, and city parking can quickly double your travel costs.</p>
+    <p>A memorable road trip offers unparalleled freedom to explore scenic backroads, discover historic small towns, and travel on your own schedule. However, without a transparent budget, unexpected toll fees, premium fuel prices at highway plazas, and city parking can add hundreds of dollars to the bill.</p>
 
     <h2>The 5 Pillars of a Road Trip Budget</h2>
-    <p>Every well-planned journey budget should account for these core categories:</p>
+    <p>Every well-planned journey budget should account for these core categories. The shares swing widely from trip to trip — in the worked example below, lodging is about 34% of the total and food about 36%, while fuel is only about 13%, because the drive is short and the stay is three nights. On a long drive with no overnight stops, fuel dominates instead.</p>
 
-    <h3>1. Fuel & Vehicle Running Costs (Typically 25% – 35%)</h3>
+    <h3>1. Fuel & Vehicle Running Costs</h3>
     <p>Calculate your total round-trip distance, divide by your car's realistic fuel economy (not ideal highway ratings), and multiply by the prevailing fuel price. We recommend adding a <strong>10% fuel contingency</strong> for spontaneous detours and local city driving.</p>
 
-    <h3>2. Highway Tolls & Parking Fees (Typically 10% – 15%)</h3>
+    <h3>2. Highway Tolls & Parking Fees</h3>
     <p>Turnpikes, interstate express lanes, bridge crossings, and international highway vignettes can cost significantly more than drivers realize. Research your route in advance to see whether an electronic toll transponder (such as E-ZPass or SunPass) offers discounted rates.</p>
 
-    <h3>3. Lodging & Overnight Stays (Typically 30% – 40%)</h3>
-    <p>Whether you choose budget motels, Airbnb rentals, or campsites, book accommodation ahead of time during peak holiday seasons. Booking same-day roadside rooms often comes with inflated last-minute rates.</p>
+    <h3>3. Lodging & Overnight Stays</h3>
+    <p>Whether you choose budget motels, Airbnb rentals, or campsites, book accommodation ahead of time during peak holiday seasons. Booking same-day roadside rooms often comes with inflated last-minute rates. Lodging is usually the single biggest line on a multi-night trip — in the example below it is about a third of the total.</p>
 
-    <h3>4. Food, Beverages & Dining (Typically 20% – 25%)</h3>
-    <p>Dining at full-service restaurants three times a day for a week can easily exceed $100 per person per day. Packing a cooler with sandwich ingredients, fruit, and snacks for lunch cuts dining expenses in half.</p>
+    <h3>4. Food, Beverages & Dining</h3>
+    <p>Eating every meal at restaurants can cost $85 to $100 per person per day. Packing a cooler with sandwich ingredients, fruit, and snacks for lunch cuts dining expenses roughly in half — plan $30 to $40 per person per day on groceries and a cooler, $50 to $70 for a mix of grocery meals and casual restaurants.</p>
 
-    <h3>5. Emergency Reserve & Repairs (5% – 10%)</h3>
+    <h3>5. Emergency Reserve & Repairs</h3>
     <p>Always hold an emergency reserve for unexpected roadside tire repairs, oil top-ups, windshield wiper fluid, or emergency towing.</p>
+
+    <h2>How to Calculate Fuel Cost in 3 Steps</h2>
+    <p>Fuel is the one road trip expense you can price almost exactly before you leave, so do the maths instead of guessing:</p>
+    <p><strong>Fuel cost = (total distance ÷ your car's fuel economy) × fuel price.</strong> Use your car's realistic fuel economy for this kind of driving, not the ideal highway rating — and add roughly 10 to 20% to the point-to-point mileage for day trips and detours you already know about.</p>
+    <p><strong>Worked example (US units):</strong> an 800-mile round trip in a car that does 28 miles per gallon uses 800 ÷ 28 = 28.6 gallons. At the US average regular gasoline price of $3.505 per gallon (US Energy Information Administration, week of 30 November 2026), fuel costs 28.6 × $3.505 = <strong>$100.14</strong>. Fuel prices vary a lot by region — the same EIA update had the West Coast near $4.81 and the Gulf Coast near $3.13 — so check the price along your actual route close to your departure date.</p>
+    <p><strong>Worked example (metric units):</strong> a 1,200 km trip in a car that does 14 km per litre uses 1,200 ÷ 14 = 85.7 litres. At an example price of $1.80 per litre, fuel costs 85.7 × $1.80 = <strong>$154.29</strong> — the same figure used in the full budget table below.</p>
+
+    <h2>What a Road Trip Costs Per Person Per Day</h2>
+    <p>Use these 2026 planning bands as a starting point, then replace them with quotes for your own route and dates:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Travel Style</th>
+            <th>Per Person Per Day</th>
+            <th>What It Looks Like</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Budget</td><td>$80 – $120</td><td>Motels or camping, groceries and fast food, minimal paid attractions</td></tr>
+          <tr><td>Mid-range</td><td>$150 – $250</td><td>3-star hotels, a mix of casual restaurants and self-catering, regular attractions</td></tr>
+          <tr><td>Comfort</td><td>$250 – $400+</td><td>Well-rated hotels, restaurant dining, guided tours and premium experiences</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These bands are a consensus across several 2026 road trip cost guides; actual prices vary by region, season and booking timing. Two people sharing a car and a room land near the low end of each band, and solo travellers pay considerably more because nothing is shared.</p>
+
+    <h2>Costs People Forget to Budget</h2>
+    <ul>
+      <li><strong>National park fees:</strong> most big US parks charge about $30 to $35 per vehicle, valid for a week.</li>
+      <li><strong>Rental car and one-way fees:</strong> a hire car dropped off in a different place usually carries a one-way drop-off fee on top of the daily rate.</li>
+      <li><strong>Wear and tear:</strong> tyres, oil and depreciation are real costs even though no receipt arrives on the trip. As a reference, the IRS standard business mileage rate is 76 cents per mile for the second half of 2026 (IRS Announcement 2026-11) — it covers all of a car's operating costs, so a small fraction of it is a common compromise when compensating the car's owner.</li>
+      <li><strong>Activities and tours:</strong> entry fees, guided tours and paid attractions — set a daily activities limit before you leave.</li>
+    </ul>
 
     <h2>Sample 4-Day Road Trip Budget (3 Travelers, 1,200 km)</h2>
     <div class="table-wrap">
@@ -121,7 +224,7 @@ footer a{color:#93c5fd;text-decoration:none}
           </tr>
         </thead>
         <tbody>
-          <tr><td>Fuel</td><td>1,200 km @ 14 km/L, $1.80/L</td><td>$154.28</td><td>$51.43</td></tr>
+          <tr><td>Fuel</td><td>1,200 km @ 14 km/L, $1.80/L (example price)</td><td>$154.29</td><td>$51.43</td></tr>
           <tr><td>Highway Tolls</td><td>Turnpike & bridge crossings</td><td>$40.00</td><td>$13.33</td></tr>
           <tr><td>Parking</td><td>City center garages (3 nights)</td><td>$60.00</td><td>$20.00</td></tr>
           <tr><td>Hotel Lodging</td><td>3 nights @ $130/night (shared room)</td><td>$390.00</td><td>$130.00</td></tr>
@@ -129,8 +232,8 @@ footer a{color:#93c5fd;text-decoration:none}
           <tr><td>Emergency Cushion</td><td>Roadside reserve</td><td>$100.00</td><td>$33.33</td></tr>
           <tr style="font-weight:700;background:#f8fafc">
             <td colspan="2">TOTAL TRIP BUDGET</td>
-            <td>$1,164.28</td>
-            <td>$388.09 / person</td>
+            <td>$1,164.29</td>
+            <td>$388.10 / person</td>
           </tr>
         </tbody>
       </table>
@@ -144,14 +247,49 @@ footer a{color:#93c5fd;text-decoration:none}
 
     <h2>Tips for Splitting Road Trip Costs Fairly</h2>
     <ul>
-      <li><strong>Car Owner Maintenance Allowance:</strong> If one friend provides the vehicle, consider having the other passengers cover a higher portion of tolls or fuel to offset vehicle tire wear, oil degradation, and depreciation.</li>
+      <li><strong>Split fuel per seat when everyone rides the whole way:</strong> divide the fuel total by the number of people in the car, driver included. If someone joins or leaves partway, split by miles ridden instead — divide the fuel total by total occupant-miles to get a price per person-mile, then multiply by each person's miles.</li>
+      <li><strong>Car Owner Maintenance Allowance:</strong> If one friend provides the vehicle, consider having the other passengers cover a higher portion of tolls or fuel to offset vehicle tire wear, oil degradation, and depreciation. The IRS rate of 76 cents per mile (second half of 2026) is a useful ceiling for what the car actually costs to run — a small fraction of it is a fair compromise.</li>
       <li><strong>Use Expense-Sharing Apps:</strong> Tools like Splitwise or Tricount make it easy to log individual purchases (e.g., one person buys fuel, another covers dinner) and balance debts at the end of the journey.</li>
+      <li><strong>Agree the method before you leave:</strong> per seat or per mile, whether the driver pays a share, and whether tolls and parking are split on top. Settle it before the engine starts — not at the last pump.</li>
     </ul>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-box">
+      <div class="faq-item">
+        <h4>How much does a road trip cost per day?</h4>
+        <p>In 2026, a road trip costs roughly $80 to $120 per person per day on a budget (motels or camping, groceries and fast food), $150 to $250 per person per day mid-range (3-star hotels, a mix of casual restaurants and self-catering), and $250 to $400 or more for comfort travel. Sharing a car and a room is what keeps the per-person figure down — solo travellers pay considerably more because nothing is shared.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I calculate fuel cost for a road trip?</h4>
+        <p>Divide the total distance by your car's fuel economy, then multiply by the fuel price: fuel cost = (distance ÷ MPG) × price per gallon. For example, an 800-mile trip in a car that does 28 MPG uses about 28.6 gallons — at the US average of $3.505 per gallon (EIA, week of 30 November 2026) that is about $100.14. In metric units the same formula works: litres = kilometres ÷ km per litre, then multiply by the price per litre.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How much should I budget for food on a road trip?</h4>
+        <p>Plan $30 to $40 per person per day if you rely on groceries and a cooler, $50 to $70 for a mix of grocery meals and casual restaurants, and $85 to $100 if you eat out for most meals. Breakfast and lunch are the biggest swing: a cooler with breakfast food, sandwiches, fruit and drinks can cut a family's daily food bill dramatically.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How big should my emergency reserve be?</h4>
+        <p>Add a contingency of 10 to 15% on top of your subtotal for everything you did not think of — you will use it. On top of that, keep a separate emergency reserve for roadside problems such as a tyre repair, oil top-up or towing. A 10% buffer is a sensible first-estimate default, not a researched average.</p>
+      </div>
+      <div class="faq-item">
+        <h4>How do I split road trip costs fairly with friends?</h4>
+        <p>If everyone rides the whole way, split fuel equally per seat, driver included. If people join or leave partway, split by miles ridden: divide the fuel total by total occupant-miles to get a price per person-mile. Tolls and parking are shared on top, usually per seat. As a wear-and-tear reference, the IRS standard business mileage rate is 76 cents per mile for the second half of 2026 (IRS Announcement 2026-11) — a small fraction of it is a common compromise for compensating the car's owner. Agree on the method before you leave, not at the last pump.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What costs do people forget when budgeting a road trip?</h4>
+        <p>Tolls and parking, national park entrance fees (most big US parks charge about $30 to $35 per vehicle, valid for a week), rental-car and one-way drop-off fees, activities and tours, and wear on the car — tyres, oil and depreciation. Fuel is the line everyone calculates and usually the smallest one on the bill; lodging and food dominate.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Is it cheaper to drive or fly?</h4>
+        <p>For distances under about 500 miles, driving is almost always cheaper than flying once airport fees, baggage and transport to and from the airport are counted — especially with two or more people sharing the car. On longer routes, compare the full driving cost (fuel, lodging, food, tolls) against the flight plus a rental car at the far end.</p>
+      </div>
+    </div>
 
     <h2>Explore Related Calculators</h2>
     <p>
       👉 <a href="/tools/road-trip-cost-calculator.html" style="color:var(--blue);font-weight:700">Road Trip Cost Calculator</a><br>
       👉 <a href="/tools/fuel-cost-calculator.html" style="color:var(--blue);font-weight:700">Trip Fuel Cost Calculator</a><br>
+      👉 <a href="/blog/how-to-calculate-road-trip-fuel-cost.html" style="color:var(--blue);font-weight:700">How to Calculate Road Trip Fuel Cost</a><br>
       👉 <a href="/tools/travel-time-calculator.html" style="color:var(--blue);font-weight:700">Travel Time Calculator</a>
     </p>
   </article>
