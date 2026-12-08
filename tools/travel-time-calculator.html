@@ -71,7 +71,64 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Travel Time Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/travel-time-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate estimated travel duration, driving time, and arrival time based on journey distance and average travel speed."
+  "description":"Calculate estimated travel duration, driving time, and arrival time based on journey distance and average travel speed.",
+  "dateModified":"2026-12-08"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate travel time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the distance by your average speed to get the moving time, then add your rest breaks: total travel time = (distance ÷ speed) + breaks. Your arrival time (ETA) is your departure time plus the total travel time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to drive 100 km?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At an average of 100 km/h it takes 1 hour; at 80 km/h it takes 1 hour 15 minutes; at 60 km/h it takes 1 hour 40 minutes. These are moving times — add rest breaks on top."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How often should I take a break on a long drive?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AAA recommends scheduling a break every two hours or every 100 miles, and the UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving. Stop sooner if you feel sleepy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my real drive time longer than the calculator says?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator uses one steady average speed. In real driving, traffic, towns, roadworks and stops pull your average below the posted limit — typically by roughly 10–20% on highways — so enter a realistic average, not the speed limit, and add your break time."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I convert decimal hours into hours and minutes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the decimal part by 60. For example, 3.25 hours is 3 hours and 15 minutes (0.25 × 60 = 15), not 3 hours 25 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is an ETA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ETA means estimated time of arrival — the clock time you expect to reach your destination. It is your departure time plus your total travel time, including rest breaks."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -144,7 +201,7 @@ footer a{color:#93c5fd;text-decoration:none}
       <div id="resultContainer" class="result-box" style="display:block">
         <div class="total-stat">
           <span>Total Journey Time</span>
-          <b id="resTotalFormatted">3 hr 36 min</b>
+          <b id="resTotalFormatted">3 hr 37 min</b>
         </div>
         <div class="eta-stat" id="resEtaWrap">
           <span>Estimated Arrival (ETA)</span>
@@ -152,7 +209,7 @@ footer a{color:#93c5fd;text-decoration:none}
         </div>
         <div class="result-stat" style="margin-top:10px">
           <span>Pure Moving Time</span>
-          <b id="resMovingTime">3 hr 6 min</b>
+          <b id="resMovingTime">3 hr 7 min</b>
         </div>
         <div class="result-stat">
           <span>Rest & Stop Time</span>
@@ -164,7 +221,7 @@ footer a{color:#93c5fd;text-decoration:none}
         </div>
         <div class="result-stat">
           <span>Effective Average Speed</span>
-          <b id="resEffectiveSpeed">77.6 km/h</b>
+          <b id="resEffectiveSpeed">77.5 km/h</b>
         </div>
       </div>
     </div>
@@ -179,17 +236,19 @@ Time = Distance ÷ Speed<br>
 Total Journey Time = (Distance ÷ Speed) + Rest Break Duration
       </div>
 
-      <p>For example, driving a distance of <strong>280 kilometers</strong> at an average speed of <strong>90 km/h</strong> requires 3.111 hours of movement (3 hours, 6 minutes). Adding a 30-minute rest break brings the total journey time to <strong>3 hours and 36 minutes</strong>.</p>
+      <p>For example, driving a distance of <strong>280 kilometers</strong> at an average speed of <strong>90 km/h</strong> requires 3.111 hours of movement (3 hours, 7 minutes, rounded to the nearest minute). Adding a 30-minute rest break brings the total journey time to <strong>3 hours and 37 minutes</strong>.</p>
 
       <p><strong>How long is 900 km in hours by car?</strong> At a typical car cruising speed of 80 km/h, 900 km takes 900 ÷ 80 = 11.25 hours — about <strong>11 hours 15 minutes</strong> of driving, before rest breaks. Enter 900 km and 80 km/h above to work out the exact time for your own trip.</p>
+
+      <p><strong>Reading decimal hours:</strong> the formula gives time in decimal hours, so convert the part after the decimal point by multiplying by 60 — 3.25 hours is 3 hours 15 minutes, not 3 hours 25 minutes. The calculator above does this conversion for you and shows both the hours-and-minutes time and the decimal figure.</p>
 
       <h3>Mathematical Time vs. Real-World Route Time</h3>
       <p>A simple mathematical travel time calculator provides a baseline benchmark. However, real-world driving times are influenced by several unpredictable variables:</p>
       <ul>
-        <li><strong>Traffic Density & Congestion:</strong> Bottlenecks around metropolitan rings, rush-hour volume, and construction zones can increase duration by 20% to 50%.</li>
+        <li><strong>Traffic Density & Congestion:</strong> Bottlenecks around metropolitan rings, rush-hour volume, and construction zones all pull your real average below the posted limit — as a planning rule, expect your average speed to run roughly 10–20% below the highway limit, not at it.</li>
         <li><strong>Road Topography & Speed Limits:</strong> Mountain passes, switchbacks, and urban traffic lights force lower average speeds than posted highway limits.</li>
         <li><strong>Weather Conditions:</strong> Rain, fog, or snow significantly reduce safe braking distances and travel velocity.</li>
-        <li><strong>Fuel & Rest Stops:</strong> On long trips (over 3 hours), physiological rest breaks are essential for road safety and fatigue prevention.</li>
+        <li><strong>Fuel & Rest Stops:</strong> On long trips (over 3 hours), rest breaks are essential for road safety and fatigue prevention. AAA recommends scheduling a break every two hours or every 100 miles, and the UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving.</li>
       </ul>
 
       <h3>Reference Speed & Time Benchmarks</h3>
@@ -213,6 +272,77 @@ Total Journey Time = (Distance ÷ Speed) + Rest Break Duration
         </table>
       </div>
 
+      <h3>How Often Should You Take a Break?</h3>
+      <p>Plan breaks into the trip before you leave. AAA recommends scheduling a break every two hours or every 100 miles on longer trips, and the UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — and to stop sooner if you feel sleepy. Enter your total break minutes in the calculator above and they are added to your arrival time.</p>
+
+      <div class="formula-box">
+600 km at 100 km/h = 6 hours of driving<br>
+Breaks after 2 and 4 hours: 2 breaks × 15 min = 30 min<br>
+Total = 6 hours + 30 min = 6 hours 30 min<br>
+Leave at 8:00 AM → arrive 2:30 PM
+      </div>
+
+      <h3>Same Trip at Different Speeds</h3>
+      <p>Speeding up saves less time than most drivers expect. Here is the default 280 km trip at six average speeds, each with the same 30-minute break added:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Average Speed</th>
+              <th>Moving Time</th>
+              <th>Total with 30-Min Break</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>60 km/h</td><td>4 hr 40 min</td><td>5 hr 10 min</td></tr>
+            <tr><td>70 km/h</td><td>4 hr</td><td>4 hr 30 min</td></tr>
+            <tr><td>80 km/h</td><td>3 hr 30 min</td><td>4 hr</td></tr>
+            <tr><td>90 km/h</td><td>3 hr 7 min</td><td>3 hr 37 min</td></tr>
+            <tr><td>100 km/h</td><td>2 hr 48 min</td><td>3 hr 18 min</td></tr>
+            <tr><td>110 km/h</td><td>2 hr 33 min</td><td>3 hr 3 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Going from 90 km/h to 110 km/h on this trip saves only 34 minutes — and only if you can actually hold that average for the whole journey.</p>
+
+      <h3>How Long Does It Take to Drive?</h3>
+      <p>Quick moving-time answers for common distances (no breaks included — add your stops on top). Times are rounded to the nearest minute.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Distance</th>
+              <th>At 60 km/h</th>
+              <th>At 80 km/h</th>
+              <th>At 100 km/h</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>50 km</td><td>50 min</td><td>38 min</td><td>30 min</td></tr>
+            <tr><td>100 km</td><td>1 hr 40 min</td><td>1 hr 15 min</td><td>1 hr</td></tr>
+            <tr><td>200 km</td><td>3 hr 20 min</td><td>2 hr 30 min</td><td>2 hr</td></tr>
+            <tr><td>300 km</td><td>5 hr</td><td>3 hr 45 min</td><td>3 hr</td></tr>
+            <tr><td>500 km</td><td>8 hr 20 min</td><td>6 hr 15 min</td><td>5 hr</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>How do you calculate travel time?</h3>
+      <p>Divide the distance by your average speed to get the moving time, then add your rest breaks: total travel time = (distance ÷ speed) + breaks. Your arrival time (ETA) is your departure time plus the total travel time.</p>
+      <h3>How long does it take to drive 100 km?</h3>
+      <p>At an average of 100 km/h it takes 1 hour; at 80 km/h it takes 1 hour 15 minutes; at 60 km/h it takes 1 hour 40 minutes. These are moving times — add rest breaks on top.</p>
+      <h3>How often should I take a break on a long drive?</h3>
+      <p>AAA recommends scheduling a break every two hours or every 100 miles, and the UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving. Stop sooner if you feel sleepy.</p>
+      <h3>Why is my real drive time longer than the calculator says?</h3>
+      <p>The calculator uses one steady average speed. In real driving, traffic, towns, roadworks and stops pull your average below the posted limit — typically by roughly 10–20% on highways — so enter a realistic average, not the speed limit, and add your break time.</p>
+      <h3>How do I convert decimal hours into hours and minutes?</h3>
+      <p>Multiply the decimal part by 60. For example, 3.25 hours is 3 hours and 15 minutes (0.25 × 60 = 15), not 3 hours 25 minutes.</p>
+      <h3>What is an ETA?</h3>
+      <p>ETA means estimated time of arrival — the clock time you expect to reach your destination. It is your departure time plus your total travel time, including rest breaks.</p>
+
+      <p style="font-size:13px">Last updated: 8 December 2026</p>
+
       <h3>Plan Your Route Accurately</h3>
       <p>Need accurate turnkey route measurements? Use our primary tools:</p>
       <p>
@@ -220,6 +350,7 @@ Total Journey Time = (Distance ÷ Speed) + Rest Break Duration
         👉 <a href="/tools/fuel-cost-calculator.html" style="color:var(--blue);font-weight:700">Calculate Fuel Consumption & Petrol Cost</a><br>
         👉 <a href="/tools/km-to-miles.html" style="color:var(--blue);font-weight:700">KM to Miles Unit Converter</a>
       </p>
+      <p>Want the method in more depth? Read our guide: <a href="/blog/how-to-estimate-driving-time.html" style="color:var(--blue);font-weight:700">How to Estimate Driving Time</a>.</p>
     </div>
   </section>
 </main>
