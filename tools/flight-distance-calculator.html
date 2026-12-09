@@ -41,6 +41,11 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
 .try-links a{display:inline-block;background:#edf5ff;color:var(--blue);border:1px solid #cce2fd;border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;text-decoration:none;font-size:14px;font-weight:600}
 .try-links a:hover{background:#dbeafe}
+.route-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.route-table th,.route-table td{border:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--muted)}
+.route-table th{background:#f1f5fb;color:var(--dark);font-size:13px}
+.route-table td:first-child{color:var(--dark);font-weight:600}
+.formula{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--dark);overflow-x:auto}
 .faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .faq-item h4{margin:0 0 6px;font-size:16px;color:var(--dark)}
 .faq-item p{margin:0;font-size:14.5px;color:var(--muted)}
@@ -56,7 +61,7 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Flight Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/flight-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "dateModified":"2026-11-20",
+  "dateModified":"2026-12-09",
   "description":"Calculate flight distance between cities and estimated flight time at 800 km/h. Karachi to Dubai is 1,190 km away — about 1.5 hours in the air."
 }
 </script>
@@ -128,6 +133,30 @@ footer a{color:#93c5fd;text-decoration:none}
         "@type": "Answer",
         "text": "This calculator estimates time in the air only — Karachi to Dubai is 1,190 km, about 1.5 hours in the air at 800 km/h. Airlines schedule gate-to-gate time, which adds taxiing, take-off, climb and landing: flydubai schedules Karachi to Dubai at 2 hours 25 minutes. Use the estimate for planning, and the airline's timetable for your actual departure and arrival."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the same flight take longer in one direction than the other?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Winds aloft push the plane along or hold it back, so the same route takes a different time in each direction. Karachi to Dubai is scheduled at 2 hours 25 minutes, but the return leg from Dubai to Karachi is scheduled at only 2 hours — 25 minutes shorter over the same 1,190 km. The calculator's in-air estimate is the same in both directions because it uses distance and cruising speed only; the airline's timetable reflects the winds on the day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the flight distance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Very accurate for planning: the haversine formula treats the Earth as a sphere, while the most precise methods use the WGS84 ellipsoid, and the two differ by under 0.5% — under 6 km on a 1,190 km route like Karachi to Dubai. Measuring between city centres instead of airports shifts the figure by a few kilometres either way. Remember that the great-circle distance is the minimum: the distance actually flown is usually 2–8% longer because aircraft follow airways and wind-optimised tracks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the flight distance in miles or nautical miles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karachi to Dubai is 1,190 km, which is 739 miles or 643 nautical miles. One kilometre is 0.621 miles, and one nautical mile is 1.852 km. In the main calculator, switch the unit toggle to Miles and the flight distance and estimated flight time are shown in miles instead of kilometres."
+      }
     }
   ]
 }
@@ -154,7 +183,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <section class="hero">
     <h1>Flight Distance Calculator (2026) – Distance & Time</h1>
     <p>Calculate flight distance between cities and estimated flight travel time. Enter your cities below — the result opens in the main calculator with Flight mode already selected.</p>
-    <p class="note">Updated 20 November 2026</p>
+    <p class="note">Updated 9 December 2026</p>
   </section>
 
   <section class="grid">
@@ -180,13 +209,33 @@ footer a{color:#93c5fd;text-decoration:none}
         <a href="/?from=Karachi%2C%20Pakistan&amp;to=Dubai%2C%20UAE&amp;mode=flight&amp;unit=km">Karachi → Dubai by air</a>
         <a href="/?from=Islamabad%2C%20Pakistan&amp;to=Dubai%2C%20UAE&amp;mode=flight&amp;unit=km">Islamabad → Dubai by air</a>
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Dubai%2C%20UAE&amp;mode=flight&amp;unit=km">Lahore → Dubai by air</a>
+        <a href="/?from=Karachi%2C%20Pakistan&amp;to=London%2C%20UK&amp;mode=flight&amp;unit=km">Karachi → London by air</a>
+        <a href="/?from=Lahore%2C%20Pakistan&amp;to=London%2C%20UK&amp;mode=flight&amp;unit=km">Lahore → London by air</a>
+        <a href="/?from=Islamabad%2C%20Pakistan&amp;to=London%2C%20UK&amp;mode=flight&amp;unit=km">Islamabad → London by air</a>
+        <a href="/?from=Karachi%2C%20Pakistan&amp;to=Jeddah%2C%20Saudi%20Arabia&amp;mode=flight&amp;unit=km">Karachi → Jeddah by air</a>
+        <a href="/?from=Karachi%2C%20Pakistan&amp;to=Kuala%20Lumpur%2C%20Malaysia&amp;mode=flight&amp;unit=km">Karachi → Kuala Lumpur by air</a>
+        <a href="/?from=Karachi%2C%20Pakistan&amp;to=Toronto%2C%20Canada&amp;mode=flight&amp;unit=km">Karachi → Toronto by air</a>
       </p>
-      <ul>
-        <li>Karachi → Dubai: 1,190 km, about 1 hour 29 minutes in the air</li>
-        <li>Islamabad → Dubai: 1,930 km, about 2 hours 25 minutes in the air</li>
-        <li>Lahore → Dubai: 1,985 km, about 2 hours 29 minutes in the air</li>
-      </ul>
-      <p>In-air times above are the straight-line distance divided by the typical cruising speed of 800 km/h. Scheduled flight times are longer because airlines count gate-to-gate time, including taxiing, take-off, climb and landing.</p>
+      <table class="route-table">
+        <tr><th>Route</th><th>Flight distance</th><th>In the air</th><th>Gate-to-gate estimate</th></tr>
+        <tr><td>Karachi → Dubai</td><td>1,190 km (739 mi)</td><td>1h 29m</td><td>~1h 59m</td></tr>
+        <tr><td>Islamabad → Dubai</td><td>1,930 km (1,199 mi)</td><td>2h 25m</td><td>~2h 55m</td></tr>
+        <tr><td>Lahore → Dubai</td><td>1,985 km (1,233 mi)</td><td>2h 29m</td><td>~2h 59m</td></tr>
+        <tr><td>Karachi → Jeddah</td><td>2,877 km (1,788 mi)</td><td>3h 36m</td><td>~4h 06m</td></tr>
+        <tr><td>Karachi → Kuala Lumpur</td><td>4,445 km (2,762 mi)</td><td>5h 33m</td><td>~6h 03m</td></tr>
+        <tr><td>Islamabad → London</td><td>6,071 km (3,772 mi)</td><td>7h 35m</td><td>~8h 05m</td></tr>
+        <tr><td>Lahore → London</td><td>6,315 km (3,924 mi)</td><td>7h 54m</td><td>~8h 24m</td></tr>
+        <tr><td>Karachi → London</td><td>6,338 km (3,938 mi)</td><td>7h 55m</td><td>~8h 25m</td></tr>
+        <tr><td>Karachi → Toronto</td><td>11,670 km (7,251 mi)</td><td>14h 35m</td><td>~15h 05m</td></tr>
+      </table>
+      <p>Distances above are great-circle distances between the two cities' airports. In-air times are the distance divided by the typical cruising speed of 800 km/h. The gate-to-gate estimate adds 30 minutes for taxiing, take-off, climb and landing — the same allowance other flight-distance calculators use — because airlines schedule gate-to-gate time, not time in the air.</p>
+      <h2>Why the real flight is longer than the straight line</h2>
+      <p>The great-circle distance is the shortest possible path, but it is not the path a plane actually flies. Aircraft follow airways and departure and arrival procedures, and they take wind-optimised tracks, so the distance actually flown is usually 2–8% longer than the great-circle distance. On top of that, every flight spends time taxiing, climbing and descending — about 30 minutes in total — which is why the gate-to-gate estimate in the table above is always half an hour longer than the in-air time.</p>
+      <p>Karachi to Dubai shows the gap clearly: the great-circle distance is 1,190 km, about 1 hour 29 minutes in the air, and the gate-to-gate estimate is about 1 hour 59 minutes — yet flydubai schedules the flight at 2 hours 25 minutes. The remaining difference is routing, winds and schedule padding. The return leg proves how much winds matter: Dubai to Karachi is scheduled at only 2 hours, 25 minutes shorter than the outbound flight on the same 1,190 km route.</p>
+      <h2>Worked example: Karachi to Dubai, step by step</h2>
+      <p>Flight distance is calculated with the haversine formula, the standard way to find the great-circle distance between two latitude/longitude pairs:</p>
+      <p class="formula">a = sin²(Δlat/2) + cos(lat₁) × cos(lat₂) × sin²(Δlon/2)<br>c = 2 × atan2(√a, √(1−a))<br>distance = 6,371 km × c</p>
+      <p>Karachi airport (24.91° N, 67.16° E) to Dubai airport (25.25° N, 55.37° E) gives a great-circle distance of about 1,190 km. Divide by the typical cruising speed of 800 km/h: 1,190 ÷ 800 = 1.49 hours, or about 1 hour 29 minutes in the air. Add 30 minutes for taxiing, take-off, climb and landing and the gate-to-gate estimate is about 1 hour 59 minutes — close to, but shorter than, flydubai's scheduled 2 hours 25 minutes, because the schedule also covers routing, winds and padding.</p>
       <h2>Related tools</h2>
       <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a> · <a href="/tools/driving-distance-calculator.html">Driving Distance Calculator</a> · <a href="/tools/train-distance-calculator.html">Train Distance Calculator</a></p>
     </div>
@@ -225,6 +274,18 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>Why is the scheduled flight time longer than this calculator's estimate?</h4>
       <p>This calculator estimates time in the air only — Karachi to Dubai is 1,190 km, about 1.5 hours in the air at 800 km/h. Airlines schedule gate-to-gate time, which adds taxiing, take-off, climb and landing: flydubai schedules Karachi to Dubai at 2 hours 25 minutes. Use the estimate for planning, and the airline's timetable for your actual departure and arrival.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Why does the same flight take longer in one direction than the other?</h4>
+      <p>Winds aloft push the plane along or hold it back, so the same route takes a different time in each direction. Karachi to Dubai is scheduled at 2 hours 25 minutes, but the return leg from Dubai to Karachi is scheduled at only 2 hours — 25 minutes shorter over the same 1,190 km. The calculator's in-air estimate is the same in both directions because it uses distance and cruising speed only; the airline's timetable reflects the winds on the day.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How accurate is the flight distance?</h4>
+      <p>Very accurate for planning: the haversine formula treats the Earth as a sphere, while the most precise methods use the WGS84 ellipsoid, and the two differ by under 0.5% — under 6 km on a 1,190 km route like Karachi to Dubai. Measuring between city centres instead of airports shifts the figure by a few kilometres either way. Remember that the great-circle distance is the minimum: the distance actually flown is usually 2–8% longer because aircraft follow airways and wind-optimised tracks.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What is the flight distance in miles or nautical miles?</h4>
+      <p>Karachi to Dubai is 1,190 km, which is 739 miles or 643 nautical miles. One kilometre is 0.621 miles, and one nautical mile is 1.852 km. In the main calculator, switch the unit toggle to Miles and the flight distance and estimated flight time are shown in miles instead of kilometres.</p>
     </div>
   </section>
 </main>
