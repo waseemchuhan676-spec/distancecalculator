@@ -41,6 +41,10 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
 .try-links a{display:inline-block;background:#edf5ff;color:var(--blue);border:1px solid #cce2fd;border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;text-decoration:none;font-size:14px;font-weight:600}
 .try-links a:hover{background:#dbeafe}
+.table-wrap{overflow-x:auto}
+.article table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--muted)}
+.article th{background:#f8fafc;color:var(--dark);white-space:nowrap}
 .faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .faq-item h4{margin:0 0 6px;font-size:16px;color:var(--dark)}
 .faq-item p{margin:0;font-size:14.5px;color:var(--muted)}
@@ -56,7 +60,8 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Driving Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/driving-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate driving distance between cities and estimated car travel time with our driving distance calculator. Road routing geometry at a typical car cruising speed of 80 km/h — actual drive times vary with traffic, road conditions, and stops."
+  "description":"Calculate driving distance between cities and estimated car travel time with our driving distance calculator. Road routing geometry at a typical car cruising speed of 80 km/h — actual drive times vary with traffic, road conditions, and stops.",
+  "dateModified":"2026-12-10"
 }
 </script>
 <script type="application/ld+json">
@@ -122,6 +127,46 @@ footer a{color:#93c5fd;text-decoration:none}
     },
     {
       "@type": "Question",
+      "name": "How long does it take to drive 100 km?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About 1 hour at 100 km/h, 1 hour 15 minutes at 80 km/h, and 2 hours at 50 km/h — before rest stops. Traffic, road works and breaks add time on top, so treat these as planning figures, not exact arrival times."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far can I drive in a day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate the fuel cost of a driving trip?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the distance by your car’s fuel economy: litres used = distance in km × L/100 km ÷ 100. For example, a 375 km trip at 7 L/100 km uses 26.25 litres — multiply that by your local pump price per litre for the one-way cost, and double it for the return trip."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the formula for driving time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Driving time = distance ÷ average speed. For example, 300 km at an average of 90 km/h takes 300 ÷ 90 = 3 hours 20 minutes of driving. Add your rest breaks on top — two 15-minute breaks make the trip 3 hours 50 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many kilometres are in a mile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One mile equals 1.609 kilometres. Multiply miles by 1.609 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can I use this as a highway distance calculator?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -171,14 +216,66 @@ footer a{color:#93c5fd;text-decoration:none}
 
     <div class="card article">
       <h2>How driving distance between cities is calculated</h2>
-      <p>Driving distance follows road routing geometry — the road route a car would typically follow between the two places. Estimated car travel time uses a typical car cruising speed of 80 km/h.</p>
+      <p>Driving distance follows the road route a car would typically follow between the two places. The main calculator routes on real roads using OSRM (OpenStreetMap routing), so the figure is the road distance — not the straight-line distance. Estimated car travel time uses a typical car cruising speed of 80 km/h.</p>
+      <p>The driving-time formula is simple: <strong>time = distance ÷ average speed</strong>. Average speed is not the speed limit — junctions, towns, traffic and stops pull it below the posted limit, so 80 km/h is used here as a planning average. On a fast motorway route the real average is higher: the Lahore–Islamabad route page, for example, gives about 4 hours 25 minutes for the same 375 km on the M-2.</p>
       <p><strong>Honest note:</strong> actual drive times vary with traffic, road conditions, and stops, so this is a planning estimate, not an exact arrival time.</p>
       <h2>Try a popular driving route</h2>
       <p class="try-links">
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=car&amp;unit=km">Lahore → Islamabad by car</a>
         <a href="/?from=Karachi%2C%20Pakistan&amp;to=Lahore%2C%20Pakistan&amp;mode=car&amp;unit=km">Karachi → Lahore by car</a>
         <a href="/?from=New%20York%2C%20USA&amp;to=Boston%2C%20USA&amp;mode=car&amp;unit=km">New York → Boston by car</a>
+        <a href="/?from=London%2C%20UK&amp;to=Manchester%2C%20UK&amp;mode=car&amp;unit=km">London → Manchester by car</a>
+        <a href="/?from=Toronto%2C%20Canada&amp;to=Ottawa%2C%20Canada&amp;mode=car&amp;unit=km">Toronto → Ottawa by car</a>
+        <a href="/?from=Sydney%2C%20Australia&amp;to=Canberra%2C%20Australia&amp;mode=car&amp;unit=km">Sydney → Canberra by car</a>
+        <a href="/?from=Los%20Angeles%2C%20USA&amp;to=San%20Diego%2C%20USA&amp;mode=car&amp;unit=km">Los Angeles → San Diego by car</a>
       </p>
+      <h2>Driving time by distance and speed</h2>
+      <p>Driving time is distance divided by average speed. This table shows pure driving time, before stops — add your breaks on top.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Distance</th><th>At 50 km/h</th><th>At 80 km/h</th><th>At 100 km/h</th></tr>
+        <tr><td>50 km (31 mi)</td><td>1 h</td><td>38 min</td><td>30 min</td></tr>
+        <tr><td>100 km (62 mi)</td><td>2 h</td><td>1 h 15 min</td><td>1 h</td></tr>
+        <tr><td>200 km (124 mi)</td><td>4 h</td><td>2 h 30 min</td><td>2 h</td></tr>
+        <tr><td>300 km (186 mi)</td><td>6 h</td><td>3 h 45 min</td><td>3 h</td></tr>
+        <tr><td>500 km (311 mi)</td><td>10 h</td><td>6 h 15 min</td><td>5 h</td></tr>
+        <tr><td>1,000 km (621 mi)</td><td>20 h</td><td>12 h 30 min</td><td>10 h</td></tr>
+      </table></div>
+      <p>For example, a 100 km drive takes about 1 hour at 100 km/h, 1 hour 15 minutes at 80 km/h, and 2 hours at 50 km/h — before any stops.</p>
+      <h2>Worked example: 300 km with rest breaks</h2>
+      <p>A 300 km drive at an average of 90 km/h takes 300 ÷ 90 = 3 hours 20 minutes of driving. With two 15-minute breaks, the trip takes 3 hours 50 minutes — leave at 08:30 and you arrive at about 12:20. The same maths at the 80 km/h planning speed: the 375 km Lahore–Islamabad drive is 375 ÷ 80 = about 4 hours 41 minutes before stops.</p>
+      <h2>Rest breaks and how far you can drive in a day</h2>
+      <p>The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving, and advises against long journeys between midnight and 6 am, when alertness is at its lowest. As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km; with a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. Split anything longer over two days rather than pushing through tired.</p>
+      <h2>Popular driving distances</h2>
+      <p>Typical road distances and driving times from our route guides. Times exclude rest stops — add breaks using the table above.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Route</th><th>Road distance</th><th>Typical driving time</th></tr>
+        <tr><td><a href="/routes/lahore-to-islamabad.html">Lahore → Islamabad</a></td><td>~375 km</td><td>about 4 h 25 min</td></tr>
+        <tr><td><a href="/routes/karachi-to-hyderabad.html">Karachi → Hyderabad</a></td><td>~161 km</td><td>about 1 h 53 min</td></tr>
+        <tr><td><a href="/routes/lahore-to-multan.html">Lahore → Multan</a></td><td>~330 km</td><td>about 3 h 46 min</td></tr>
+        <tr><td><a href="/routes/karachi-to-lahore.html">Karachi → Lahore</a></td><td>~1,215 km</td><td>about 15 h 30 min</td></tr>
+        <tr><td><a href="/routes/karachi-to-islamabad.html">Karachi → Islamabad</a></td><td>~1,418 km</td><td>about 16 h 30 min</td></tr>
+        <tr><td><a href="/distance/new-york-to-boston.html">New York → Boston</a></td><td>346 km (215 mi)</td><td>3.5–4.5 hours</td></tr>
+        <tr><td><a href="/distance/los-angeles-to-san-diego.html">Los Angeles → San Diego</a></td><td>193 km (120 mi)</td><td>2–3 hours</td></tr>
+        <tr><td><a href="/distance/london-to-manchester.html">London → Manchester</a></td><td>335 km (208 mi)</td><td>4–4.5 hours</td></tr>
+        <tr><td><a href="/distance/toronto-to-ottawa.html">Toronto → Ottawa</a></td><td>450 km (280 mi)</td><td>about 4.5 hours</td></tr>
+        <tr><td><a href="/distance/sydney-to-canberra.html">Sydney → Canberra</a></td><td>280 km (174 mi)</td><td>3–3.5 hours</td></tr>
+      </table></div>
+      <h2>Kilometres to miles — quick conversion</h2>
+      <p>One mile equals 1.609 kilometres, so multiply kilometres by 0.621371 to get miles. For example, 100 km is 62.14 miles.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Kilometres</th><th>Miles</th></tr>
+        <tr><td>1 km</td><td>0.62 miles</td></tr>
+        <tr><td>5 km</td><td>3.11 miles</td></tr>
+        <tr><td>10 km</td><td>6.21 miles</td></tr>
+        <tr><td>25 km</td><td>15.53 miles</td></tr>
+        <tr><td>50 km</td><td>31.07 miles</td></tr>
+        <tr><td>100 km</td><td>62.14 miles</td></tr>
+        <tr><td>250 km</td><td>155.34 miles</td></tr>
+        <tr><td>500 km</td><td>310.69 miles</td></tr>
+        <tr><td>1,000 km</td><td>621.37 miles</td></tr>
+      </table></div>
+      <h2>How to estimate the fuel cost of a driving trip</h2>
+      <p>If your car’s economy is in litres per 100 km, the fuel used is <strong>distance in km × L/100 km ÷ 100</strong>. For example, a 375 km trip at 7 L/100 km uses 375 × 7 ÷ 100 = 26.25 litres — multiply that by your local pump price per litre for the one-way cost, and double it for the return trip. Use our <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> to work it out for your car and price.</p>
       <h2>Related tools</h2>
       <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a></p>
     </div>
@@ -213,6 +310,26 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>How do I find the driving distance between 2 places in miles by car?</h4>
       <p>Enter your two places, open the result in the main calculator with Car / Driving mode, and switch the unit toggle to Miles — the driving distance between the two places and the estimated driving time between cities are then shown in miles.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How long does it take to drive 100 km?</h4>
+      <p>About 1 hour at 100 km/h, 1 hour 15 minutes at 80 km/h, and 2 hours at 50 km/h — before rest stops. Traffic, road works and breaks add time on top, so treat these as planning figures, not exact arrival times.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How far can I drive in a day?</h4>
+      <p>As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How do I calculate the fuel cost of a driving trip?</h4>
+      <p>Multiply the distance by your car’s fuel economy: litres used = distance in km × L/100 km ÷ 100. For example, a 375 km trip at 7 L/100 km uses 26.25 litres — multiply that by your local pump price per litre for the one-way cost, and double it for the return trip.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What is the formula for driving time?</h4>
+      <p>Driving time = distance ÷ average speed. For example, 300 km at an average of 90 km/h takes 300 ÷ 90 = 3 hours 20 minutes of driving. Add your rest breaks on top — two 15-minute breaks make the trip 3 hours 50 minutes.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How many kilometres are in a mile?</h4>
+      <p>One mile equals 1.609 kilometres. Multiply miles by 1.609 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles.</p>
     </div>
     <div class="faq-item">
       <h4>Can I use this as a highway distance calculator?</h4>
