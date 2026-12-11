@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Bike Distance Calculator – Bicycle Distance & Travel Time</title>
-<meta name="description" content="Calculate bike distance and cycling travel time between two cities. Routing at a typical 16 km/h — times vary with route, terrain, and stops.">
+<meta name="description" content="Calculate bike distance and cycling travel time between two cities, plus a quick on-page estimator that solves distance, time or speed from the other two. Routing at a typical 16 km/h — times vary with route, terrain, and stops.">
 <meta name="keywords" content="bike distance calculator, bicycle distance calculator, biking distance calculator, bike travel time calculator, how far by bike">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/bike-distance-calculator.html">
@@ -36,6 +36,12 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .btn-primary{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;box-shadow:0 4px 15px rgba(21,101,192,0.3)}
 .btn-secondary{background:#edf5ff;color:var(--blue);border:1px solid #cce2fd}
 .note{font-size:13px;color:var(--muted);margin-top:12px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--muted)}
+th{background:#f8fafc;color:var(--dark)}
+.result{font-size:15px;font-weight:700;color:var(--dark);margin-top:14px}
+.est-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:600px){.est-grid{grid-template-columns:1fr}}
 .article h2{font-size:22px;margin:24px 0 10px;color:var(--dark)}
 .article p{color:var(--muted);font-size:15.5px}
 .article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
@@ -56,7 +62,8 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Bike Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/bike-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate bike distance and estimated cycling travel time between two cities. Cycling-friendly routing geometry at a typical cycling speed of 16 km/h — actual ride times vary with route, terrain, and stops."
+  "description":"Calculate bike distance and estimated cycling travel time between two cities. Cycling-friendly routing geometry at a typical cycling speed of 16 km/h — actual ride times vary with route, terrain, and stops.",
+  "dateModified":"2026-12-11"
 }
 </script>
 <script type="application/ld+json">
@@ -96,7 +103,48 @@ footer a{color:#93c5fd;text-decoration:none}
         "text": "Yes. The calculator supports global locations including cities and towns worldwide, so you can estimate bike distance for international city pairs as well."
       }
     }
-  , { "@type": "Question", "name": "How long does it take to cycle between cities?", "acceptedAnswer": { "@type": "Answer", "text": "Divide the bike distance between the two cities by the typical cycling speed of 16 km/h for an estimate — for example, an 80 km ride takes about 5 hours at that speed. Actual times vary with route, terrain, fitness, and stops, so treat it as a planning estimate." } } ]
+    ,
+    {
+      "@type": "Question",
+      "name": "How long does it take to cycle between cities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the bike distance between the two cities by the typical cycling speed of 16 km/h for an estimate — for example, an 80 km ride takes about 5 hours at that speed. Actual times vary with route, terrain, fitness, and stops, so treat it as a planning estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How far can I bike in an hour?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In one hour you cover your average speed: about 15–18 km at a relaxed pace on a city or trekking bike, 18–22 km as a fit leisure rider, and 25–28 km as a trained road cyclist, on mostly flat terrain. Hills, wind and stops lower your average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to bike 10 km?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the distance by your average speed: 10 km takes about 38 minutes at 16 km/h, 30 minutes at 20 km/h and 24 minutes at 25 km/h of riding time, before any stops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good average cycling speed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For planning, 16 km/h is a realistic figure for city-to-city rides: relaxed riders average about 15–18 km/h, fit leisure riders 18–22 km/h, and trained road cyclists 25–28 km/h on mostly flat terrain. Use the average from a similar ride you have already done when you have one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I allow for stops and hills?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing, and plan the ride for about 80% of the time you have so a delay does not make you late."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -141,6 +189,27 @@ footer a{color:#93c5fd;text-decoration:none}
       <h2>How bike distance between cities is calculated</h2>
       <p>Bike distance follows cycling-friendly routing geometry — the path a cyclist would typically follow between the two places. Estimated travel time uses a typical cycling speed of 16 km/h.</p>
       <p><strong>Honest note:</strong> actual ride times vary with route, terrain, fitness, and stops, so this is a planning estimate, not an exact schedule.</p>
+      <h2>How far can you bike in an hour?</h2>
+      <p>In one hour you cover your average speed, so the answer depends on the rider and the bike. On mostly flat terrain, these are realistic planning figures:</p>
+      <table>
+        <tr><th>Rider</th><th>Average speed</th><th>Distance in 1 hour</th></tr>
+        <tr><td>Relaxed pace, city or trekking bike</td><td>15–18 km/h</td><td>15–18 km</td></tr>
+        <tr><td>Fit leisure rider, trekking or gravel bike</td><td>18–22 km/h</td><td>18–22 km</td></tr>
+        <tr><td>Trained road cyclist</td><td>25–28 km/h</td><td>25–28 km</td></tr>
+        <tr><td>E-bike with assistance</td><td>20–25 km/h</td><td>20–25 km</td></tr>
+      </table>
+      <p>Our city-to-city time estimate uses 16 km/h, which sits inside the relaxed range — a deliberately cautious planning figure. Hills, wind, traffic lights and stops all lower your real average.</p>
+      <h2>How long does a bike ride take?</h2>
+      <p>Riding time is distance divided by average speed. These are riding times only, before stops:</p>
+      <table>
+        <tr><th>Distance</th><th>At 16 km/h</th><th>At 20 km/h</th><th>At 25 km/h</th></tr>
+        <tr><td>10 km</td><td>38 min</td><td>30 min</td><td>24 min</td></tr>
+        <tr><td>20 km</td><td>1 h 15 min</td><td>1 h</td><td>48 min</td></tr>
+        <tr><td>50 km</td><td>3 h 08 min</td><td>2 h 30 min</td><td>2 h</td></tr>
+        <tr><td>100 km</td><td>6 h 15 min</td><td>5 h</td><td>4 h</td></tr>
+      </table>
+      <h2>Allow for stops and hills</h2>
+      <p>Add your expected stop minutes on top of riding time — cafe breaks, traffic lights and map checks are not in the formula. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing. A good habit is to plan the ride for about 80% of the time you have, so a delay does not make you late.</p>
       <h2>Try a popular bike route</h2>
       <p class="try-links">
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=bicycle&amp;unit=km">Lahore → Islamabad by bike</a>
@@ -150,6 +219,30 @@ footer a{color:#93c5fd;text-decoration:none}
       <h2>Related tools</h2>
       <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a></p>
     </div>
+  </section>
+
+  <section class="card article" style="margin-bottom:30px">
+    <h2 style="margin-top:0">Quick estimator: distance, time or speed</h2>
+    <p>Fill in any two values and the estimator solves the third, using distance = average speed × time. Results are shown in km and miles.</p>
+    <div class="est-grid">
+      <div>
+        <label class="label" for="estDist">Distance (km)</label>
+        <input id="estDist" type="number" min="0" step="any" placeholder="e.g. 50">
+      </div>
+      <div>
+        <label class="label" for="estSpeed">Average speed (km/h)</label>
+        <input id="estSpeed" type="number" min="0" step="any" placeholder="e.g. 16" value="16">
+      </div>
+      <div>
+        <label class="label" for="estTime">Time riding (hours)</label>
+        <input id="estTime" type="number" min="0" step="any" placeholder="e.g. 2">
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn btn-primary" id="estBtn" type="button">Estimate the missing value</button>
+    </div>
+    <p class="result" id="estResult">Enter any two values above.</p>
+    <p class="note">A planning estimate only — real rides vary with wind, hills, surface, traffic and stops.</p>
   </section>
 
   <section class="article">
@@ -173,6 +266,22 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>How long does it take to cycle between cities?</h4>
       <p>Divide the bike distance between the two cities by the typical cycling speed of 16 km/h for an estimate — for example, an 80 km ride takes about 5 hours at that speed. Actual times vary with route, terrain, fitness, and stops, so treat it as a planning estimate.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How far can I bike in an hour?</h4>
+      <p>In one hour you cover your average speed: about 15–18 km at a relaxed pace on a city or trekking bike, 18–22 km as a fit leisure rider, and 25–28 km as a trained road cyclist, on mostly flat terrain. Hills, wind and stops lower your average.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How long does it take to bike 10 km?</h4>
+      <p>Divide the distance by your average speed: 10 km takes about 38 minutes at 16 km/h, 30 minutes at 20 km/h and 24 minutes at 25 km/h of riding time, before any stops.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What is a good average cycling speed?</h4>
+      <p>For planning, 16 km/h is a realistic figure for city-to-city rides: relaxed riders average about 15–18 km/h, fit leisure riders 18–22 km/h, and trained road cyclists 25–28 km/h on mostly flat terrain. Use the average from a similar ride you have already done when you have one.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How do I allow for stops and hills?</h4>
+      <p>Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing, and plan the ride for about 80% of the time you have so a delay does not make you late.</p>
     </div>
   </section>
 </main>
@@ -201,6 +310,30 @@ document.getElementById('swapBtn').addEventListener('click', function () {
   var tmp = f.value;
   f.value = t.value;
   t.value = tmp;
+});
+document.getElementById('estBtn').addEventListener('click', function () {
+  var d = parseFloat(document.getElementById('estDist').value);
+  var v = parseFloat(document.getElementById('estSpeed').value);
+  var t = parseFloat(document.getElementById('estTime').value);
+  var out = document.getElementById('estResult');
+  var filled = [!isNaN(d), !isNaN(v), !isNaN(t)].filter(Boolean).length;
+  if (filled !== 2) { out.textContent = 'Fill in any two of the three values — distance, speed or time.'; return; }
+  if ((d !== d || v !== v || t !== t) || (d <= 0 && !isNaN(d)) || (v <= 0 && !isNaN(v)) || (t <= 0 && !isNaN(t))) { out.textContent = 'Please enter positive numbers only.'; return; }
+  function fmtTime(h) {
+    var m = Math.round(h * 60);
+    return m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min' : m + ' min';
+  }
+  function mi(km) { return (km / 1.609344).toFixed(1); }
+  if (isNaN(d)) {
+    var dist = v * t;
+    out.textContent = 'Distance: ' + dist.toFixed(1) + ' km (' + mi(dist) + ' miles) at ' + v + ' km/h for ' + fmtTime(t) + '.';
+  } else if (isNaN(t)) {
+    var hrs = d / v;
+    out.textContent = 'Riding time: ' + fmtTime(hrs) + ' for ' + d + ' km at ' + v + ' km/h (' + mi(d) + ' miles). Add your stop minutes on top.';
+  } else {
+    var spd = d / t;
+    out.textContent = 'Average speed: ' + spd.toFixed(1) + ' km/h (' + (spd / 1.609344).toFixed(1) + ' mph) for ' + d + ' km in ' + fmtTime(t) + '.';
+  }
 });
 </script>
 
