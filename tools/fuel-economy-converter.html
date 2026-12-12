@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Fuel Economy & Mileage Calculator – MPG to L/100km & km/L</title>
-<meta name="description" content="Convert fuel economy instantly with this mileage calculator — MPG (US & UK), km/L and L/100km, all at once. US and UK gallons kept apart, with formulas and comparison charts.">
+<meta name="description" content="Convert fuel economy instantly — MPG (US & UK), km/L and L/100km, all at once. Formulas, worked examples, EPA benchmarks and comparison charts included.">
 <meta name="keywords" content="fuel economy converter, mpg to l 100km, kml to mpg, mpg us to imperial, gas mileage conversion, fuel consumption converter, mileage calculator, mileage calculator km, mpg calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/fuel-economy-converter.html">
@@ -46,6 +46,7 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{padding:8px 12px;border:1px solid #e2e8f0;text-align:left}
 th{background:#f8fafc;font-weight:700}
+.updated{font-size:13px;color:var(--muted);margin-top:8px}
 footer{background:#0b1f33;color:#94a3b8;padding:28px 0;text-align:center;font-size:14px;margin-top:40px}
 footer a{color:#93c5fd;text-decoration:none}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
@@ -58,7 +59,21 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Fuel Economy Converter",
   "url":"https://distancecalculator-theta.vercel.app/tools/fuel-economy-converter.html",
   "applicationCategory":"UtilityApplication",
-  "description":"Convert fuel economy instantly with this mileage calculator — MPG (US & UK), km/L and L/100km, all at once. US and UK gallons kept apart, with formulas and comparison charts."
+  "description":"Convert fuel economy instantly — MPG (US & UK), km/L and L/100km, all at once. Formulas, worked examples, EPA benchmarks and comparison charts included.",
+  "dateModified":"2026-12-12"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I convert MPG to L/100km?","acceptedAnswer":{"@type":"Answer","text":"Divide 235.215 by the MPG figure for US gallons — for example, 30 MPG (US) is 235.215 ÷ 30 = 7.84 L/100km. For UK (imperial) gallons, divide 282.481 instead: 30 MPG (UK) is 9.42 L/100km."}},
+    {"@type":"Question","name":"How do I convert L/100km to MPG?","acceptedAnswer":{"@type":"Answer","text":"Use the same constants in reverse: divide 235.215 by the L/100km figure for US MPG, or 282.481 for UK MPG. For example, 8 L/100km is 235.215 ÷ 8 = 29.40 MPG (US) and 282.481 ÷ 8 = 35.31 MPG (UK)."}},
+    {"@type":"Question","name":"How do I convert km/L to MPG?","acceptedAnswer":{"@type":"Answer","text":"Multiply km/L by 2.35215 for US MPG or by 2.82481 for UK MPG. For example, 12.75 km/L is 12.75 × 2.35215 = 30 MPG (US)."}},
+    {"@type":"Question","name":"What is a good fuel economy?","acceptedAnswer":{"@type":"Answer","text":"For a modern petrol car, 30–40 MPG (5.9–7.8 L/100km) is solid, and hybrids reach 45–55 MPG (4.3–5.2 L/100km). Anything below 20 MPG (above 11.8 L/100km) is thirsty. The average new model-year 2024 vehicle in the US managed 27.2 MPG (8.65 L/100km), according to the EPA Automotive Trends Report."}},
+    {"@type":"Question","name":"Why is UK MPG higher than US MPG?","acceptedAnswer":{"@type":"Answer","text":"The imperial gallon (4.54609 litres) is about 20% larger than the US gallon (3.785411784 litres), so the same car travels further on one imperial gallon. A car rated 30 MPG (US) is 36.03 MPG (UK) — identical efficiency, different gallon."}}
+  ]
 }
 </script>
 </head>
@@ -83,6 +98,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <section class="hero">
     <h1>Fuel Economy Converter – MPG to L/100km & km/L</h1>
     <p>Convert seamlessly between MPG (US), MPG (UK Imperial), km/L, and L/100 km with real-time bidirectional calculation — a mileage calculator for km and miles alike.</p>
+    <p class="updated">Updated 12 December 2026</p>
   </section>
 
   <section class="grid">
@@ -136,6 +152,9 @@ MPG (UK) = MPG (US) × 1.20095<br>
 MPG (US) = km/L × 2.35214583
       </div>
 
+      <h3>Where the 235.215 and 282.481 Constants Come From</h3>
+      <p>The constants are not rounded guesses — they are built from three exact definitions: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 litres (231 cubic inches) and 1 imperial gallon = 4.54609 litres. So 235.214583 = 100 × 3.785411784 ÷ 1.609344, and 282.480936 = 100 × 4.54609 ÷ 1.609344. The same constants work in both directions, because MPG and L/100km are reciprocals of each other.</p>
+
       <h3>Why is MPG UK Higher than MPG US?</h3>
       <p>An Imperial (UK) gallon is approximately <strong>20% larger</strong> than a US customary liquid gallon:</p>
       <ul>
@@ -156,19 +175,86 @@ MPG (US) = km/L × 2.35214583
               <th>L/100 km</th>
               <th>km/L</th>
               <th>MPG (UK)</th>
+              <th>Typical vehicle</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>15 MPG</td><td>15.68</td><td>6.38</td><td>18.01 MPG</td></tr>
-            <tr><td>20 MPG</td><td>11.76</td><td>8.50</td><td>24.02 MPG</td></tr>
-            <tr><td>25 MPG</td><td>9.41</td><td>10.63</td><td>30.02 MPG</td></tr>
-            <tr><td>30 MPG</td><td>7.84</td><td>12.75</td><td>36.03 MPG</td></tr>
-            <tr><td>35 MPG</td><td>6.72</td><td>14.88</td><td>42.03 MPG</td></tr>
-            <tr><td>40 MPG</td><td>5.88</td><td>17.01</td><td>48.04 MPG</td></tr>
-            <tr><td>50 MPG</td><td>4.70</td><td>21.26</td><td>60.05 MPG</td></tr>
+            <tr><td>15 MPG</td><td>15.68</td><td>6.38</td><td>18.01 MPG</td><td>Full-size pickup</td></tr>
+            <tr><td>20 MPG</td><td>11.76</td><td>8.50</td><td>24.02 MPG</td><td>Large SUV</td></tr>
+            <tr><td>25 MPG</td><td>9.41</td><td>10.63</td><td>30.02 MPG</td><td>Mid-size SUV</td></tr>
+            <tr><td>30 MPG</td><td>7.84</td><td>12.75</td><td>36.03 MPG</td><td>Mid-size sedan</td></tr>
+            <tr><td>35 MPG</td><td>6.72</td><td>14.88</td><td>42.03 MPG</td><td>Compact sedan</td></tr>
+            <tr><td>40 MPG</td><td>5.88</td><td>17.01</td><td>48.04 MPG</td><td>Compact car</td></tr>
+            <tr><td>50 MPG</td><td>4.70</td><td>21.26</td><td>60.05 MPG</td><td>Hybrid sedan</td></tr>
           </tbody>
         </table>
       </div>
+
+      <h3>Worked Examples</h3>
+      <p><strong>40 MPG (US) to L/100km:</strong> 235.214583 ÷ 40 = <strong>5.88 L/100km</strong>. The same car is 40 × 0.425144 = <strong>17.01 km/L</strong> and 40 × 1.20095 = <strong>48.04 MPG (UK)</strong>.</p>
+      <p><strong>8 L/100km to MPG:</strong> 235.214583 ÷ 8 = <strong>29.40 MPG (US)</strong>, and 282.480936 ÷ 8 = <strong>35.31 MPG (UK)</strong>. In km/L that is 100 ÷ 8 = <strong>12.50 km/L</strong>.</p>
+      <p><strong>50 MPG (UK) to US MPG:</strong> 50 ÷ 1.20095 = <strong>41.63 MPG (US)</strong>, and 282.480936 ÷ 50 = <strong>5.65 L/100km</strong>. A "50 MPG" figure from a UK review is only about 41.6 MPG on a US window sticker — always check which gallon a figure uses before comparing.</p>
+
+      <h3>How to Calculate Your Own Fuel Economy</h3>
+      <p>Use the full-tank method: fill the tank until the pump clicks off and note the odometer, drive as normal, then fill up the same way and note how much fuel went in. For litres per 100 km, divide the litres by the kilometres and multiply by 100; for MPG, divide the miles driven by the gallons added.</p>
+      <p><strong>Example:</strong> you fill up at 45,200 km and again at 45,812 km, when 41.3 litres go in. The distance is 612 km, so 41.3 ÷ 612 × 100 = <strong>6.7 L/100km</strong>. In US units: 350 miles on 12.5 US gallons is 350 ÷ 12.5 = <strong>28.0 MPG</strong>, which is 235.215 ÷ 28 = <strong>8.40 L/100km</strong> and <strong>11.90 km/L</strong>.</p>
+
+      <h3>MPG Gains Are Not Equal</h3>
+      <p>Because the relationship is reciprocal, equal MPG improvements do not save equal fuel. Going from 10 to 20 MPG cuts consumption from 23.52 to 11.76 L/100km — a saving of 11.76 litres per 100 km. Going from 30 to 40 MPG only cuts it from 7.84 to 5.88 L/100km, a saving of 1.96. That is also why MPG figures should never be averaged directly — average in L/100km (or gallons per mile) instead.</p>
+
+      <h3>What Is a Good Fuel Economy?</h3>
+      <p>For a modern petrol car, <strong>30–40 MPG (5.9–7.8 L/100km) is solid</strong>, and hybrids reach 45–55 MPG (4.3–5.2 L/100km). Anything below 20 MPG (above 11.8 L/100km) is thirsty. For scale, the average new model-year 2024 vehicle in the US managed <strong>27.2 MPG (8.65 L/100km)</strong> in real-world driving — a record high, according to the EPA Automotive Trends Report. EPA averages by vehicle type for model year 2024:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Vehicle type</th>
+              <th>Average MPG (US)</th>
+              <th>L/100km</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Car SUV</td><td>39.2</td><td>6.00</td></tr>
+            <tr><td>Sedan / wagon</td><td>33.5</td><td>7.02</td></tr>
+            <tr><td>Minivan / van</td><td>26.1</td><td>9.01</td></tr>
+            <tr><td>Truck SUV</td><td>25.7</td><td>9.15</td></tr>
+            <tr><td>Pickup</td><td>20.5</td><td>11.47</td></tr>
+            <tr><td><strong>All new vehicles</strong></td><td><strong>27.2</strong></td><td><strong>8.65</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>L/100km Reference Table</h3>
+      <p>If your figure starts in litres per 100 km — the unit on most European, Canadian and Australian spec sheets — read across for the equivalents:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>L/100 km</th>
+              <th>MPG (US)</th>
+              <th>MPG (UK)</th>
+              <th>km/L</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>4</td><td>58.80</td><td>70.62</td><td>25.00</td></tr>
+            <tr><td>5</td><td>47.04</td><td>56.50</td><td>20.00</td></tr>
+            <tr><td>6</td><td>39.20</td><td>47.08</td><td>16.67</td></tr>
+            <tr><td>8</td><td>29.40</td><td>35.31</td><td>12.50</td></tr>
+            <tr><td>10</td><td>23.52</td><td>28.25</td><td>10.00</td></tr>
+            <tr><td>12</td><td>19.60</td><td>23.54</td><td>8.33</td></tr>
+            <tr><td>15</td><td>15.68</td><td>18.83</td><td>6.67</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Frequently Asked Questions</h3>
+      <p><strong>How do I convert MPG to L/100km?</strong><br>Divide 235.215 by the MPG figure for US gallons — for example, 30 MPG (US) is 235.215 ÷ 30 = 7.84 L/100km. For UK (imperial) gallons, divide 282.481 instead: 30 MPG (UK) is 9.42 L/100km.</p>
+      <p><strong>How do I convert L/100km to MPG?</strong><br>Use the same constants in reverse: divide 235.215 by the L/100km figure for US MPG, or 282.481 for UK MPG. For example, 8 L/100km is 235.215 ÷ 8 = 29.40 MPG (US) and 282.481 ÷ 8 = 35.31 MPG (UK).</p>
+      <p><strong>How do I convert km/L to MPG?</strong><br>Multiply km/L by 2.35215 for US MPG or by 2.82481 for UK MPG. For example, 12.75 km/L is 12.75 × 2.35215 = 30 MPG (US).</p>
+      <p><strong>What is a good fuel economy?</strong><br>For a modern petrol car, 30–40 MPG (5.9–7.8 L/100km) is solid, and hybrids reach 45–55 MPG (4.3–5.2 L/100km). Anything below 20 MPG (above 11.8 L/100km) is thirsty. The average new model-year 2024 vehicle in the US managed 27.2 MPG (8.65 L/100km), according to the EPA Automotive Trends Report.</p>
+      <p><strong>Why is UK MPG higher than US MPG?</strong><br>The imperial gallon (4.54609 litres) is about 20% larger than the US gallon (3.785411784 litres), so the same car travels further on one imperial gallon. A car rated 30 MPG (US) is 36.03 MPG (UK) — identical efficiency, different gallon.</p>
+      <p><strong>Sources:</strong> unit definitions from NIST Handbook 44, Appendix C; averages from the US EPA Automotive Trends Report (model year 2024 data, <a href="https://www.epa.gov/automotive-trends/highlights-automotive-trends-report" style="color:var(--blue)">Highlights of the Automotive Trends Report</a>); official ratings at <a href="https://www.fueleconomy.gov/" style="color:var(--blue)">fueleconomy.gov</a> (US Department of Energy / EPA).</p>
 
       <h3>What is a mileage calculator?</h3>
       <p>A mileage calculator converts fuel economy between the units different countries use — miles per gallon (MPG) in the US and UK, kilometres per litre (km/L) in Japan, India and South America, and litres per 100 kilometres (L/100 km) in Europe, Australia and Canada. Enter a figure in any unit above and this page shows the equivalent in all the others.</p>
