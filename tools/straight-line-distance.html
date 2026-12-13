@@ -52,6 +52,9 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .article h3{font-size:18px;margin:18px 0 8px;color:var(--dark)}
 .article p{color:var(--muted);font-size:15.5px}
 .formula-box{background:#edf5ff;border-left:4px solid var(--blue);padding:14px 18px;border-radius:8px;font-family:monospace;font-size:13.5px;margin:14px 0;line-height:1.7}
+.article table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.article th{background:#f1f5f9}
 footer{background:#0b1f33;color:#94a3b8;padding:28px 0;text-align:center;font-size:14px;margin-top:40px}
 footer a{color:#93c5fd;text-decoration:none}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
@@ -64,7 +67,21 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Straight-Line Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/straight-line-distance.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate exact Great-Circle geodesic distance between two latitude and longitude points as the crow flies using the Haversine equation."
+  "description":"Calculate exact Great-Circle geodesic distance between two latitude and longitude points as the crow flies using the Haversine equation.",
+  "dateModified":"2026-12-13"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"What is straight-line distance (\"as the crow flies\")?","acceptedAnswer":{"@type":"Answer","text":"It is the great-circle distance: the shortest path between two points over the Earth's curved surface, measured along the arc of a great circle. It ignores roads, rivers, mountains and borders, so it is the theoretical minimum distance between two places."}},
+    {"@type":"Question","name":"How accurate is the Haversine formula?","acceptedAnswer":{"@type":"Answer","text":"The Haversine formula is exact for a perfect sphere. The Earth is slightly flattened at the poles, so a spherical result can differ from the more precise WGS 84 ellipsoid calculation by up to about 0.5%. For example, New York to London measures 5,570.2 km on the sphere and 5,585.2 km on the ellipsoid - a difference of about 15 km on a 5,570 km route."}},
+    {"@type":"Question","name":"How much longer is driving distance than straight-line distance?","acceptedAnswer":{"@type":"Answer","text":"Typically 15% to 25% longer. Across 13 popular US routes the drive averaged 16% longer, ranging from 7% (Dallas to Houston) to 48% (Denver to Phoenix, where roads detour around the mountains). A quick rule of thumb is to multiply the straight-line distance by 1.2."}},
+    {"@type":"Question","name":"How do I find the latitude and longitude of a place?","acceptedAnswer":{"@type":"Answer","text":"Right-click any point on Google Maps and the coordinates appear, or search for the place and read the coordinates from the URL. Then paste the latitude and longitude into the calculator above - or start from one of the preset routes."}},
+    {"@type":"Question","name":"Is the straight-line distance the same as the flight distance?","acceptedAnswer":{"@type":"Answer","text":"Almost, but not quite. Flights follow airways and wind patterns, so the flown distance is usually a little longer than the great-circle line. The flight time shown above is an estimate at a cruising speed of 850 km/h plus 30 minutes for climb and descent."}}
+  ]
 }
 </script>
 </head>
@@ -89,6 +106,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <section class="hero">
     <h1>Straight-Line Distance Calculator – As the Crow Flies</h1>
     <p>Calculate direct geodesic "as the crow flies" distance between any two coordinate points or major cities across the globe — this kilometer distance calculator shows the result in kilometres, miles or nautical miles.</p>
+    <p style="font-size:13px;color:#64748b">Updated 13 December 2026</p>
   </section>
 
   <section class="grid">
@@ -100,6 +118,8 @@ footer a{color:#93c5fd;text-decoration:none}
         <button type="button" class="preset-btn" onclick="setPreset('nyc_lon')">New York → London</button>
         <button type="button" class="preset-btn" onclick="setPreset('tok_syd')">Tokyo → Sydney</button>
         <button type="button" class="preset-btn" onclick="setPreset('dxb_sin')">Dubai → Singapore</button>
+        <button type="button" class="preset-btn" onclick="setPreset('nyc_lax')">New York → Los Angeles</button>
+        <button type="button" class="preset-btn" onclick="setPreset('nyc_bos')">New York → Boston</button>
       </div>
 
       <label class="label">Point A (Origin Coordinates)</label>
@@ -147,11 +167,15 @@ footer a{color:#93c5fd;text-decoration:none}
         </div>
         <div class="result-stat">
           <span>Initial Bearing (Compass)</span>
-          <b id="resBearing">148.5° (SSE)</b>
+          <b id="resBearing">148.1° (SSE)</b>
+        </div>
+        <div class="result-stat">
+          <span>Midpoint</span>
+          <b id="resMidpoint">50.19° N, 1.15° E</b>
         </div>
         <div class="result-stat">
           <span>Flight Duration (at 850 km/h)</span>
-          <b id="resFlightTime">~45 min</b>
+          <b id="resFlightTime">~54 min</b>
         </div>
       </div>
     </div>
@@ -164,12 +188,13 @@ footer a{color:#93c5fd;text-decoration:none}
       <div class="formula-box">
 a = sin²(Δφ/2) + cos(φ₁) ⋅ cos(φ₂) ⋅ sin²(Δλ/2)<br>
 c = 2 ⋅ atan2( √a, √(1−a) )<br>
-d = R ⋅ c
+d = R ⋅ c<br>
+θ = atan2( sin(Δλ) ⋅ cos(φ₂), cos(φ₁) ⋅ sin(φ₂) − sin(φ₁) ⋅ cos(φ₂) ⋅ cos(Δλ) )
       </div>
-      <p style="font-size:13px;color:#64748b">Where φ is latitude in radians, λ is longitude in radians, and R is Earth's mean volumetric radius (6,371 km / 3,958.8 miles).</p>
+      <p style="font-size:13px;color:#64748b">Where φ is latitude in radians, λ is longitude in radians, θ is the initial bearing, and R is Earth's mean volumetric radius (6,371 km / 3,958.8 miles). The Haversine formula is exact for a perfect sphere; because the Earth is slightly flattened at the poles, a spherical result can differ from the more precise WGS 84 ellipsoid calculation by up to about 0.5% — New York to London is 5,570.2 km on the sphere and 5,585.2 km on the ellipsoid.</p>
 
       <h3>Why is Driving Distance Longer than Straight-Line Distance?</h3>
-      <p>A straight-line distance represents the theoretical minimum distance ("as the crow flies"). In practice, road driving routes are almost always <strong>15% to 35% longer</strong> than the straight-line measurement due to:</p>
+      <p>A straight-line distance represents the theoretical minimum distance ("as the crow flies"). In practice, road driving routes are almost always longer than the straight-line measurement — typically by <strong>15% to 25%</strong>, and 16% longer on average across 13 popular US routes (from 7% to 48% depending on the terrain) — due to:</p>
       <ul>
         <li><strong>Geographic Obstacles:</strong> Mountain ranges, rivers, lakes, and oceans require bridges, tunnels, or extensive perimeter detours.</li>
         <li><strong>Infrastructure Geometry:</strong> Road grids, highway interchanges, and residential streets cannot follow direct geodesic line-of-sight vectors.</li>
@@ -183,12 +208,38 @@ d = R ⋅ c
         <li><strong>Nautical Mile (NM):</strong> International maritime and aviation standard based on one minute of arc along a meridian of the Earth (1 NM = 1.852 km).</li>
       </ul>
 
+      <h3>Example Straight-Line Distances</h3>
+      <p>Popular routes measured with this calculator (great-circle distance between city-centre coordinates):</p>
+      <table>
+        <tr><th>Route</th><th>Kilometres</th><th>Miles</th><th>Nautical miles</th></tr>
+        <tr><td>London → Paris</td><td>343.56 km</td><td>213.48 mi</td><td>185.51 NM</td></tr>
+        <tr><td>New York → Boston</td><td>306.11 km</td><td>190.21 mi</td><td>165.29 NM</td></tr>
+        <tr><td>New York → Los Angeles</td><td>3,935.75 km</td><td>2,445.56 mi</td><td>2,125.13 NM</td></tr>
+        <tr><td>New York → London</td><td>5,570.22 km</td><td>3,461.18 mi</td><td>3,007.68 NM</td></tr>
+        <tr><td>Tokyo → Sydney</td><td>7,825.82 km</td><td>4,862.74 mi</td><td>4,225.60 NM</td></tr>
+        <tr><td>Dubai → Singapore</td><td>5,837.14 km</td><td>3,627.03 mi</td><td>3,151.80 NM</td></tr>
+      </table>
+
       <h3>Related Route Tools</h3>
       <p>
         👉 <a href="/" style="color:var(--blue);font-weight:700">Calculate Road Driving Route on Interactive Map</a><br>
         👉 <a href="/tools/travel-time-calculator.html" style="color:var(--blue);font-weight:700">Calculate Travel Time & ETA</a><br>
-        👉 <a href="/tools/km-to-miles.html" style="color:var(--blue);font-weight:700">KM to Miles Converter</a>
+        👉 <a href="/tools/km-to-miles.html" style="color:var(--blue);font-weight:700">KM to Miles Converter</a><br>
+        👉 <a href="/blog/driving-distance-vs-straight-line-distance" style="color:var(--blue);font-weight:700">Driving Distance vs Straight-Line Distance</a><br>
+        👉 <a href="/blog/how-to-calculate-distance-between-two-cities" style="color:var(--blue);font-weight:700">How to Calculate the Distance Between Two Cities</a>
       </p>
+
+      <h2>Frequently Asked Questions</h2>
+      <h3>What is straight-line distance ("as the crow flies")?</h3>
+      <p>It is the great-circle distance: the shortest path between two points over the Earth's curved surface, measured along the arc of a great circle. It ignores roads, rivers, mountains and borders, so it is the theoretical minimum distance between two places.</p>
+      <h3>How accurate is the Haversine formula?</h3>
+      <p>The Haversine formula is exact for a perfect sphere. The Earth is slightly flattened at the poles, so a spherical result can differ from the more precise WGS 84 ellipsoid calculation by up to about 0.5%. For example, New York to London measures 5,570.2 km on the sphere and 5,585.2 km on the ellipsoid - a difference of about 15 km on a 5,570 km route.</p>
+      <h3>How much longer is driving distance than straight-line distance?</h3>
+      <p>Typically 15% to 25% longer. Across 13 popular US routes the drive averaged 16% longer, ranging from 7% (Dallas to Houston) to 48% (Denver to Phoenix, where roads detour around the mountains). A quick rule of thumb is to multiply the straight-line distance by 1.2.</p>
+      <h3>How do I find the latitude and longitude of a place?</h3>
+      <p>Right-click any point on Google Maps and the coordinates appear, or search for the place and read the coordinates from the URL. Then paste the latitude and longitude into the calculator above - or start from one of the preset routes.</p>
+      <h3>Is the straight-line distance the same as the flight distance?</h3>
+      <p>Almost, but not quite. Flights follow airways and wind patterns, so the flown distance is usually a little longer than the great-circle line. The flight time shown above is an estimate at a cruising speed of 850 km/h plus 30 minutes for climb and descent.</p>
     </div>
   </section>
 </main>
@@ -217,7 +268,9 @@ const PRESETS = {
   lon_par: { lat1: 51.5074, lon1: -0.1278, lat2: 48.8566, lon2: 2.3522 },
   nyc_lon: { lat1: 40.7128, lon1: -74.0060, lat2: 51.5074, lon2: -0.1278 },
   tok_syd: { lat1: 35.6762, lon1: 139.6503, lat2: -33.8688, lon2: 151.2093 },
-  dxb_sin: { lat1: 25.2048, lon1: 55.2708, lat2: 1.3521, lon2: 103.8198 }
+  dxb_sin: { lat1: 25.2048, lon1: 55.2708, lat2: 1.3521, lon2: 103.8198 },
+  nyc_lax: { lat1: 40.7128, lon1: -74.0060, lat2: 34.0522, lon2: -118.2437 },
+  nyc_bos: { lat1: 40.7128, lon1: -74.0060, lat2: 42.3601, lon2: -71.0589 }
 };
 
 function setPreset(key) {
@@ -250,6 +303,22 @@ function calculateBearing(lat1, lon1, lat2, lon2) {
   return (theta + 360) % 360;
 }
 
+function calculateMidpoint(lat1, lon1, lat2, lon2) {
+  const phi1 = toRad(lat1), phi2 = toRad(lat2);
+  const deltaLambda = toRad(lon2 - lon1);
+  const bx = Math.cos(phi2) * Math.cos(deltaLambda);
+  const by = Math.cos(phi2) * Math.sin(deltaLambda);
+  const phi3 = Math.atan2(Math.sin(phi1) + Math.sin(phi2), Math.sqrt((Math.cos(phi1) + bx) * (Math.cos(phi1) + bx) + by * by));
+  const lambda3 = toRad(lon1) + Math.atan2(by, Math.cos(phi1) + bx);
+  return [toDeg(phi3), ((toDeg(lambda3) + 540) % 360) - 180];
+}
+
+function formatCoord(lat, lon) {
+  const ns = lat >= 0 ? 'N' : 'S';
+  const ew = lon >= 0 ? 'E' : 'W';
+  return `${Math.abs(lat).toFixed(2)}° ${ns}, ${Math.abs(lon).toFixed(2)}° ${ew}`;
+}
+
 function calculateStraightLine() {
   const lat1 = parseFloat(document.getElementById('lat1').value);
   const lon1 = parseFloat(document.getElementById('lon1').value);
@@ -275,6 +344,7 @@ function calculateStraightLine() {
   const nm = km * KM_TO_NM;
 
   const bearing = calculateBearing(lat1, lon1, lat2, lon2);
+  const mid = calculateMidpoint(lat1, lon1, lat2, lon2);
   const dir = getCompassDirection(bearing);
 
   // Flight time at ~850 km/h commercial cruising speed + 30m climb/descent
@@ -286,6 +356,7 @@ function calculateStraightLine() {
   document.getElementById('resMiles').textContent = `${miles.toFixed(2)} mi`;
   document.getElementById('resNaut').textContent = `${nm.toFixed(2)} NM`;
   document.getElementById('resBearing').textContent = `${bearing.toFixed(1)}° (${dir})`;
+  document.getElementById('resMidpoint').textContent = formatCoord(mid[0], mid[1]);
   document.getElementById('resFlightTime').textContent = `~${fh > 0 ? fh + ' hr ' : ''}${fm} min`;
 }
 
