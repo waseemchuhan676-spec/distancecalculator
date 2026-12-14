@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Halfway Point Calculator – Find Where to Meet Halfway</title>
-<meta name="description" content="Find the halfway point between two cities — the midpoint along the real road route, the nearest town, and each side's driving distance. Free, no sign-up.">
+<meta name="description" content="Find the halfway point between two cities: the midpoint along the real road route, the nearest town, and driving distance and time from each side. Free.">
 <meta name="keywords" content="halfway point calculator, halfway between two cities, meet halfway, midpoint between cities, halfway point map, where to meet halfway">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/halfway-point-calculator.html">
@@ -51,6 +51,11 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .faq-item h4{margin:0 0 6px;font-size:16px;color:var(--dark)}
 .faq-item p{margin:0;font-size:14.5px;color:var(--muted)}
+.article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
+.article table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.article th,.article td{border:1px solid var(--line);padding:9px 11px;text-align:left;color:var(--muted)}
+.article th{background:#f8fafc;color:var(--dark)}
+.updated{font-size:13px;color:var(--muted)}
 footer{background:#0b1f33;color:#94a3b8;padding:28px 0;text-align:center;font-size:14px;margin-top:40px}
 footer a{color:#93c5fd;text-decoration:none}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
@@ -63,28 +68,70 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Halfway Point Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/halfway-point-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Find the halfway point between two cities — the midpoint along the real road route, the nearest town, and each side's driving distance. Free, no sign-up."
+  "description":"Find the halfway point between two cities: the midpoint along the real road route, the nearest town, and driving distance and time from each side. Free.",
+  "dateModified":"2026-12-14"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@type":"Question",
-      "name":"What is a halfway point between two cities?",
-      "acceptedAnswer":{"@type":"Answer","text":"The halfway point is the place along the road route where the driving distance from each city is equal. It is the fairest meeting point for two people travelling towards each other."}
+      "@type": "Question",
+      "name": "What is a halfway point between two cities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The halfway point is the place along the road route where the driving distance from each city is equal. It is the fairest meeting point for two people travelling towards each other."
+      }
     },
     {
-      "@type":"Question",
-      "name":"How is the halfway point calculated?",
-      "acceptedAnswer":{"@type":"Answer","text":"Both places are geocoded, the road route is fetched from OSRM (OpenStreetMap routing), and the point at exactly half of the total road distance along that route is taken as the halfway point. The nearest named town is then found by reverse geocoding."}
+      "@type": "Question",
+      "name": "How is the halfway point calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both places are geocoded, the road route is fetched from OSRM (OpenStreetMap routing), and the point at exactly half of the total road distance along that route is taken as the halfway point. The nearest named town is then found by reverse geocoding, and the driving time from each side is read from the route steps."
+      }
     },
     {
-      "@type":"Question",
-      "name":"Is the halfway point the same as the geographic midpoint?",
-      "acceptedAnswer":{"@type":"Answer","text":"Not always. The geographic midpoint is the straight-line middle between two coordinates, while this tool uses the midpoint along the actual road route, which is what matters for a road trip meet-up. If live road routing is unavailable, the tool falls back to the straight-line midpoint and says so."}
+      "@type": "Question",
+      "name": "Is the halfway point the same as the geographic midpoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not always. The geographic midpoint is the straight-line middle between two coordinates, while this tool uses the midpoint along the actual road route, which is what matters for a road trip meet-up. If live road routing is unavailable, the tool falls back to the straight-line midpoint and says so."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is halfway by distance the same as halfway by driving time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Equal miles can mean unequal minutes when one side is fast highway and the other is slow streets. When we checked New York to Boston on 14 December 2026, the road-distance midpoint near Hartford, Connecticut was about 2h 31m from New York but only about 2h 11m from Boston. This tool shows the driving time from each side so you can nudge the meeting spot toward the slower side if you want the times to match."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Google Maps find the halfway point?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google Maps has no dedicated halfway-point feature. Its Measure distance tool can show the straight-line middle, but that ignores roads. This calculator follows the real road route instead and names the nearest town, so you get a place you can actually drive to."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I enter addresses or postcodes instead of cities?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both boxes accept cities, towns, postcodes and full street addresses. Each entry is geocoded before routing, so a more specific address gives a tighter halfway point than a city name alone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the midpoint sometimes land in a small town?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because the halfway point follows the road network, not population. The middle of a drive between two big cities is often a small town or a rural exit. Treat the named town as a starting point: if it has nowhere suitable to stop, move the meeting spot to a bigger town nearby and check the driving times from both sides again."
+      }
     }
   ]
 }
@@ -110,7 +157,7 @@ footer a{color:#93c5fd;text-decoration:none}
 <main class="wrap">
   <section class="hero">
     <h1>Halfway Point Between Two Cities</h1>
-    <p>Find the perfect meeting point between two cities — the midpoint along the real road route, with the nearest town and distance from each side.</p>
+    <p>Find the perfect meeting point between two cities — the midpoint along the real road route, with the nearest town and the driving distance and time from each side.</p>
   </section>
 
   <section class="grid">
@@ -135,6 +182,9 @@ footer a{color:#93c5fd;text-decoration:none}
         <div class="result-stat"><span>Road distance from start</span><b id="distA">—</b></div>
         <div class="result-stat"><span>Road distance from destination</span><b id="distB">—</b></div>
         <div class="result-stat"><span>Total road distance</span><b id="distTotal">—</b></div>
+        <div class="result-stat"><span>Driving time from start</span><b id="timeA">—</b></div>
+        <div class="result-stat"><span>Driving time from destination</span><b id="timeB">—</b></div>
+        <div class="result-stat"><span>Total driving time</span><b id="timeTotal">—</b></div>
         <div class="result-stat"><span>Straight-line distance</span><b id="distAir">—</b></div>
         <div class="result-stat"><span>Halfway coordinates</span><b id="midCoords">—</b></div>
       </div>
@@ -143,13 +193,46 @@ footer a{color:#93c5fd;text-decoration:none}
         <a class="btn btn-secondary" id="linkB" href="/" style="text-align:center;text-decoration:none">Calculate Halfway → Destination</a>
       </div>
       <div id="map"></div>
-      <p class="note">Midpoint is measured along the live OSRM road route. The named town is the nearest place found by reverse geocoding and may be a few kilometres from the exact midpoint. Road distances are estimates; actual routes vary with traffic and road conditions.</p>
+      <p class="note">Midpoint is measured along the live OSRM road route. The named town is the nearest place found by reverse geocoding and may be a few kilometres from the exact midpoint. Road distances and driving times are estimates at typical speeds with no live traffic; actual routes vary with traffic, road conditions, ferry waits and border crossings.</p>
     </div>
   </section>
 
   <article class="card article">
     <h2>How to meet halfway on a road trip</h2>
+    <p class="updated">Updated 14 December 2026</p>
     <p>Two people driving towards each other should meet at the point where both drives are equal — not at the straight-line middle of the map, which can sit far from any road. This tool walks the actual road route and stops exactly halfway, then names the nearest town so you have a real place to meet: a fuel station, restaurant, or city stop.</p>
+    <ol>
+      <li>Enter the starting city, town, postcode or address.</li>
+      <li>Enter the destination the same way.</li>
+      <li>Read the halfway town, its coordinates, and the driving distance and time from each side.</li>
+      <li>Pick a real stopping place near that town, and check both driving times before you commit.</li>
+    </ol>
+    <h2>Halfway by road distance, by driving time, or as the crow flies?</h2>
+    <p>There are three different "midpoints" between two cities. The <strong>straight-line (geographic) midpoint</strong> is the middle of the shortest path across the Earth's surface and ignores roads entirely. The <strong>road-distance halfway point</strong> — the one this calculator finds — sits at exactly 50% of the driving route's length, so each driver covers the same number of kilometres. The <strong>driving-time halfway point</strong> is where each driver has spent the same time behind the wheel.</p>
+    <p>Equal distance is not always equal time: a fast motorway on one side and slow streets on the other can leave one driver on the road much longer. That is why the result also shows the estimated driving time from each side — if the times look lopsided, move the meeting spot toward the slower side until they match. Use our <a href="/tools/straight-line-distance.html">straight-line distance calculator</a> if you only need the as-the-crow-flies figure, and the <a href="/tools/driving-distance-calculator.html">driving distance calculator</a> for a single route's distance and time.</p>
+    <h2>How the halfway point is calculated</h2>
+    <p>Both places are geocoded with Nominatim (OpenStreetMap), then the driving route is fetched from OSRM, the OpenStreetMap routing engine. If the total road distance is D, the halfway point is the point D ÷ 2 along the route geometry: the tool walks the route segment by segment, adding up segment lengths, and interpolates inside the segment where the running total crosses D ÷ 2. The driving time from each side comes from the route's step durations at that same point, and the nearest named town is found by reverse geocoding the midpoint coordinates.</p>
+    <p>If no road route is available — for example between places on different continents — the tool falls back to the spherical (great-circle) midpoint and labels it as such. For two points (φ1, λ1) and (φ2, λ2), with φ as latitude, λ as longitude and Δλ = λ2 − λ1, that midpoint is:</p>
+    <p>Bx = cos φ2 · cos Δλ<br>By = cos φ2 · sin Δλ<br>φm = atan2(sin φ1 + sin φ2, √((cos φ1 + Bx)² + By²))<br>λm = λ1 + atan2(By, cos φ1 + Bx)</p>
+    <p>Simply averaging the two latitudes and longitudes is a flat-map shortcut that drifts on long trips. New York (40.7128, −74.0060) to Los Angeles (34.0522, −118.2437): the true great-circle midpoint is 39.5103, −97.1601 in central Kansas, with each side about 1,223 miles. The averaged point, 37.3825, −96.1249, sits about 157 miles away from it and is lopsided — roughly 1,206 miles from New York versus 1,259 miles from Los Angeles. On short trips the shortcut is harmless; on long east–west trips it is not.</p>
+    <h2>Worked examples</h2>
+    <p>Both rows below were checked with this tool's own method (OSRM routing, Nominatim geocoding) on 14 December 2026. Routes and times change as roads and map data change, so treat them as a snapshot, not a promise.</p>
+    <table>
+      <tr><th>Route</th><th>Road distance</th><th>Halfway point</th><th>Each side</th><th>Driving time from each side</th></tr>
+      <tr><td>Lahore → Islamabad, Pakistan</td><td>284.9 km</td><td>Near Kharian, Gujrat District (32.7590, 73.9066)</td><td>142.4 km</td><td>About 1h 53m from Lahore, 1h 55m from Islamabad (3h 48m total)</td></tr>
+      <tr><td>New York → Boston, USA</td><td>343.8 km (213.6 mi)</td><td>Near Hartford, Connecticut — reverse-geocoded as Newington (41.6707, −72.7172)</td><td>171.9 km</td><td>About 2h 31m from New York, 2h 11m from Boston (4h 41m total)</td></tr>
+    </table>
+    <p>The Lahore–Islamabad split is nearly fair in time as well as distance, because both halves are similar highway. New York–Boston shows the opposite: equal miles, but about 20 minutes more driving from the New York side, so a time-fair meeting spot would sit a little closer to New York than the distance midpoint. For comparison, the straight-line distance Lahore–Islamabad is 264.0 km — shorter than the 284.9 km road route, as usual.</p>
+    <h2>Choosing the actual meeting spot</h2>
+    <ul>
+      <li>Aim for a named town near the halfway point rather than an empty stretch of road or a numbered exit with nowhere to stop.</li>
+      <li>Prefer somewhere easy to park with food, fuel and a landmark both drivers can name — a service area, a chain restaurant with a large car park, or a hotel lobby.</li>
+      <li>For an evening or after-dark handoff, choose a well-lit public place with other people around.</li>
+      <li>Check the driving time from each side, not just the distance, and nudge the spot toward the slower side if one drive is much longer.</li>
+      <li>Share the halfway coordinates with the other driver so you are both navigating to the same place.</li>
+    </ul>
+    <h2>Limits of the estimate</h2>
+    <p>Routes and times come from OpenStreetMap data via OSRM at typical speeds: there is no live traffic, and ferry waits, border-crossing waits and roadworks are not included. Routes can also differ by direction — one-way streets and ramp access mean swapping the start and destination can move the midpoint slightly, so enter the cities in the order each person will actually drive. The named town is the nearest place found by reverse geocoding and may be a few kilometres from the exact midpoint. Once you have a meeting town, the <a href="/tools/fuel-cost-calculator.html">fuel cost calculator</a> can price each side's drive and the <a href="/tools/travel-time-calculator.html">travel time calculator</a> can sanity-check the timings.</p>
     <h2>Frequently Asked Questions</h2>
     <div class="faq-item">
       <h4>What is a halfway point between two cities?</h4>
@@ -157,11 +240,27 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>How is the halfway point calculated?</h4>
-      <p>Both places are geocoded, the road route is fetched from OSRM (OpenStreetMap routing), and the point at exactly half of the total road distance along that route is taken as the halfway point. The nearest named town is then found by reverse geocoding.</p>
+      <p>Both places are geocoded, the road route is fetched from OSRM (OpenStreetMap routing), and the point at exactly half of the total road distance along that route is taken as the halfway point. The nearest named town is then found by reverse geocoding, and the driving time from each side is read from the route steps.</p>
     </div>
     <div class="faq-item">
       <h4>Is the halfway point the same as the geographic midpoint?</h4>
       <p>Not always. The geographic midpoint is the straight-line middle between two coordinates, while this tool uses the midpoint along the actual road route, which is what matters for a road trip meet-up. If live road routing is unavailable, the tool falls back to the straight-line midpoint and says so.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Is halfway by distance the same as halfway by driving time?</h4>
+      <p>No. Equal miles can mean unequal minutes when one side is fast highway and the other is slow streets. When we checked New York to Boston on 14 December 2026, the road-distance midpoint near Hartford, Connecticut was about 2h 31m from New York but only about 2h 11m from Boston. This tool shows the driving time from each side so you can nudge the meeting spot toward the slower side if you want the times to match.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Can Google Maps find the halfway point?</h4>
+      <p>Google Maps has no dedicated halfway-point feature. Its Measure distance tool can show the straight-line middle, but that ignores roads. This calculator follows the real road route instead and names the nearest town, so you get a place you can actually drive to.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Can I enter addresses or postcodes instead of cities?</h4>
+      <p>Yes. Both boxes accept cities, towns, postcodes and full street addresses. Each entry is geocoded before routing, so a more specific address gives a tighter halfway point than a city name alone.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Why does the midpoint sometimes land in a small town?</h4>
+      <p>Because the halfway point follows the road network, not population. The middle of a drive between two big cities is often a small town or a rural exit. Treat the named town as a starting point: if it has nowhere suitable to stop, move the meeting spot to a bigger town nearby and check the driving times from both sides again.</p>
     </div>
   </article>
 </main>
@@ -183,7 +282,13 @@ function haversineKm(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 function fmtKm(km) {
-  return km >= 1000 ? Math.round(km).toLocaleString() + ' km' : km.toFixed(1) + ' km';
+  const mi = km * 0.621371;
+  return (km >= 1000 ? Math.round(km).toLocaleString() : km.toFixed(1)) + ' km (' +
+    (mi >= 1000 ? Math.round(mi).toLocaleString() : mi.toFixed(1)) + ' mi)';
+}
+function fmtTime(sec) {
+  const h = Math.floor(sec / 3600), m = Math.round((sec % 3600) / 60);
+  return h > 0 ? h + 'h ' + String(m).padStart(2, '0') + 'm' : m + ' min';
 }
 async function geocode(q) {
   const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent(q), { headers: { 'Accept-Language': 'en' } });
@@ -227,9 +332,9 @@ async function findHalfway() {
   try {
     const a = await geocode(fromQ), b = await geocode(toQ);
     const air = haversineKm(a, b);
-    let mid, roadKm = null, coords = null, roadNote = '';
+    let mid, roadKm = null, coords = null, roadNote = '', timeA = null, totalSec = null;
     try {
-      const url = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson`;
+      const url = `https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=full&geometries=geojson&steps=true`;
       const r = await fetch(url);
       const d = await r.json();
       if (!d.routes || !d.routes.length) throw new Error('No road route found.');
@@ -252,6 +357,17 @@ async function findHalfway() {
         prev = p;
       }
       mid = found || { lat: coords[coords.length - 1][1], lon: coords[coords.length - 1][0] };
+      totalSec = route.duration;
+      const halfDistM = route.distance / 2;
+      let dAcc = 0, tAcc = 0;
+      for (const step of route.legs.flatMap(l => l.steps)) {
+        if (dAcc + step.distance >= halfDistM) {
+          timeA = tAcc + (step.distance > 0 ? step.duration * (halfDistM - dAcc) / step.distance : 0);
+          break;
+        }
+        dAcc += step.distance; tAcc += step.duration;
+      }
+      if (timeA === null) timeA = totalSec / 2;
     } catch (e) {
       mid = sphericalMidpoint(a, b);
       roadNote = ' (straight-line midpoint — live road routing was unavailable)';
@@ -273,7 +389,13 @@ async function findHalfway() {
       $('distA').textContent = fmtKm(roadKm / 2);
       $('distB').textContent = fmtKm(roadKm / 2);
       $('distTotal').textContent = fmtKm(roadKm);
+      $('timeA').textContent = fmtTime(timeA);
+      $('timeB').textContent = fmtTime(totalSec - timeA);
+      $('timeTotal').textContent = fmtTime(totalSec);
     } else {
+      $('timeA').textContent = '—';
+      $('timeB').textContent = '—';
+      $('timeTotal').textContent = '—';
       $('distA').textContent = fmtKm(air / 2) + ' (straight-line)';
       $('distB').textContent = fmtKm(air / 2) + ' (straight-line)';
       $('distTotal').textContent = 'Road route unavailable';
