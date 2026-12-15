@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3Y265MHF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
-<title>Cities Within Radius – Find Nearby Cities on a Map</title>
-<meta name="description" content="Find every city and town within a radius of any place — 25, 50, 100 or 200 km — listed with distances and population, on an interactive map.">
+<title>Cities Within Radius – Find Nearby Cities &amp; Towns on a Map</title>
+<meta name="description" content="Find cities, towns and villages within 25–500 km of any place (custom radius up to 1,000 km), nearest first, with distances in km and miles on a map.">
 <meta name="keywords" content="cities within radius, towns within km, cities near me within radius, places within 50 km, radius search cities, cities around a location">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/cities-within-radius.html">
@@ -60,28 +60,71 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Cities Within Radius",
   "url":"https://distancecalculator-theta.vercel.app/tools/cities-within-radius.html",
   "applicationCategory":"TravelApplication",
-  "description":"Find every city and town within a radius of any place — 25, 50, 100 or 200 km — listed with distances and population, on an interactive map."
+  "description":"Find cities, towns and villages within 25–500 km of any place (custom radius up to 1,000 km), nearest first, with distances in km and miles on a map.",
+  "isAccessibleForFree":true,
+  "dateModified":"2026-12-15"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@type":"Question",
-      "name":"How do I find cities within 50 km of a place?",
-      "acceptedAnswer":{"@type":"Answer","text":"Enter the place name, choose a radius such as 50 km, and the tool lists every mapped city, town, and village inside that circle, sorted by straight-line distance, with a map."}
+      "@type": "Question",
+      "name": "How do I find cities within 50 km of a place?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the place name, choose a radius such as 50 km, and the tool lists the mapped cities, towns, and villages inside that circle, nearest first (up to the nearest 100), with a map. A 50 km radius is 31.1 miles and covers about 7,854 km²."
+      }
     },
     {
-      "@type":"Question",
-      "name":"Where does the cities data come from?",
-      "acceptedAnswer":{"@type":"Answer","text":"Results come from OpenStreetMap via the Overpass API: places tagged as city, town, or village within the radius. Distances are straight-line (haversine) distances from the centre point."}
+      "@type": "Question",
+      "name": "How do I search in miles, for example cities within 50 miles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The radius box takes kilometres, so convert first: 50 miles is 80.5 km, 25 miles is 40.2 km, and 100 miles is 160.9 km. Type that number as a custom radius. Every distance in the results is then shown in both km and miles."
+      }
     },
     {
-      "@type":"Question",
-      "name":"Why is a city missing from the results?",
-      "acceptedAnswer":{"@type":"Answer","text":"A place appears only if it is mapped in OpenStreetMap with a city, town, or village tag inside the radius. Very small settlements may be unmapped, and results are capped at 100 places for large radii — try a smaller radius for complete local coverage."}
+      "@type": "Question",
+      "name": "Where does the cities data come from?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Results come from OpenStreetMap via the Overpass API: places tagged as city, town, or village within the radius. Distances are straight-line (haversine) distances from the centre point, and population is shown only where OpenStreetMap records one — a dash means no figure is mapped, not zero people."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is a city missing from the results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A place appears only if it is mapped in OpenStreetMap with a city, town, or village tag inside the radius. Very small settlements may be unmapped, and results are capped at the nearest 100 places, so in dense areas a larger town farther away can be pushed off the list — try a smaller radius for complete local coverage."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the distance shown the driving distance?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is the straight-line distance from the centre point to each place's mapped centre point, as the crow flies. The road distance is always longer, sometimes much longer where a river, mountains, or a border sits between the two points, so check the route before planning a drive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the largest radius I can search?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The presets run from 25 to 500 km and a custom radius can be anything from 1 to 1,000 km. Because results stop at the nearest 100 places, a very large radius in a dense region mostly lists nearby villages; a smaller radius gives a more complete picture of the towns around your centre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "The tool centred on the wrong place. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add the country or region to the name, for example \"Cambridge, UK\" instead of just \"Cambridge\". The centre is the first match for your text in OpenStreetMap's geocoder, and the map circle shows exactly where it landed."
+      }
     }
   ]
 }
@@ -107,7 +150,7 @@ footer a{color:#93c5fd;text-decoration:none}
 <main class="wrap">
   <section class="hero">
     <h1>Find Cities Within a Radius</h1>
-    <p>Find every city, town, and village within 25, 50, 100, or 200 km of any place — with distances, population, and a map.</p>
+    <p>Find the cities, towns, and villages within 25, 50, 100, 200, or 500 km of any place — or a custom radius up to 1,000 km — nearest first, with straight-line distances in km and miles, population where mapped, and a map.</p>
   </section>
 
   <section class="grid">
@@ -144,20 +187,68 @@ footer a{color:#93c5fd;text-decoration:none}
 
   <article class="card article">
     <h2>What is a cities-within-radius search?</h2>
-    <p>A radius search draws a circle around a place and lists every city and town inside it. Travellers use it to plan day trips and stopovers, movers use it to compare nearby towns, and delivery planners use it to find coverage areas — without guessing which places fall inside the circle.</p>
+    <p>A radius search draws a circle around a place and lists the cities and towns inside it, nearest first. Travellers use it to plan day trips and stopovers, people moving house use it to compare nearby towns within commuting range, and delivery or service planners use it to see which towns a coverage area actually reaches — without guessing which places fall inside the circle.</p>
+    <h2>How to use this tool</h2>
+    <p>1. Type the centre place, adding the country if the name is common (for example "Lahore, Pakistan"). 2. Pick a preset radius — 25, 50, 100, 200, or 500 km — or type a custom radius from 1 to 1,000 km. 3. Press "Find Cities in Radius". The table lists the mapped cities, towns, and villages inside the circle, nearest first, with each place's type, population where OpenStreetMap records one, and its straight-line distance in km and miles; the map draws the circle and a marker for every place found.</p>
+    <h2>Worked example: towns around Lahore</h2>
+    <p>With Lahore as the centre, the straight-line distances to nearby towns show how the circle decides what is in and what is out (distances are centre point to centre point, so treat them as approximate):</p>
+    <table class="result-table">
+      <thead><tr><th>Town</th><th>Straight-line distance</th><th>Inside a 50 km radius?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Muridke</strong></td><td>26.8 km (16.6 mi)</td><td>Yes</td></tr>
+        <tr><td><strong>Sheikhupura</strong></td><td>34.9 km (21.7 mi)</td><td>Yes</td></tr>
+        <tr><td><strong>Kasur</strong></td><td>51.4 km (32.0 mi)</td><td>No — just outside; use 100 km</td></tr>
+        <tr><td><strong>Gujranwala</strong></td><td>about 66 km (41 mi)</td><td>No — use 100 km</td></tr>
+      </tbody>
+    </table>
+    <p>Kasur is the useful lesson: a town can feel like part of the same area yet sit just beyond the circle's edge, because the test is the distance to its mapped centre point, not to its nearest suburb. Note also that the results list stops at the nearest 100 places, so around a dense city like Lahore a 100 km search fills up with nearby villages first — shrink the radius when you want complete local coverage.</p>
+    <h2>Choosing a radius: km, miles, and area covered</h2>
+    <p>Area grows with the square of the radius (area = π × radius²), so doubling the radius covers four times the ground and usually far more than twice as many places:</p>
+    <table class="result-table">
+      <thead><tr><th>Radius</th><th>In miles</th><th>Area covered</th></tr></thead>
+      <tbody>
+        <tr><td>25 km</td><td>15.5 mi</td><td>about 1,963 km²</td></tr>
+        <tr><td>50 km</td><td>31.1 mi</td><td>about 7,854 km²</td></tr>
+        <tr><td>100 km</td><td>62.1 mi</td><td>about 31,416 km²</td></tr>
+        <tr><td>200 km</td><td>124.3 mi</td><td>about 125,664 km²</td></tr>
+        <tr><td>500 km</td><td>310.7 mi</td><td>about 785,398 km²</td></tr>
+      </tbody>
+    </table>
+    <p>Thinking in miles instead? 25 miles is 40.2 km, 50 miles is 80.5 km, and 100 miles is 160.9 km — type any of those as a custom radius. As a rough guide, 25 km suits local services and school or job searches, 50 km suits day trips and commuting towns, and 100 km or more suits regional planning and stopover hunting on a long drive (pair it with our <a href="/tools/halfway-point-calculator.html">halfway point calculator</a> to find towns near the middle of a route, and the <a href="/tools/fuel-cost-calculator.html">fuel cost calculator</a> to price the drive).</p>
+    <h2>Straight-line distance, not driving distance</h2>
+    <p>Every distance here is measured as the crow flies, from the centre point to each place's mapped centre point, using the haversine formula. That is the right number for "what is near here?" but not for "how long is the drive?": roads are always longer than the straight line, and a town across a river, a mountain range, or a border with no nearby crossing can be inside the circle yet hours away by road. Use the list as a shortlist, then check the actual route for the places you pick.</p>
+    <h2>Limits of the results</h2>
+    <p>Places come from OpenStreetMap, so a settlement appears only if it is mapped there as a city, town, or village; very small or newly built places can be missing. Population is patchy in OpenStreetMap, so many rows show a dash — that means no figure is recorded, not that nobody lives there, and the figures that do appear come from different census years, so use them to compare sizes rather than as exact counts. The list is capped at the nearest 100 places, each place counts by its centre point (a town whose centre sits just outside the circle is excluded even if its edge reaches in), and the centre itself is the first geocoder match for the name you typed, so add the country for common names.</p>
     <h2>Frequently Asked Questions</h2>
     <div class="faq-item">
       <h4>How do I find cities within 50 km of a place?</h4>
-      <p>Enter the place name, choose a radius such as 50 km, and the tool lists every mapped city, town, and village inside that circle, sorted by straight-line distance, with a map.</p>
+      <p>Enter the place name, choose a radius such as 50 km, and the tool lists the mapped cities, towns, and villages inside that circle, nearest first (up to the nearest 100), with a map. A 50 km radius is 31.1 miles and covers about 7,854 km².</p>
+    </div>
+    <div class="faq-item">
+      <h4>How do I search in miles, for example cities within 50 miles?</h4>
+      <p>The radius box takes kilometres, so convert first: 50 miles is 80.5 km, 25 miles is 40.2 km, and 100 miles is 160.9 km. Type that number as a custom radius. Every distance in the results is then shown in both km and miles.</p>
     </div>
     <div class="faq-item">
       <h4>Where does the cities data come from?</h4>
-      <p>Results come from OpenStreetMap via the Overpass API: places tagged as city, town, or village within the radius. Distances are straight-line (haversine) distances from the centre point.</p>
+      <p>Results come from OpenStreetMap via the Overpass API: places tagged as city, town, or village within the radius. Distances are straight-line (haversine) distances from the centre point, and population is shown only where OpenStreetMap records one — a dash means no figure is mapped, not zero people.</p>
     </div>
     <div class="faq-item">
       <h4>Why is a city missing from the results?</h4>
-      <p>A place appears only if it is mapped in OpenStreetMap with a city, town, or village tag inside the radius. Very small settlements may be unmapped, and results are capped at 100 places for large radii — try a smaller radius for complete local coverage.</p>
+      <p>A place appears only if it is mapped in OpenStreetMap with a city, town, or village tag inside the radius. Very small settlements may be unmapped, and results are capped at the nearest 100 places, so in dense areas a larger town farther away can be pushed off the list — try a smaller radius for complete local coverage.</p>
     </div>
+    <div class="faq-item">
+      <h4>Is the distance shown the driving distance?</h4>
+      <p>No. It is the straight-line distance from the centre point to each place's mapped centre point, as the crow flies. The road distance is always longer, sometimes much longer where a river, mountains, or a border sits between the two points, so check the route before planning a drive.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What is the largest radius I can search?</h4>
+      <p>The presets run from 25 to 500 km and a custom radius can be anything from 1 to 1,000 km. Because results stop at the nearest 100 places, a very large radius in a dense region mostly lists nearby villages; a smaller radius gives a more complete picture of the towns around your centre.</p>
+    </div>
+    <div class="faq-item">
+      <h4>The tool centred on the wrong place. What should I do?</h4>
+      <p>Add the country or region to the name, for example "Cambridge, UK" instead of just "Cambridge". The centre is the first match for your text in OpenStreetMap's geocoder, and the map circle shows exactly where it landed.</p>
+    </div>
+    <p class="note">Last updated: 15 December 2026.</p>
   </article>
 </main>
 
@@ -190,7 +281,7 @@ function drawMap(center, places, radiusKm) {
   L.circle([center.lat, center.lon], { radius: radiusKm * 1000, color: '#1565c0', weight: 2, fillOpacity: 0.05 }).addTo(layer);
   places.forEach(p => {
     L.circleMarker([p.lat, p.lon], { radius: 6, color: '#1565c0', fillColor: '#3b82f6', fillOpacity: 0.9 })
-      .addTo(layer).bindPopup('<b>' + esc(p.name) + '</b><br>' + p.type + ' · ' + p.dist.toFixed(1) + ' km');
+      .addTo(layer).bindPopup('<b>' + esc(p.name) + '</b><br>' + p.type + ' · ' + p.dist.toFixed(1) + ' km (' + (p.dist * 0.621371).toFixed(1) + ' mi)');
   });
   map.fitBounds(L.circle([center.lat, center.lon], { radius: radiusKm * 1000 }).getBounds(), { padding: [20, 20] });
 }
@@ -237,7 +328,7 @@ async function searchRadius() {
       $('resultWrap').innerHTML = '<p style="color:var(--muted)">No city, town, or village is mapped in OpenStreetMap inside this radius. Try a larger radius or a different centre.</p>';
     } else {
       const rows = places.map(p =>
-        `<tr><td><strong>${esc(p.name)}</strong></td><td>${p.type}</td><td>${p.pop ? p.pop.toLocaleString() : '—'}</td><td>${p.dist.toFixed(1)} km</td></tr>`).join('');
+        `<tr><td><strong>${esc(p.name)}</strong></td><td>${p.type}</td><td>${p.pop ? p.pop.toLocaleString() : '—'}</td><td>${p.dist.toFixed(1)} km (${(p.dist * 0.621371).toFixed(1)} mi)</td></tr>`).join('');
       $('resultWrap').innerHTML = `<table class="result-table"><thead><tr><th>Place</th><th>Type</th><th>Population</th><th>Distance</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
     drawMap(center, places, radiusKm);
