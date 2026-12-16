@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3Y265MHF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
-<title>Fuel Cost Calculator – Trip & Commute Cost Estimator</title>
-<meta name="description" content="Work out your trip fuel cost in seconds — enter distance, mileage (km/L, L/100km or MPG) and fuel price. One-way or round trip, no sign-up.">
+<title>Fuel Cost Calculator – Trip Gas Cost in km/L, L/100km & MPG</title>
+<meta name="description" content="Free fuel cost calculator: enter distance, fuel economy (km/L, L/100km or MPG US/UK) and fuel price to get litres or gallons needed, total trip gas cost and cost per km and per mile. One-way or round trip, no sign-up.">
 <meta name="keywords" content="fuel cost calculator, trip gas cost calculator, petrol expense calculator, fuel consumption calculator, mileage cost calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/fuel-cost-calculator.html">
@@ -47,6 +47,14 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .total-stat span{font-size:12px;text-transform:uppercase;color:#065f46;font-weight:700;letter-spacing:0.5px}
 .total-stat b{font-size:28px;color:#047857;display:block;margin-top:2px}
 .article h2{font-size:22px;margin:24px 0 10px;color:var(--dark)}
+.article h3{font-size:18px;margin:18px 0 8px;color:var(--dark)}
+.article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
+.table-wrap{overflow-x:auto;margin:14px 0}
+.article table{width:100%;border-collapse:collapse;font-size:14.5px}
+.article th,.article td{padding:8px 12px;border:1px solid #e2e8f0;text-align:left}
+.article th{background:#f8fafc;font-weight:700;color:var(--dark)}
+.article td{color:var(--muted)}
+.updated{font-size:13px;color:var(--muted);margin-top:8px}
 .article p{color:var(--muted);font-size:15.5px}
 .formula-box{background:#edf5ff;border-left:4px solid var(--blue);padding:14px 18px;border-radius:8px;font-family:monospace;font-size:14px;margin:14px 0}
 footer{background:#0b1f33;color:#94a3b8;padding:28px 0;text-align:center;font-size:14px;margin-top:40px}
@@ -61,7 +69,22 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Fuel Cost Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/fuel-cost-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Free online fuel cost calculator for road trips. Calculates required fuel volume and journey expense based on distance, vehicle fuel economy, and fuel price."
+  "description":"Free online fuel cost calculator for road trips and commutes. Calculates fuel required (litres or gallons), total trip cost and cost per km and per mile from distance, vehicle fuel economy (km/L, L/100km or MPG US/UK) and fuel price, one-way or round trip.",
+  "dateModified":"2026-12-16"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I calculate the fuel cost for a trip?","acceptedAnswer":{"@type":"Answer","text":"Work out the fuel first, then price it. With km/L or MPG, fuel = distance ÷ fuel economy (kilometres with km/L, miles with MPG). With L/100km, fuel in litres = distance in km × L/100km ÷ 100. Then total cost = fuel × price per litre or per gallon, matching the price unit to the fuel unit."}},
+    {"@type":"Question","name":"How much fuel and money for 350 km at 14 km/L?","acceptedAnswer":{"@type":"Answer","text":"350 ÷ 14 = 25 litres. At an example price of Rs 311 per litre that is 25 × 311 = Rs 7,775 one way, about Rs 22.21 per km. As a round trip it doubles to 700 km, 50 litres and Rs 15,550."}},
+    {"@type":"Question","name":"How do I calculate fuel cost with L/100km?","acceptedAnswer":{"@type":"Answer","text":"Multiply the distance in kilometres by the L/100km figure and divide by 100 to get litres, then multiply by the price per litre. For example, 400 km at 6.5 L/100km needs 400 × 6.5 ÷ 100 = 26 litres; at an example 1.65 per litre that costs 42.90."}},
+    {"@type":"Question","name":"How do I split the fuel cost between passengers?","acceptedAnswer":{"@type":"Answer","text":"Calculate the total first — choose Round-trip if you are driving back the same way, which doubles the distance — then divide the total by the number of people sharing. For example, a Rs 15,550 round trip split between 4 people is Rs 3,887.50 each. Count the driver if they are paying a share too."}},
+    {"@type":"Question","name":"What is the difference between MPG (US) and MPG (UK)?","acceptedAnswer":{"@type":"Answer","text":"The gallons differ: a US gallon is 3.785411784 litres and a UK (imperial) gallon is 4.54609 litres, about 20% larger. The same car therefore shows a higher MPG figure in UK gallons. Pick the MPG unit that matches where your figure came from, and enter the price per gallon to match."}},
+    {"@type":"Question","name":"Why is my actual fuel use different from the estimate?","acceptedAnswer":{"@type":"Answer","text":"The calculator uses the single economy figure you enter, but real consumption changes with speed, traffic, load, hills, weather and air conditioning. For a figure closer to your own driving, fill the tank, reset the trip meter, drive normally, then divide the distance by the fuel needed to refill."}}
+  ]
 }
 </script>
 </head>
@@ -85,7 +108,8 @@ footer a{color:#93c5fd;text-decoration:none}
 <main class="wrap">
   <section class="hero">
     <h1>Fuel Cost Calculator</h1>
-    <p>Estimate the petrol or diesel required and calculate total journey fuel expenses for your next road trip.</p>
+    <p>Estimate the petrol or diesel required and calculate total journey fuel expenses for your next road trip or commute — in km/L, L/100km or MPG (US or UK), one-way or round trip, with cost per km and per mile.</p>
+    <p class="updated">Updated 16 December 2026</p>
   </section>
 
   <section class="grid">
@@ -118,7 +142,7 @@ footer a{color:#93c5fd;text-decoration:none}
 
       <label class="label" for="priceVal" id="priceLabelText">Fuel Price per Litre</label>
       <div class="inputrow">
-        <input id="priceVal" type="number" min="0" step="0.01" value="1.50" placeholder="e.g. 1.50">
+        <input id="priceVal" type="number" min="0" step="0.01" value="311.00" placeholder="e.g. 311.00">
         <select id="currVal">
           <option value="USD">USD ($)</option>
           <option value="PKR" selected>PKR (Rs)</option>
@@ -132,10 +156,10 @@ footer a{color:#93c5fd;text-decoration:none}
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px">
-        <button type="button" class="btn btn-secondary" id="pkPetrolBtn">Petrol Rs 377.91 / L</button>
-        <button type="button" class="btn btn-secondary" id="pkDieselBtn">Diesel Rs 399.82 / L</button>
+        <button type="button" class="btn btn-secondary" id="pkPetrolBtn">Petrol Rs 311.00 / L</button>
+        <button type="button" class="btn btn-secondary" id="pkDieselBtn">Diesel Rs 319.00 / L</button>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Current Pakistan pump prices, OGRA-notified, effective 29 October 2026. Prices revise frequently — verify at the pump. You can still type your own price.</p>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 12px">Pakistan pump prices, OGRA-notified, effective 16 December 2026. Prices revise frequently — verify at the pump. You can still type your own price, in any currency.</p>
 
       <div class="btn-group">
         <button class="btn btn-primary" id="calcBtn" type="button">Calculate Fuel Cost</button>
@@ -149,7 +173,7 @@ footer a{color:#93c5fd;text-decoration:none}
       
       <div class="total-stat">
         <span id="tripTypeLabel">Estimated Trip Fuel Cost (One-Way)</span>
-        <b id="totalCostDisplay">PKR 37.50</b>
+        <b id="totalCostDisplay">PKR 7,775.00</b>
       </div>
 
       <div class="result-box">
@@ -163,11 +187,11 @@ footer a{color:#93c5fd;text-decoration:none}
         </div>
         <div class="result-stat">
           <span>Cost per Kilometer:</span>
-          <b id="costPerKmDisplay">PKR 0.11 / km</b>
+          <b id="costPerKmDisplay">PKR 22.21 / km</b>
         </div>
         <div class="result-stat">
           <span>Cost per Mile:</span>
-          <b id="costPerMiDisplay">PKR 0.17 / mi</b>
+          <b id="costPerMiDisplay">PKR 35.75 / mi</b>
         </div>
       </div>
 
@@ -179,21 +203,103 @@ footer a{color:#93c5fd;text-decoration:none}
 
   <!-- Educational Article & Formulas -->
   <article class="card article">
-    <h2>How Fuel Cost is Calculated</h2>
-    <p>Calculating the fuel needed for a journey involves three variables: total journey distance, vehicle fuel consumption rate, and local fuel price per unit.</p>
+    <h2>How to Use This Fuel Cost Calculator</h2>
+    <ol>
+      <li><strong>Enter the trip distance</strong> in kilometres or miles. This is the one-way distance — choose <strong>Round-trip</strong> if you are driving back the same way and the calculator doubles it for you.</li>
+      <li><strong>Enter your vehicle's fuel economy</strong> in the unit you know it in: km/L, L/100km, MPG (US) or MPG (UK). The car's manual, dashboard trip computer, or your own fill-up records (below) will have it.</li>
+      <li><strong>Enter the fuel price and currency.</strong> Watch the price label: with km/L or L/100km the price is <strong>per litre</strong>; with MPG it switches to <strong>per gallon</strong>. Entering a per-litre price where a per-gallon price is expected is the most common way to get a wrong answer.</li>
+      <li><strong>Read the results:</strong> total trip fuel cost, fuel volume required, and cost per kilometre and per mile — handy for comparing cars or pricing any other drive.</li>
+    </ol>
+    <p>The calculator counts fuel only. Tolls, parking, wear, insurance and depreciation are not included; add those separately if you are budgeting the whole trip.</p>
+
+    <h2>How Fuel Cost Is Calculated</h2>
+    <p>Calculating the fuel needed for a journey involves three variables: total journey distance, vehicle fuel consumption rate, and local fuel price per unit. First work out the fuel, then price it — keeping the units matched:</p>
 
     <div class="formula-box">
-      Fuel Required = Distance ÷ Fuel Economy (for km/L or MPG)<br>
-      Fuel Required = (Distance ÷ 100) × Fuel Economy (for L/100km)<br>
-      Total Cost = Fuel Required × Price per Fuel Unit
+      Litres needed = Distance (km) ÷ Fuel economy (km/L)<br>
+      Litres needed = Distance (km) × L/100km ÷ 100<br>
+      Gallons needed = Distance (miles) ÷ MPG<br>
+      Total cost = Fuel needed × Price (per litre, or per gallon for MPG)<br>
+      Cost per km (or per mile) = Total cost ÷ Distance
     </div>
+
+    <h3>Worked example — metric (km/L)</h3>
+    <p>A 350 km trip in a car averaging 14 km/L needs 350 ÷ 14 = <strong>25 litres</strong>. At an example price of Rs 311 per litre that is 25 × 311 = <strong>Rs 7,775</strong> one way, about Rs 22.21 per km. As a round trip the distance doubles to 700 km, the fuel to 50 litres and the cost to Rs 15,550. (Rs 311 is the OGRA-notified Pakistan petrol price effective 16 December 2026 shown above; type your own pump price for your trip.)</p>
+
+    <h3>Worked example — imperial (MPG)</h3>
+    <p>A 300-mile trip in a car rated 30 MPG (US) needs 300 ÷ 30 = <strong>10 US gallons</strong>. At an example price of $3.50 per gallon that is 10 × $3.50 = <strong>$35.00</strong>, about $0.117 per mile or $0.072 per km.</p>
+
+    <h3>Worked example — L/100km</h3>
+    <p>A 400 km trip in a car using 6.5 L/100km needs 400 × 6.5 ÷ 100 = <strong>26 litres</strong>. At an example price of 1.65 per litre that is 26 × 1.65 = <strong>42.90</strong> in your currency, about 0.107 per km. Note the direction flips with L/100km: it counts fuel per distance, so a smaller number is better, while with km/L and MPG a bigger number is better.</p>
+
+    <h2>Cost per Kilometre at Common Fuel Economies</h2>
+    <p>At an example price of Rs 311 per litre, fuel cost per kilometre depends only on your car's economy — not on the trip length:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fuel economy (km/L)</th><th>Same as (L/100km)</th><th>Cost per km</th><th>Cost per 100 km</th></tr></thead>
+      <tbody>
+        <tr><td>10 km/L</td><td>10.00 L/100km</td><td>Rs 31.10</td><td>Rs 3,110.00</td></tr>
+        <tr><td>12 km/L</td><td>8.33 L/100km</td><td>Rs 25.92</td><td>Rs 2,591.67</td></tr>
+        <tr><td>14 km/L</td><td>7.14 L/100km</td><td>Rs 22.21</td><td>Rs 2,221.43</td></tr>
+        <tr><td>16 km/L</td><td>6.25 L/100km</td><td>Rs 19.44</td><td>Rs 1,943.75</td></tr>
+        <tr><td>18 km/L</td><td>5.56 L/100km</td><td>Rs 17.28</td><td>Rs 1,727.78</td></tr>
+        <tr><td>20 km/L</td><td>5.00 L/100km</td><td>Rs 15.55</td><td>Rs 1,555.00</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Worked out as price ÷ km/L (for example 311 ÷ 14 = Rs 22.21 per km). Enter your own price above and the calculator shows your exact cost per km and per mile.</p>
+
+    <h2>Cost per Mile at Common MPG Figures</h2>
+    <p>At an example price of $3.50 per US gallon:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fuel economy (MPG US)</th><th>Cost per mile</th><th>Cost per 100 miles</th></tr></thead>
+      <tbody>
+        <tr><td>20 MPG</td><td>$0.175</td><td>$17.50</td></tr>
+        <tr><td>25 MPG</td><td>$0.140</td><td>$14.00</td></tr>
+        <tr><td>30 MPG</td><td>$0.117</td><td>$11.67</td></tr>
+        <tr><td>35 MPG</td><td>$0.100</td><td>$10.00</td></tr>
+        <tr><td>40 MPG</td><td>$0.088</td><td>$8.75</td></tr>
+        <tr><td>50 MPG</td><td>$0.070</td><td>$7.00</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Worked out as price ÷ MPG (for example $3.50 ÷ 30 = about $0.117 per mile). Notice the savings shrink as MPG rises: going from 20 to 30 MPG saves far more per mile than going from 40 to 50 MPG, because fuel use falls with 1 ÷ MPG.</p>
+
+    <h2>Round Trips and Splitting the Cost</h2>
+    <p>Forgetting the return leg is the easiest way to halve your answer by mistake. Enter the one-way distance and choose <strong>Round-trip</strong>, and the calculator doubles the distance before working out fuel and cost. To split the bill between passengers, divide the total by the number of people sharing — for example, the Rs 15,550 round trip above split between 4 people is Rs 3,887.50 each. Count the driver if they are paying a share too; some groups leave the driver out to cover wear on the car.</p>
+
+    <h2>Why Your Actual Fuel Use May Differ</h2>
+    <p>The calculator uses the single economy figure you enter and holds it steady for the whole trip. Real consumption moves around it. According to fueleconomy.gov (US Department of Energy / EPA):</p>
+    <ul>
+      <li><strong>Speed:</strong> each car has its own most efficient speed, but fuel economy usually drops rapidly above about 50 mph (80 km/h).</li>
+      <li><strong>Driving style:</strong> aggressive driving — speeding, rapid acceleration and hard braking — can lower fuel economy by roughly 15–30% at highway speeds and 10–40% in stop-and-go traffic.</li>
+      <li><strong>Air conditioning:</strong> running the A/C on maximum can reduce fuel economy by roughly 5–25% compared with leaving it off, depending on temperature and trip length.</li>
+      <li><strong>Load and tyres:</strong> an extra 45 kg (100 lb) of cargo can reduce fuel economy by about 1%, and economy falls by about 0.2% for every 1 psi the tyres are under-inflated.</li>
+    </ul>
+    <p>These are ranges, not guarantees — your car and conditions decide where you land. For a figure closer to your own driving than the brochure rating, measure it: fill the tank, reset the trip meter, drive normally, then divide the distance driven by the fuel it takes to refill. Averaging over a few tanks gives a steadier number to enter above.</p>
 
     <h2>Differences in Fuel Economy Units</h2>
     <ul>
-      <li><strong>km/L (Kilometers per Liter):</strong> Common in Asia, South America, and Europe. Higher is better (e.g., 18 km/L is more fuel-efficient than 12 km/L).</li>
-      <li><strong>L/100km (Liters per 100 km):</strong> Standard metric unit in Canada, Europe, and Australia. Lower is better (e.g., 6.0 L/100km consumes less fuel than 9.5 L/100km).</li>
-      <li><strong>MPG (Miles per Gallon):</strong> Standard in the United States and United Kingdom. Note that a UK Imperial gallon (4.546 L) is 20% larger than a US liquid gallon (3.785 L).</li>
+      <li><strong>km/L (Kilometres per Litre):</strong> Common in Asia and parts of South America. Higher is better (e.g., 18 km/L is more fuel-efficient than 12 km/L).</li>
+      <li><strong>L/100km (Litres per 100 km):</strong> Standard metric unit in Canada, Europe, and Australia. Lower is better (e.g., 6.0 L/100km consumes less fuel than 9.5 L/100km).</li>
+      <li><strong>MPG (Miles per Gallon):</strong> Standard in the United States and United Kingdom. Note that a UK imperial gallon (4.54609 L) is about 20% larger than a US liquid gallon (3.785411784 L), so the same car shows a higher MPG figure in UK gallons.</li>
     </ul>
+    <p>To convert between them: L/100km = 235.215 ÷ MPG (US), or 282.481 ÷ MPG (UK) — so 30 MPG (US) is 7.84 L/100km and 30 MPG (UK) is 9.42 L/100km. Our <a href="/tools/fuel-economy-converter.html" style="color:var(--blue);font-weight:700">Fuel Economy Converter</a> does all four units at once. You do not need to convert before using this calculator, though — just pick the unit your figure is already in.</p>
+
+    <h2>Frequently Asked Questions</h2>
+    <h3>How do I calculate the fuel cost for a trip?</h3>
+    <p>Work out the fuel first, then price it. With km/L or MPG, fuel = distance ÷ fuel economy (kilometres with km/L, miles with MPG). With L/100km, fuel in litres = distance in km × L/100km ÷ 100. Then total cost = fuel × price per litre or per gallon, matching the price unit to the fuel unit.</p>
+    <h3>How much fuel and money for 350 km at 14 km/L?</h3>
+    <p>350 ÷ 14 = 25 litres. At an example price of Rs 311 per litre that is 25 × 311 = Rs 7,775 one way, about Rs 22.21 per km. As a round trip it doubles to 700 km, 50 litres and Rs 15,550.</p>
+    <h3>How do I calculate fuel cost with L/100km?</h3>
+    <p>Multiply the distance in kilometres by the L/100km figure and divide by 100 to get litres, then multiply by the price per litre. For example, 400 km at 6.5 L/100km needs 400 × 6.5 ÷ 100 = 26 litres; at an example 1.65 per litre that costs 42.90.</p>
+    <h3>How do I split the fuel cost between passengers?</h3>
+    <p>Calculate the total first — choose Round-trip if you are driving back the same way, which doubles the distance — then divide the total by the number of people sharing. For example, a Rs 15,550 round trip split between 4 people is Rs 3,887.50 each. Count the driver if they are paying a share too.</p>
+    <h3>What is the difference between MPG (US) and MPG (UK)?</h3>
+    <p>The gallons differ: a US gallon is 3.785411784 litres and a UK (imperial) gallon is 4.54609 litres, about 20% larger. The same car therefore shows a higher MPG figure in UK gallons. Pick the MPG unit that matches where your figure came from, and enter the price per gallon to match.</p>
+    <h3>Why is my actual fuel use different from the estimate?</h3>
+    <p>The calculator uses the single economy figure you enter, but real consumption changes with speed, traffic, load, hills, weather and air conditioning. For a figure closer to your own driving, fill the tank, reset the trip meter, drive normally, then divide the distance by the fuel needed to refill.</p>
   </article>
 </main>
 
@@ -298,14 +404,14 @@ function applyPkPrice(price) {
   ids.priceLabel.textContent = 'Fuel Price per Litre';
   calculate();
 }
-document.getElementById('pkPetrolBtn').onclick = () => applyPkPrice(377.91);
-document.getElementById('pkDieselBtn').onclick = () => applyPkPrice(399.82);
+document.getElementById('pkPetrolBtn').onclick = () => applyPkPrice(311.00);
+document.getElementById('pkDieselBtn').onclick = () => applyPkPrice(319.00);
 
 ids.calcBtn.onclick = calculate;
 ids.resetBtn.onclick = () => {
   ids.dist.value = '350';
   ids.eff.value = '14';
-  ids.price.value = '1.50';
+  ids.price.value = '311.00';
   ids.typeOneWay.checked = true;
   calculate();
 };
