@@ -53,6 +53,7 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 .article h2{font-size:22px;margin:24px 0 10px;color:var(--dark)}
 .article h3{font-size:18px;margin:18px 0 8px;color:var(--dark)}
 .article p{color:var(--muted);font-size:15.5px}
+.article table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}.article th,.article td{border:1px solid var(--line);padding:8px 10px;text-align:left}.article th{background:#edf5ff}
 .formula-box{background:#edf5ff;border-left:4px solid var(--blue);padding:14px 18px;border-radius:8px;font-family:monospace;font-size:13.5px;margin:14px 0;line-height:1.7}
 footer{background:#0b1f33;color:#94a3b8;padding:28px 0;text-align:center;font-size:14px;margin-top:40px}
 footer a{color:#93c5fd;text-decoration:none}
@@ -66,8 +67,20 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Road Trip Cost Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/road-trip-cost-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Work out your full road trip budget — fuel, tolls, parking, lodging and meals — then split the cost per person. One-way or round trip, free."
+  "description":"Work out your full road trip budget — fuel, tolls, parking, lodging and meals — then split the cost per person. One-way or round trip, free.",
+  "dateModified":"2026-12-17"
 }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I calculate the total cost of a road trip?","acceptedAnswer":{"@type":"Answer","text":"Add the fuel cost to tolls, parking, lodging and food. Fuel is distance divided by fuel economy, multiplied by the price per litre or gallon. For example, 650 km at 14 km/L and $1.85 per litre uses 46.43 litres and costs $85.89 in fuel; adding $25 tolls, $20 parking, $120 lodging and $80 food gives a $330.89 total."}},
+{"@type":"Question","name":"Does the round-trip option double every cost?","acceptedAnswer":{"@type":"Answer","text":"No. Round trip doubles the distance (so the fuel) and the one-way tolls you entered. Parking, lodging and food are whole-trip totals you enter yourself, so include every night and every day in those boxes before calculating."}},
+{"@type":"Question","name":"How do I split road trip costs between passengers?","acceptedAnswer":{"@type":"Answer","text":"Divide the total by everyone sharing, driver included: $330.89 split 3 ways is $110.30 each. Shared costs such as fuel, tolls, parking and the room are normally split evenly, while food can be kept personal if the group prefers. If someone rides only part of the way, split that leg among the people in the car for that leg."}},
+{"@type":"Question","name":"How much does a road trip cost per kilometre or per mile?","acceptedAnswer":{"@type":"Answer","text":"Divide the total trip cost by the distance driven. The $330.89 example over 650 km is about $0.51 per km all-in, while fuel alone at $1.85 per litre and 14 km/L is about $0.13 per km. All-in cost per mile falls on longer trips because lodging and food are spread over more miles."}},
+{"@type":"Question","name":"What should I enter for lodging and food?","acceptedAnswer":{"@type":"Answer","text":"Enter whole-trip totals, not nightly or daily rates. Multiply your nightly room rate by the number of nights (and rooms), and your daily food budget per person by the number of days and people, then type each total into its box. Remember a 4-day trip usually has 3 nights."}},
+{"@type":"Question","name":"Can I use this calculator for an electric car?","acceptedAnswer":{"@type":"Answer","text":"The calculator is built for fuel economy in km/L, L/100km or MPG, so price the charging line separately: charging cost equals miles divided by miles per kWh, multiplied by your price per kWh. As an example only, 600 miles at 3.5 mi/kWh and $0.40 per kWh uses 171.43 kWh and costs $68.57, compared with $70.00 of petrol for 600 miles at 30 MPG (US) and $3.50 per gallon. Your home and public charging prices will differ, so use your own rate."}},
+{"@type":"Question","name":"How much buffer should I add to my road trip budget?","acceptedAnswer":{"@type":"Answer","text":"Add a contingency on top of the calculated total for detours, pricier fuel stops and an extra meal or night. A common planning approach is around 10 percent: on the $330.89 example that is about $33.09, so carry roughly $363.98. It is a planning allowance, not a cost the calculator adds for you."}}
+]}
 </script>
 </head>
 <body>
@@ -128,7 +141,7 @@ footer a{color:#93c5fd;text-decoration:none}
 
       <div class="row-2">
         <div>
-          <label class="label" for="fuelPrice">Fuel Price</label>
+          <label class="label" for="fuelPrice">Fuel Price (Per Litre or Gallon, Matching Economy)</label>
           <input id="fuelPrice" type="number" min="0.01" step="0.01" value="1.85" placeholder="e.g. 1.85">
         </div>
         <div>
@@ -146,22 +159,22 @@ footer a{color:#93c5fd;text-decoration:none}
 
       <div class="row-2">
         <div>
-          <label class="label" for="tollsCost">Estimated Tolls</label>
+          <label class="label" for="tollsCost">Tolls (One-Way; Doubled on Round Trip)</label>
           <input id="tollsCost" type="number" min="0" step="1" value="25" placeholder="e.g. 25">
         </div>
         <div>
-          <label class="label" for="parkingCost">Parking & Transit</label>
+          <label class="label" for="parkingCost">Parking & Transit (Whole Trip)</label>
           <input id="parkingCost" type="number" min="0" step="1" value="20" placeholder="e.g. 20">
         </div>
       </div>
 
       <div class="row-2">
         <div>
-          <label class="label" for="hotelCost">Hotel / Lodging</label>
+          <label class="label" for="hotelCost">Hotel / Lodging (Whole-Trip Total)</label>
           <input id="hotelCost" type="number" min="0" step="5" value="120" placeholder="e.g. 120">
         </div>
         <div>
-          <label class="label" for="foodCost">Food & Snacks</label>
+          <label class="label" for="foodCost">Food & Snacks (Whole-Trip Total)</label>
           <input id="foodCost" type="number" min="0" step="5" value="80" placeholder="e.g. 80">
         </div>
       </div>
@@ -178,15 +191,15 @@ footer a{color:#93c5fd;text-decoration:none}
       <div id="resultBox" class="result-box">
         <div class="total-stat">
           <span>Estimated Total Trip Cost</span>
-          <b id="resTotal">$330.93</b>
+          <b id="resTotal">$330.89</b>
         </div>
         <div class="split-stat">
-          <span>Cost Per Passenger (3 People)</span>
-          <b id="resSplit">$110.31 / person</b>
+          <span id="resSplitLabel">Cost Per Passenger (3 People)</span>
+          <b id="resSplit">$110.30 / person</b>
         </div>
         <div class="result-stat" style="margin-top:10px">
           <span>Estimated Fuel Cost</span>
-          <b id="resFuelCost">$85.93 (26.0%)</b>
+          <b id="resFuelCost">$85.89 (26.0%)</b>
         </div>
         <div class="result-stat">
           <span>Road Tolls & Parking</span>
@@ -204,34 +217,97 @@ footer a{color:#93c5fd;text-decoration:none}
           <span>Total Distance Driven</span>
           <b id="resTotalDist">650 km</b>
         </div>
+        <div class="result-stat">
+          <span>Fuel Used</span>
+          <b id="resFuelUsed">46.43 L</b>
+        </div>
+        <div class="result-stat">
+          <span>All-In Cost per km / per Mile</span>
+          <b id="resPerDist">$0.51 / km · $0.82 / mile</b>
+        </div>
       </div>
     </div>
 
     <!-- Educational Guide Card -->
     <div class="card article">
       <h2>How to Plan an Accurate Road Trip Budget</h2>
-      <p>Road trip expenses fall into two key categories: <strong>vehicle operating costs</strong> (fuel, tolls, parking) and <strong>traveler subsistence costs</strong> (food, refreshments, overnight accommodations).</p>
+      <p>Road trip expenses fall into two key categories: <strong>vehicle operating costs</strong> (fuel, tolls, parking) and <strong>traveler subsistence costs</strong> (food, refreshments, overnight accommodations). On a multi-day trip the second group is often the bigger one, so budget the whole trip — not just the fuel.</p>
 
       <div class="formula-box">
-Total Trip Cost = (Fuel Required × Price) + Tolls + Parking + Lodging + Food<br>
-Per Passenger Share = Total Trip Cost ÷ Number of Travelers
+Fuel Cost = (Distance ÷ Fuel Economy) × Fuel Price<br>
+Total Trip Cost = Fuel + Tolls + Parking + Lodging + Food<br>
+Per Passenger Share = Total Trip Cost ÷ Number of Travelers<br>
+All-In Cost per km (or Mile) = Total Trip Cost ÷ Distance Driven
       </div>
 
-      <h3>Key Expense Categories Explained</h3>
+      <h3>What to Enter in Each Box</h3>
       <ul>
-        <li><strong>Fuel Consumption:</strong> The biggest variable cost. Driving style, air conditioning, highway vs. city routes, and vehicle payload can impact fuel consumption by up to 20%.</li>
-        <li><strong>Highway Tolls & Vignettes:</strong> Turnpikes, express toll lanes, tunnels, and bridge crossings frequently charge electronic or cash tolls. If you are doing a round trip, remember to account for return toll fees.</li>
-        <li><strong>Parking Fees:</strong> City center parking, national park vehicle permits, and hotel overnight parking can quickly add up.</li>
-        <li><strong>Lodging & Overnight Stays:</strong> For long trips exceeding 8 to 10 hours of driving, scheduling an overnight stop ensures driver alertness and travel safety.</li>
+        <li><strong>Distance and trip type:</strong> enter the one-way distance; “Round-trip” doubles the distance and the one-way tolls.</li>
+        <li><strong>Fuel economy and price:</strong> use km/L, L/100km, MPG (US) or MPG (UK), and a price per litre for the metric units or per gallon for MPG. Use your car's real, loaded-trip economy rather than the brochure figure if you know it.</li>
+        <li><strong>Parking, lodging and food:</strong> these are <strong>whole-trip totals</strong>. Multiply a nightly room rate by nights (and rooms), and a daily food budget per person by days and people, then enter each total. A 4-day trip usually has 3 nights.</li>
+        <li><strong>Passengers:</strong> everyone sharing the cost, driver included.</li>
       </ul>
 
-      <h3>Tips to Reduce Road Trip Costs</h3>
+      <h3>Worked Example 1 — Metric, One Way (the Calculator Defaults)</h3>
+      <p>650 km at 14 km/L uses 650 ÷ 14 = <strong>46.43 litres</strong>. At an example price of $1.85 per litre, fuel is 46.43 × $1.85 = <strong>$85.89</strong>. Add $25 tolls, $20 parking, $120 lodging and $80 food (whole-trip totals): $85.89 + $25 + $20 + $120 + $80 = <strong>$330.89 total</strong>. Split 3 ways that is <strong>$110.30 per person</strong>, and all-in it is $330.89 ÷ 650 = about <strong>$0.51 per km</strong> (fuel alone is $1.85 ÷ 14 ≈ $0.13 per km).</p>
+
+      <h3>Worked Example 2 — Imperial, Round Trip</h3>
+      <p>300 miles each way is 600 miles driven. At 30 MPG (US) that is 600 ÷ 30 = <strong>20 gallons</strong>; at an example $3.50 per gallon, fuel is <strong>$70.00</strong>. With one-way tolls of $12.50 entered (doubled to $25 on the round trip), $20 parking, $270 lodging and $120 food as whole-trip totals, the total is $70 + $25 + $20 + $270 + $120 = <strong>$505.00</strong> — <strong>$252.50 each</strong> for 2 people, about <strong>$0.84 per mile</strong> all-in.</p>
+
+      <h3>Worked Example 3 — Pakistan, Round Trip in Rupees</h3>
+      <p>350 km each way is 700 km. At 14 km/L that is 700 ÷ 14 = <strong>50 litres</strong>. At Rs 311 per litre — the Pakistan petrol price effective 16 December 2026 shown on our <a href="/tools/fuel-cost-calculator.html" style="color:var(--blue);font-weight:700">fuel cost calculator</a>; diesel was Rs 319 — fuel is 50 × 311 = <strong>Rs 15,550</strong>. With example whole-trip totals of Rs 2,000 tolls (Rs 1,000 one-way, doubled), Rs 500 parking, Rs 8,000 lodging and Rs 6,000 food, the total is <strong>Rs 32,050</strong>, or <strong>Rs 8,012.50 each</strong> split 4 ways — about Rs 45.79 per km all-in. The toll, hotel and food figures are example inputs only; enter your own route's totals and your current pump price.</p>
+
+      <h3>Fuel Cost per Kilometre and per Mile (Examples)</h3>
+      <p>Fuel cost per km depends only on price and economy (price ÷ km/L), not on trip length:</p>
+      <table>
+        <tr><th>Economy</th><th>At Rs 311 / litre</th><th>At $1.85 / litre</th></tr>
+        <tr><td>10 km/L</td><td>Rs 31.10 / km</td><td>$0.19 / km</td></tr>
+        <tr><td>14 km/L</td><td>Rs 22.21 / km</td><td>$0.13 / km</td></tr>
+        <tr><td>18 km/L</td><td>Rs 17.28 / km</td><td>$0.10 / km</td></tr>
+      </table>
+      <table>
+        <tr><th>Economy (US MPG)</th><th>Fuel at $3.50 / gallon</th></tr>
+        <tr><td>20 MPG</td><td>$0.18 / mile</td></tr>
+        <tr><td>30 MPG</td><td>$0.12 / mile</td></tr>
+        <tr><td>40 MPG</td><td>$0.09 / mile</td></tr>
+      </table>
+      <p>These tables are fuel only. The calculator's all-in per-km/per-mile result also spreads tolls, parking, lodging and food over the distance, so it is higher — and it falls as trips get longer.</p>
+
+      <h3>Splitting Costs Fairly Between Passengers</h3>
+      <ul>
+        <li><strong>Shared costs</strong> (fuel, tolls, parking, the room) are normally split evenly between everyone, driver included.</li>
+        <li><strong>Food</strong> scales with people and days; keep it personal if the group prefers, and split only the shared lines.</li>
+        <li><strong>Part-way riders:</strong> split each leg among the people in the car for that leg, rather than charging a one-leg rider for the whole trip.</li>
+        <li><strong>Driver's car:</strong> agree before leaving whether the driver pays an equal share, passengers cover the fuel, or the group adds something toward wear — there is no single rule, so settle it in advance.</li>
+      </ul>
+
+      <h3>Electric Cars: Price the Charging Line Separately</h3>
+      <p>This calculator uses fuel economy (km/L, L/100km, MPG), so for an EV work out charging as <strong>miles ÷ miles per kWh × price per kWh</strong> and compare that energy line with the petrol line. Example only: 600 miles at 3.5 mi/kWh uses 171.43 kWh; at $0.40 per kWh that is <strong>$68.57</strong>, against $70.00 of petrol in Example 2 above. Home charging and public fast charging are priced differently, so always use your own rate — the comparison flips with the rates you enter.</p>
+
+      <h3>Budgeting Tips</h3>
       <ol>
-        <li><strong>Drive at Steady Highway Speeds:</strong> Driving at 100 km/h (62 mph) instead of 120 km/h (75 mph) can reduce fuel consumption by 15% to 20%.</li>
-        <li><strong>Check Tire Pressure:</strong> Under-inflated tires increase rolling resistance and engine fuel burn.</li>
-        <li><strong>Pack Food & Reusable Water Bottles:</strong> Purchasing snacks and beverages at highway service plazas is up to 300% more expensive than grocery store supplies.</li>
-        <li><strong>Split Expenses Fairly:</strong> Sharing fuel and toll costs among 3 or 4 passengers makes road travel far more cost-effective than flights or trains.</li>
+        <li><strong>Add a buffer:</strong> a contingency of around 10% on top of the total covers detours, a pricier fuel stop and an extra meal. On the $330.89 example that is about $33.09, so carry roughly $363.98.</li>
+        <li><strong>Cut nights before chasing fuel prices:</strong> lodging and food are usually the largest lines on multi-day trips, so one fewer hotel night saves more than a small pump-price difference.</li>
+        <li><strong>Drive steadily and check tire pressure:</strong> high speeds, a loaded car, roof boxes and under-inflated tires all raise fuel use, so plan with a realistic economy figure.</li>
+        <li><strong>Pack food and water:</strong> supermarket supplies cost less than repeated highway service-plaza stops, and they cut the food total you enter above.</li>
+        <li><strong>Check tolls both ways:</strong> look up your route's tolls before you go; the calculator doubles the one-way tolls you enter on a round trip.</li>
       </ol>
+
+      <h3>Frequently Asked Questions</h3>
+      <h4>How do I calculate the total cost of a road trip?</h4>
+      <p>Add the fuel cost to tolls, parking, lodging and food. Fuel is distance divided by fuel economy, multiplied by the price per litre or gallon. For example, 650 km at 14 km/L and $1.85 per litre uses 46.43 litres and costs $85.89 in fuel; adding $25 tolls, $20 parking, $120 lodging and $80 food gives a $330.89 total.</p>
+      <h4>Does the round-trip option double every cost?</h4>
+      <p>No. Round trip doubles the distance (so the fuel) and the one-way tolls you entered. Parking, lodging and food are whole-trip totals you enter yourself, so include every night and every day in those boxes before calculating.</p>
+      <h4>How do I split road trip costs between passengers?</h4>
+      <p>Divide the total by everyone sharing, driver included: $330.89 split 3 ways is $110.30 each. Shared costs such as fuel, tolls, parking and the room are normally split evenly, while food can be kept personal if the group prefers. If someone rides only part of the way, split that leg among the people in the car for that leg.</p>
+      <h4>How much does a road trip cost per kilometre or per mile?</h4>
+      <p>Divide the total trip cost by the distance driven. The $330.89 example over 650 km is about $0.51 per km all-in, while fuel alone at $1.85 per litre and 14 km/L is about $0.13 per km. All-in cost per mile falls on longer trips because lodging and food are spread over more miles.</p>
+      <h4>What should I enter for lodging and food?</h4>
+      <p>Enter whole-trip totals, not nightly or daily rates. Multiply your nightly room rate by the number of nights (and rooms), and your daily food budget per person by the number of days and people, then type each total into its box. Remember a 4-day trip usually has 3 nights.</p>
+      <h4>Can I use this calculator for an electric car?</h4>
+      <p>The calculator is built for fuel economy in km/L, L/100km or MPG, so price the charging line separately: charging cost equals miles divided by miles per kWh, multiplied by your price per kWh. As an example only, 600 miles at 3.5 mi/kWh and $0.40 per kWh uses 171.43 kWh and costs $68.57, compared with $70.00 of petrol for 600 miles at 30 MPG (US) and $3.50 per gallon. Your home and public charging prices will differ, so use your own rate.</p>
+      <h4>How much buffer should I add to my road trip budget?</h4>
+      <p>Add a contingency on top of the calculated total for detours, pricier fuel stops and an extra meal or night. A common planning approach is around 10 percent: on the $330.89 example that is about $33.09, so carry roughly $363.98. It is a planning allowance, not a cost the calculator adds for you.</p>
 
       <h3>Related Travel Calculators</h3>
       <p>
@@ -312,6 +388,10 @@ function calculateTripCost() {
 
   document.getElementById('resTotal').textContent = `${cur}${totalTripCost.toFixed(2)}`;
   document.getElementById('resSplit').textContent = `${cur}${perPerson.toFixed(2)} / person`;
+  document.getElementById('resSplitLabel').textContent = `Cost Per Passenger (${Math.max(1, passengers)} ${Math.max(1, passengers) === 1 ? 'Person' : 'People'})`;
+  const fuelUnitLabel = (effUnit === 'mpg_us' || effUnit === 'mpg_uk') ? 'gal' : 'L';
+  document.getElementById('resFuelUsed').textContent = `${fuelVol.toFixed(2)} ${fuelUnitLabel}`;
+  document.getElementById('resPerDist').textContent = `${cur}${(totalTripCost / totalKm).toFixed(2)} / km · ${cur}${(totalTripCost / totalMiles).toFixed(2)} / mile`;
   document.getElementById('resFuelCost').textContent = `${cur}${fuelCost.toFixed(2)} (${pctFuel}%)`;
   document.getElementById('resTollParking').textContent = `${cur}${tollParking.toFixed(2)} (${pctToll}%)`;
   document.getElementById('resHotel').textContent = `${cur}${hotel.toFixed(2)} (${pctHotel}%)`;
