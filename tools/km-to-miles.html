@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3Y265MHF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
-<title>Kilometers to Miles Converter – Free, Instant Results</title>
-<meta name="description" content="Convert km to miles instantly — 1 km = 0.621371 mi. Free converter with a quick reference chart, worked examples and miles-to-km reverse.">
+<title>KM to Miles Converter – Kilometers to Miles Chart &amp; Formula</title>
+<meta name="description" content="Convert km to miles instantly: 1 km = 0.621371192 mi, 10 km = 6.21 mi, 100 km = 62.14 mi. Free converter with chart, km/h to mph table and worked examples.">
 <meta name="keywords" content="km to miles, kilometers to miles, convert km to mi, km in miles, distance converter, how much is a kilometre in miles">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/km-to-miles.html">
@@ -34,6 +34,8 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .swap-btn{background:#edf5ff;border:1.5px solid #c9ddf5;color:var(--blue);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;transition:all 0.2s}
 .swap-btn:hover{background:var(--blue);color:#fff;transform:rotate(180deg)}
 .action-row{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.preset-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.result-line{text-align:center;font-weight:800;font-size:18px;color:var(--blue);margin:14px 0 0}
 .small-btn{padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;background:#edf5ff;color:var(--blue);border:1px solid #cce2fd;cursor:pointer}
 .small-btn:hover{background:#dbeafe}
 .formula-banner{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;text-align:center;font-size:15px;margin:18px 0}
@@ -49,12 +51,76 @@ footer a{color:#93c5fd;text-decoration:none}
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"WebApplication",
-  "name":"Kilometers to Miles Converter",
-  "url":"https://distancecalculator-theta.vercel.app/tools/km-to-miles.html",
-  "applicationCategory":"UtilityApplication",
-  "description":"Instant conversion tool from kilometers (km) to miles (mi) using standard mathematical constant 1 km = 0.621371192 miles."
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "KM to Miles Converter",
+      "url": "https://distancecalculator-theta.vercel.app/tools/km-to-miles.html",
+      "dateModified": "2026-12-18",
+      "description": "Convert kilometers to miles instantly with the exact factor 1 km = 0.621371192 mi, a reference chart and a km/h to mph table."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kilometers to Miles Converter",
+      "url": "https://distancecalculator-theta.vercel.app/tools/km-to-miles.html",
+      "applicationCategory": "UtilityApplication",
+      "description": "Instant conversion tool from kilometers (km) to miles (mi) using 1 km = 0.621371192 miles."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many miles is 1 kilometre?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One kilometre is 0.621371192 miles, so 100 km is 62.14 miles and 1,000 km is 621.37 miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many miles is 10 km?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "10 km is 6.2137 miles, usually rounded to 6.21 miles: 10 × 0.621371192 = 6.21371192."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many miles is a 5K?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 5K is 5 kilometres, which is 3.1069 miles, usually rounded to 3.11 miles. A 10K is 6.21 miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert kilometres to miles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the kilometres by 0.621371192, or divide by 1.609344. For example, 80 × 0.621371192 = 49.7097, so 80 km is about 49.71 miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many mph is 100 km/h?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "100 km/h is 62.14 mph. Speeds convert with the same factor as distances, because the hour is the same on both sides."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many kilometres is 1 mile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One mile is exactly 1.609344 kilometres. To convert miles to kilometres, multiply by 1.609344: 10 miles is 16.09344 km, about 16.09 km."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -77,8 +143,8 @@ footer a{color:#93c5fd;text-decoration:none}
 
 <main class="wrap">
   <section class="hero">
-    <h1>Kilometers to Miles Converter (km to mi)</h1>
-    <p>Convert kilometers (km) to miles (mi) instantly with high precision mathematical conversion.</p>
+    <h1>KM to Miles Converter (Kilometers to Miles)</h1>
+    <p>Convert kilometers (km) to miles (mi) instantly: 1 km = 0.621371192 mi, so 5 km is 3.11 miles, 10 km is 6.21 miles and 100 km is 62.14 miles. Type in either box — it also converts back from miles to km.</p>
   </section>
 
   <div class="card">
@@ -96,13 +162,22 @@ footer a{color:#93c5fd;text-decoration:none}
       </div>
     </div>
 
+    <div class="preset-row">
+      <button class="small-btn preset-btn" type="button" data-km="5">5 km (5K)</button>
+      <button class="small-btn preset-btn" type="button" data-km="10">10 km (10K)</button>
+      <button class="small-btn preset-btn" type="button" data-km="42.195">42.195 km (marathon)</button>
+      <button class="small-btn preset-btn" type="button" data-km="100">100 km</button>
+      <button class="small-btn preset-btn" type="button" data-km="500">500 km</button>
+    </div>
+    <p class="result-line" id="resultLine" aria-live="polite">100 km = 62.1371 miles</p>
+
     <div class="action-row">
       <button class="small-btn" id="copyBtn" type="button">📋 Copy Result</button>
       <a class="small-btn" href="/tools/miles-to-km.html" style="text-decoration:none">Switch to Miles to KM →</a>
     </div>
 
     <div class="formula-banner">
-      Conversion Formula: <b>Miles = Kilometers × 0.621371192</b> (or divide by 1.609344)
+      Conversion Formula: <b>Miles = Kilometers × 0.621371192</b> (or divide by 1.609344). Going back: <b>Kilometers = Miles × 1.609344</b> exactly. Sanity check: a mile is longer than a kilometre, so the miles number is always smaller.
     </div>
   </div>
 
@@ -118,14 +193,31 @@ footer a{color:#93c5fd;text-decoration:none}
           </tr>
         </thead>
         <tbody>
+          <tr><td>0.5 km</td><td>0.31 mi</td><td>Short walk</td></tr>
           <tr><td>1 km</td><td>0.62 mi</td><td>Walking distance (~10-12 mins walk)</td></tr>
+          <tr><td>2 km</td><td>1.24 mi</td><td></td></tr>
+          <tr><td>3 km</td><td>1.86 mi</td><td></td></tr>
           <tr><td>5 km</td><td>3.11 mi</td><td>Standard 5K community run</td></tr>
+          <tr><td>8 km</td><td>4.97 mi</td><td>About 5 miles</td></tr>
           <tr><td>10 km</td><td>6.21 mi</td><td>Standard 10K road race</td></tr>
-          <tr><td>21.1 km</td><td>13.11 mi</td><td>Half-Marathon race</td></tr>
-          <tr><td>42.2 km</td><td>26.22 mi</td><td>Full Marathon race</td></tr>
+          <tr><td>15 km</td><td>9.32 mi</td><td></td></tr>
+          <tr><td>20 km</td><td>12.43 mi</td><td></td></tr>
+          <tr><td>21.0975 km</td><td>13.11 mi</td><td>Half-marathon race</td></tr>
+          <tr><td>25 km</td><td>15.53 mi</td><td></td></tr>
+          <tr><td>30 km</td><td>18.64 mi</td><td></td></tr>
+          <tr><td>40 km</td><td>24.85 mi</td><td></td></tr>
+          <tr><td>42.195 km</td><td>26.22 mi</td><td>Full marathon race</td></tr>
           <tr><td>50 km</td><td>31.07 mi</td><td>Short intercity drive</td></tr>
+          <tr><td>60 km</td><td>37.28 mi</td><td></td></tr>
+          <tr><td>70 km</td><td>43.50 mi</td><td></td></tr>
+          <tr><td>80 km</td><td>49.71 mi</td><td>About 50 miles</td></tr>
+          <tr><td>90 km</td><td>55.92 mi</td><td></td></tr>
           <tr><td>100 km</td><td>62.14 mi</td><td>Standard 1 hour highway drive (at 100 km/h)</td></tr>
+          <tr><td>120 km</td><td>74.56 mi</td><td></td></tr>
+          <tr><td>150 km</td><td>93.21 mi</td><td></td></tr>
+          <tr><td>200 km</td><td>124.27 mi</td><td></td></tr>
           <tr><td>250 km</td><td>155.34 mi</td><td>Regional commute</td></tr>
+          <tr><td>300 km</td><td>186.41 mi</td><td></td></tr>
           <tr><td>500 km</td><td>310.69 mi</td><td>Full day road trip leg</td></tr>
           <tr><td>1,000 km</td><td>621.37 mi</td><td>Long-distance intercity journey</td></tr>
         </tbody>
@@ -133,21 +225,61 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
 
     <h2 style="margin-top:24px">How to Convert KM to Miles in Your Head</h2>
-    <p>If you don't have a calculator handy while driving in countries using miles (such as the United States or United Kingdom), multiply the kilometers by <strong>0.6</strong> for a quick estimate. For example, 100 km × 0.6 = 60 miles (exact is 62.14 miles).</p>
-  </article>
-
+    <p>Three shortcuts, with their real errors worked out against the exact factor 0.621371192:</p>
+    <ul>
+      <li><strong>Multiply by 5, divide by 8</strong> (the same as × 0.625) — the most accurate shortcut, only <strong>0.58% high</strong>. 80 km × 5 ÷ 8 = 50 miles; the exact answer is 49.71 miles.</li>
+      <li><strong>Multiply by 0.62</strong> — <strong>0.22% low</strong>. 100 km × 0.62 = 62 miles; the exact answer is 62.14 miles, so you are only 0.14 miles short.</li>
+      <li><strong>Multiply by 0.6</strong> (halve it, then add a tenth) — fastest, but <strong>3.44% low</strong>, not the ~1.7% some pages claim. 100 km × 0.6 = 60 miles against the exact 62.14, a gap of 2.14 miles that grows on long drives.</li>
+      <li><strong>Fibonacci pairs:</strong> 8 km ≈ 5 miles (exact 4.97), 13 km ≈ 8 miles (exact 8.08) and 21 km ≈ 13 miles (exact 13.05).</li>
+    </ul>
+    <p>The factor itself is exact, not measured: since the 1959 international yard and pound agreement, 1 yard is exactly 0.9144 metres and a mile is 1,760 yards, so 1 mile = 1,760 × 0.9144 = exactly 1,609.344 metres. That is why 1 km = 1,000 ÷ 1,609.344 = 0.621371192… miles, a decimal that never terminates.</p>
     <h2 style="margin-top:24px">Worked Examples: KM to Miles</h2>
     <p>Here are four conversions worked out with the exact formula, miles = kilometres &times; 0.621371192:</p>
     <ul>
+      <li><strong>5 km (a 5K):</strong> 5 &times; 0.621371192 = 3.10685596, so about <strong>3.11 miles</strong>.</li>
       <li><strong>10 km:</strong> 10 &times; 0.621371192 = 6.21371192, so about <strong>6.21 miles</strong>.</li>
-      <li><strong>42.2 km (a marathon):</strong> 42.2 &times; 0.621371192 = 26.2218643, so about <strong>26.22 miles</strong>.</li>
+      <li><strong>42.195 km (a marathon):</strong> 42.195 &times; 0.621371192 = 26.2187575, so about <strong>26.22 miles</strong>. The official marathon distance is 42.195 km, not 42.2 km.</li>
       <li><strong>100 km:</strong> 100 &times; 0.621371192 = 62.1371192, so about <strong>62.14 miles</strong>.</li>
       <li><strong>250 km:</strong> 250 &times; 0.621371192 = 155.342798, so about <strong>155.34 miles</strong>.</li>
     </ul>
     <p>If you are converting a speed rather than a distance, the same factor applies: 100 km/h is about 62.14 mph, because the hour is the same on both sides. For longer explanations, conversion tables, and common rounding mistakes, see our guide <a href="/blog/kilometers-to-miles-conversion.html">Kilometers to Miles: Exact Formula &amp; Conversion Table</a>. The mile itself is defined as exactly 1,609.344 metres, which is why dividing kilometres by 1.609344 gives the same answer as multiplying by 0.621371192.</p>
 
-    <h2 style="margin-top:24px">How much is a kilometre in miles?</h2>
-    <p>One kilometre is 0.621371 miles — so 100 km is 62.14 miles, and 1,000 km is 621.37 miles. Use the converter above for any other figure.</p>
+    <h2 style="margin-top:24px">Kilometers per Hour to Miles per Hour (km/h to mph)</h2>
+    <p>Speeds use the same factor as distances, because the hour is the same on both sides — so you can also type a km/h figure into the converter above and read mph. For example, 100 km/h &times; 0.621371192 = 62.1371, about <strong>62.14 mph</strong>. Going the other way, 60 mph &times; 1.609344 = 96.56 km/h and 70 mph = 112.65 km/h.</p>
+    <div class="table-container">
+      <table>
+        <thead><tr><th>Kilometers per hour (km/h)</th><th>Miles per hour (mph)</th></tr></thead>
+        <tbody>
+          <tr><td>30 km/h</td><td>18.64 mph</td></tr>
+          <tr><td>40 km/h</td><td>24.85 mph</td></tr>
+          <tr><td>50 km/h</td><td>31.07 mph</td></tr>
+          <tr><td>60 km/h</td><td>37.28 mph</td></tr>
+          <tr><td>70 km/h</td><td>43.50 mph</td></tr>
+          <tr><td>80 km/h</td><td>49.71 mph</td></tr>
+          <tr><td>90 km/h</td><td>55.92 mph</td></tr>
+          <tr><td>100 km/h</td><td>62.14 mph</td></tr>
+          <tr><td>110 km/h</td><td>68.35 mph</td></tr>
+          <tr><td>120 km/h</td><td>74.56 mph</td></tr>
+          <tr><td>130 km/h</td><td>80.78 mph</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:24px">Frequently Asked Questions</h2>
+    <h3>How many miles is 1 kilometre?</h3>
+    <p>One kilometre is 0.621371192 miles, so 100 km is 62.14 miles and 1,000 km is 621.37 miles.</p>
+    <h3>How many miles is 10 km?</h3>
+    <p>10 km is 6.2137 miles, usually rounded to 6.21 miles: 10 × 0.621371192 = 6.21371192.</p>
+    <h3>How many miles is a 5K?</h3>
+    <p>A 5K is 5 kilometres, which is 3.1069 miles, usually rounded to 3.11 miles. A 10K is 6.21 miles.</p>
+    <h3>How do I convert kilometres to miles?</h3>
+    <p>Multiply the kilometres by 0.621371192, or divide by 1.609344. For example, 80 × 0.621371192 = 49.7097, so 80 km is about 49.71 miles.</p>
+    <h3>How many mph is 100 km/h?</h3>
+    <p>100 km/h is 62.14 mph. Speeds convert with the same factor as distances, because the hour is the same on both sides.</p>
+    <h3>How many kilometres is 1 mile?</h3>
+    <p>One mile is exactly 1.609344 kilometres. To convert miles to kilometres, multiply by 1.609344: 10 miles is 16.09344 km, about 16.09 km.</p>
+    <p style="color:var(--muted);font-size:14px">Last updated: 18 December 2026. Conversions use the exact definition 1 mile = 1.609344 km; displayed results are rounded.</p>
+  </article>
 </main>
 
 <footer>
@@ -163,6 +295,14 @@ const MI_TO_KM = 1.609344;
 const kmIn = document.getElementById('kmInput');
 const miIn = document.getElementById('miInput');
 const copyBtn = document.getElementById('copyBtn');
+const resultLine = document.getElementById('resultLine');
+function updateResult() {
+  resultLine.textContent = (kmIn.value !== '' && miIn.value !== '')
+    ? `${kmIn.value} km = ${miIn.value} miles` : '';
+}
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.onclick = () => { kmIn.value = btn.dataset.km; kmIn.dispatchEvent(new Event('input')); };
+});
 const swapBtn = document.getElementById('swapBtn');
 
 kmIn.addEventListener('input', () => {
@@ -173,6 +313,7 @@ kmIn.addEventListener('input', () => {
   } else {
     miIn.value = '';
   }
+  updateResult();
 });
 
 miIn.addEventListener('input', () => {
@@ -183,6 +324,7 @@ miIn.addEventListener('input', () => {
   } else {
     kmIn.value = '';
   }
+  updateResult();
 });
 
 swapBtn.onclick = () => {
