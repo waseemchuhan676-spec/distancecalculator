@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3Y265MHF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
-<title>Train Distance Calculator – Travel Time by Train</title>
-<meta name="description" content="Calculate train distance and travel time between two cities. Rail corridor estimate at 85 km/h planning speed — live timetables are not integrated.">
+<title>Train Distance Calculator – Travel Time Between Cities</title>
+<meta name="description" content="Calculate train distance and travel time between two cities at an 85 km/h planning speed. Free rail corridor estimate — try Lahore to Islamabad by train.">
 <meta name="keywords" content="train travel distance calculator, train distance calculator, train distance between two cities, train travel time calculator, how far by train">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/train-distance-calculator.html">
@@ -41,6 +41,9 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
 .try-links a{display:inline-block;background:#edf5ff;color:var(--blue);border:1px solid #cce2fd;border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;text-decoration:none;font-size:14px;font-weight:600}
 .try-links a:hover{background:#dbeafe}
+.article table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.article th,.article td{border:1px solid var(--line);padding:9px 12px;text-align:left;color:var(--muted)}
+.article th{background:#f8fafc;color:var(--dark)}
 .faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .faq-item h4{margin:0 0 6px;font-size:16px;color:var(--dark)}
 .faq-item p{margin:0;font-size:14.5px;color:var(--muted)}
@@ -56,8 +59,8 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Train Travel Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/train-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate train distance and travel time between two cities. Rail corridor estimate at 85 km/h planning speed — live timetables are not integrated.",
-  "dateModified":"2026-11-21"
+  "description":"Calculate train distance and travel time between two cities at an 85 km/h planning speed. Free rail corridor estimate — try Lahore to Islamabad by train.",
+  "dateModified":"2026-12-20"
 }
 </script>
 <script type="application/ld+json">
@@ -87,7 +90,9 @@ footer a{color:#93c5fd;text-decoration:none}
     }
   , { "@type":"Question", "name":"How long does it take to travel by train between cities?", "acceptedAnswer":{"@type":"Answer","text":"Divide the train distance between the two cities by the planning speed of 85 km/h for an estimate — for example, a 340 km rail journey takes about 4 hours at that speed. Actual times vary with stops, the route, and the operator's timetable, so treat it as a planning estimate, not a live schedule."} } , { "@type":"Question", "name":"How does the train distance calculator work?", "acceptedAnswer":{"@type":"Answer","text":"Enter your starting city and destination, open the result with Train mode preselected, and the calculator estimates train travel distance as a rail corridor approximation, with travel time based on an express passenger train speed of 85 km/h. It is a planning estimate — live railway timetables are not integrated."} }
   , { "@type":"Question", "name":"Does the estimate include station stops?", "acceptedAnswer":{"@type":"Answer","text":"No — the 85 km/h figure is a running average, so station stops are not added to the estimate. As a rough planning guide, allow about 5 minutes per intermediate stop, plus roughly 90 seconds of acceleration and braking time per stop."} }
-  , { "@type":"Question", "name":"Is 85 km/h realistic for a train?", "acceptedAnswer":{"@type":"Answer","text":"Yes, as a conservative global planning average. High-speed corridors are much faster — Beijing–Shanghai averages 307 km/h, Madrid–Barcelona 248 km/h, Paris–Lyon 213 km/h, Tokyo–Osaka 217 km/h, Milan–Rome 197 km/h, London–Edinburgh 145 km/h and Frankfurt–Berlin 139 km/h — while regional services are slower. The 85 km/h figure keeps estimates safe across both fast and slow routes."} } ]
+  , { "@type":"Question", "name":"Is 85 km/h realistic for a train?", "acceptedAnswer":{"@type":"Answer","text":"Yes, as a conservative global planning average. High-speed corridors are much faster — Beijing–Shanghai averages 307 km/h, Madrid–Barcelona 248 km/h, Paris–Lyon 213 km/h, Tokyo–Osaka 217 km/h, Milan–Rome 197 km/h, London–Edinburgh 145 km/h and Frankfurt–Berlin 139 km/h — while regional services are slower. The 85 km/h figure keeps estimates safe across both fast and slow routes."} }
+  , { "@type":"Question", "name":"How long does a 500 km train journey take?", "acceptedAnswer":{"@type":"Answer","text":"At the 85 km/h planning speed, 500 km ÷ 85 = about 5 hours 53 minutes of running time. Add roughly 5 minutes per intermediate stop, plus about 90 seconds of braking and acceleration per stop, for a door-to-door planning figure. High-speed services cover 500 km much faster; stopping regional trains take longer."} }
+  , { "@type":"Question", "name":"Why is train distance longer than the straight-line distance?", "acceptedAnswer":{"@type":"Answer","text":"Railway tracks cannot run in a straight line: they follow valleys and river crossings, swing through junction towns, and climb hills on gentle gradients. Real rail routes are typically about 10–30% longer than the straight line between the same two cities, which is why this calculator applies a 15% rail detour (× 1.15) to the straight-line distance when routing is unavailable."} } ]
 }
 </script>
 </head>
@@ -112,6 +117,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <section class="hero">
     <h1>Train Distance Calculator</h1>
     <p>Calculate train travel distance and estimated train travel time between two cities. Enter your cities below — the result opens in the main calculator with Train mode already selected.</p>
+    <p class="note">Updated 20 December 2026</p>
   </section>
 
   <section class="grid">
@@ -131,6 +137,9 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="card article">
       <h2>How train distance between cities is calculated</h2>
       <p>Train travel distance is estimated as a rail corridor approximation — the path a train would typically follow between the two places — rather than the road route a car would take. Estimated travel time uses an express passenger train speed of 85 km/h.</p>
+      <p>The estimate works in two steps. First, the routed corridor distance between the two places is scaled by 0.96, because rail alignments usually cut some of the bends a road makes. If routing is unavailable, the straight-line (great-circle) distance is scaled by 1.15 instead — a 15% rail detour, in line with the roughly 10–30% by which real rail routes typically exceed the straight line, since tracks follow valleys, junctions and gentle gradients rather than the shortest path. Second, travel time is that distance divided by the planning speed:</p>
+      <p><strong>Train travel time (hours) = train distance (km) ÷ 85</strong></p>
+      <p>Station stops are not added: as a rough planning guide, allow about 5 minutes standing at each intermediate stop, plus roughly 90 seconds of braking and acceleration per stop. So a 340 km journey is about 4 hours of running time, or roughly 4 hours 26 minutes with four intermediate stops.</p>
       <p><strong>Honest note:</strong> live railway timetables are not integrated, so this is a planning estimate, not a timetable lookup. Actual journey times vary with stops, the route, and the operator's schedule.</p>
       <h2>Try a popular train route</h2>
       <p class="try-links">
@@ -138,6 +147,29 @@ footer a{color:#93c5fd;text-decoration:none}
         <a href="/?from=Karachi%2C%20Pakistan&amp;to=Lahore%2C%20Pakistan&amp;mode=train&amp;unit=km">Karachi → Lahore by train</a>
         <a href="/?from=New%20York%2C%20USA&amp;to=Boston%2C%20USA&amp;mode=train&amp;unit=km">New York → Boston by train</a>
       </p>
+      <h2>Train travel time by distance</h2>
+      <p>Running time at the 85 km/h planning speed, before station stops are added:</p>
+      <table>
+        <tr><th>Train distance</th><th>Running time at 85 km/h</th></tr>
+        <tr><td>100 km</td><td>about 1 hour 11 minutes</td></tr>
+        <tr><td>170 km</td><td>about 2 hours</td></tr>
+        <tr><td>250 km</td><td>about 2 hours 56 minutes</td></tr>
+        <tr><td>340 km</td><td>about 4 hours</td></tr>
+        <tr><td>500 km</td><td>about 5 hours 53 minutes</td></tr>
+        <tr><td>680 km</td><td>about 8 hours</td></tr>
+        <tr><td>850 km</td><td>about 10 hours</td></tr>
+        <tr><td>1,000 km</td><td>about 11 hours 46 minutes</td></tr>
+      </table>
+      <h2>Average train speed by service type</h2>
+      <p>A train's top speed is not its average speed: braking, accelerating, curves, speed limits and station stops all pull the average well below the maximum. Typical whole-journey averages, stops included, fall in these broad bands:</p>
+      <table>
+        <tr><th>Service type</th><th>Typical average speed</th></tr>
+        <tr><td>Local / suburban stopping trains</td><td>about 30–60 km/h</td></tr>
+        <tr><td>Ordinary intercity and regional express</td><td>about 65–90 km/h</td></tr>
+        <tr><td>Semi-high-speed express</td><td>about 85–110 km/h</td></tr>
+        <tr><td>High-speed rail on dedicated track</td><td>about 180–280 km/h</td></tr>
+      </table>
+      <p>The 85 km/h planning speed used here sits at the top of the ordinary intercity band, so estimates stay realistic for conventional express trains worldwide. On a high-speed corridor the real journey will be far quicker than this estimate; on a slow stopping service it will take longer.</p>
       <h2>Related tools</h2>
       <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a></p>
     </div>
@@ -176,6 +208,14 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>Is 85 km/h realistic for a train?</h4>
       <p>Yes, as a conservative global planning average. High-speed corridors are much faster — Beijing–Shanghai averages 307 km/h, Madrid–Barcelona 248 km/h, Paris–Lyon 213 km/h, Tokyo–Osaka 217 km/h, Milan–Rome 197 km/h, London–Edinburgh 145 km/h and Frankfurt–Berlin 139 km/h — while regional services are slower. The 85 km/h figure keeps estimates safe across both fast and slow routes.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How long does a 500 km train journey take?</h4>
+      <p>At the 85 km/h planning speed, 500 km ÷ 85 = about 5 hours 53 minutes of running time. Add roughly 5 minutes per intermediate stop, plus about 90 seconds of braking and acceleration per stop, for a door-to-door planning figure. High-speed services cover 500 km much faster; stopping regional trains take longer.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Why is train distance longer than the straight-line distance?</h4>
+      <p>Railway tracks cannot run in a straight line: they follow valleys and river crossings, swing through junction towns, and climb hills on gentle gradients. Real rail routes are typically about 10–30% longer than the straight line between the same two cities, which is why this calculator applies a 15% rail detour (× 1.15) to the straight-line distance when routing is unavailable.</p>
     </div>
   </section>
 </main>
