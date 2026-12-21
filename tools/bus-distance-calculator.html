@@ -7,8 +7,8 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-F3Y265MHF4"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
-<title>Bus Distance Calculator – Travel Time by Bus</title>
-<meta name="description" content="Calculate bus distance and estimated travel time between two cities. Road routing at 55 km/h — actual times vary with stops, traffic and schedules.">
+<title>Bus Distance Calculator – Bus Travel Time Between Cities</title>
+<meta name="description" content="Calculate bus distance and travel time between two cities free. Road routing at 55 km/h (34 mph) — actual times vary with stops and traffic. Try it now!">
 <meta name="keywords" content="bus travel distance calculator, bus distance calculator, bus distance between two cities, bus travel time calculator, how far by bus">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/bus-distance-calculator.html">
@@ -41,6 +41,9 @@ input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(21,1
 .article li{color:var(--muted);font-size:15.5px;margin-bottom:6px}
 .try-links a{display:inline-block;background:#edf5ff;color:var(--blue);border:1px solid #cce2fd;border-radius:999px;padding:8px 14px;margin:0 8px 8px 0;text-decoration:none;font-size:14px;font-weight:600}
 .try-links a:hover{background:#dbeafe}
+.article table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.article th,.article td{border:1px solid var(--line);padding:9px 12px;text-align:left;color:var(--muted)}
+.article th{background:#f8fafc;color:var(--dark)}
 .faq-item{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
 .faq-item h4{margin:0 0 6px;font-size:16px;color:var(--dark)}
 .faq-item p{margin:0;font-size:14.5px;color:var(--muted)}
@@ -56,8 +59,8 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Bus Travel Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/bus-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate bus distance and estimated travel time between two cities. Road routing at 55 km/h — actual times vary with stops, traffic and schedules.",
-  "dateModified":"2026-11-23"
+  "description":"Calculate bus distance and travel time between two cities free. Road routing at 55 km/h (34 mph) — actual times vary with stops and traffic. Try it now!",
+  "dateModified":"2026-12-21"
 }
 </script>
 <script type="application/ld+json">
@@ -97,7 +100,7 @@ footer a{color:#93c5fd;text-decoration:none}
         "text": "Yes. The calculator supports global locations including cities and towns worldwide, so you can estimate bus travel distance for international city pairs as well."
       }
     }
-  , { "@type": "Question", "name": "How long does it take to travel by bus between cities?", "acceptedAnswer": { "@type": "Answer", "text": "Divide the bus distance between the two cities by the typical bus cruising speed of 55 km/h for an estimate — for example, a 220 km bus journey takes about 4 hours at that speed. Actual times vary with stops, traffic, and route schedules, so treat it as a planning estimate." } } , { "@type": "Question", "name": "How does the bus distance calculator work?", "acceptedAnswer": { "@type": "Answer", "text": "Enter your starting city and destination, open the result with Bus mode preselected, and the calculator follows road routing geometry, estimating travel time at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules." } } , { "@type": "Question", "name": "Is 55 km/h realistic for a bus?", "acceptedAnswer": { "@type": "Answer", "text": "As a planning average, yes. Highway coaches cruise at around 80\u201396 km/h (50\u201360 mph) on open motorways, while city buses average far less, so 55 km/h is a deliberately cautious figure that already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the 5 hours 30 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops." } } , { "@type": "Question", "name": "Do I need to add extra time for bus stops?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 55 km/h figure is an average that already allows for stops, so adding stop time on top would count the same delay twice. If the service makes many stops or includes a scheduled rest break on a long journey, allow extra time beyond the estimate \u2014 and always check the operator's timetable for exact departures." } } , { "@type": "Question", "name": "Why does a bus take longer than a car?", "acceptedAnswer": { "@type": "Answer", "text": "Buses stop to pick up and drop off passengers, accelerate more slowly, and may include rest breaks on long journeys. Allow extra time over the driving figure and check the operator's timetable." } } ]
+  , { "@type": "Question", "name": "How long does it take to travel by bus between cities?", "acceptedAnswer": { "@type": "Answer", "text": "Divide the bus distance between the two cities by the typical bus cruising speed of 55 km/h for an estimate — for example, a 220 km bus journey takes about 4 hours at that speed. Actual times vary with stops, traffic, and route schedules, so treat it as a planning estimate." } } , { "@type": "Question", "name": "How does the bus distance calculator work?", "acceptedAnswer": { "@type": "Answer", "text": "Enter your starting city and destination, open the result with Bus mode preselected, and the calculator follows road routing geometry, estimating travel time at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules." } } , { "@type": "Question", "name": "Is 55 km/h realistic for a bus?", "acceptedAnswer": { "@type": "Answer", "text": "As a planning average, yes. Highway coaches cruise at around 80\u201396 km/h (50\u201360 mph) on open motorways, while city buses average far less, so 55 km/h is a deliberately cautious figure that already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the about 5 hours 34 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops." } } , { "@type": "Question", "name": "Do I need to add extra time for bus stops?", "acceptedAnswer": { "@type": "Answer", "text": "No. The 55 km/h figure is an average that already allows for stops, so adding stop time on top would count the same delay twice. If the service makes many stops or includes a scheduled rest break on a long journey, allow extra time beyond the estimate \u2014 and always check the operator's timetable for exact departures." } } , { "@type": "Question", "name": "Why does a bus take longer than a car?", "acceptedAnswer": { "@type": "Answer", "text": "Buses stop to pick up and drop off passengers, accelerate more slowly, and may include rest breaks on long journeys. Allow extra time over the driving figure and check the operator's timetable." } } , { "@type": "Question", "name": "How far can a bus travel in 4 hours?", "acceptedAnswer": { "@type": "Answer", "text": "At this calculator's 55 km/h planning average, a bus covers about 220 km (136.7 miles) in 4 hours. A motorway express averaging 75 km/h would cover about 300 km in the same time, while a stopping service through towns would cover less." } } , { "@type": "Question", "name": "What is 55 km/h in mph?", "acceptedAnswer": { "@type": "Answer", "text": "55 km/h is about 34.2 mph. That is the planning average used here for the whole journey including stops and slow sections — highway coaches cruise much faster, around 80–96 km/h (50–60 mph), on open motorways." } } ]
 }
 </script>
 </head>
@@ -141,16 +144,52 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="card article">
       <h2>How bus distance between cities is calculated</h2>
       <p>Bus travel distance follows road routing geometry — the road path a bus would typically follow between the two places. Estimated travel time uses a typical bus cruising speed of 55 km/h.</p>
-      <p><strong>What the 55 km/h figure means:</strong> it is a deliberately cautious planning average, not a top speed. Highway coaches typically cruise much faster — around 80–96 km/h on open motorways — while city buses average far less, so 55 km/h sits between the two and already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the 5 hours 30 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops.</p>
+      <p><strong>What the 55 km/h figure means:</strong> it is a deliberately cautious planning average, not a top speed. Highway coaches typically cruise much faster — around 80–96 km/h on open motorways — while city buses average far less, so 55 km/h sits between the two and already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the about 5 hours 34 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops.</p>
       <p><strong>Honest note:</strong> actual bus journey times vary with stops, traffic, and route schedules, so this is a planning estimate, not a timetable lookup.</p>
+      <h2>Bus travel time formula</h2>
+      <p><strong>Time = Distance ÷ Speed.</strong> This calculator divides the road distance by a planning average of 55 km/h (34.2 mph). For example, 220 km ÷ 55 km/h = 4 hours, and 440 km ÷ 55 km/h = 8 hours. Because 55 km/h is an average over the whole journey — not the cruising speed — stops and slow sections are already allowed for, so do not add stop time on top unless the service has a long scheduled rest break.</p>
+      <h2>How to use this bus distance calculator</h2>
+      <ol>
+        <li>Enter your starting city (add the country if the name is common, e.g. "Cambridge, UK").</li>
+        <li>Enter your destination city, or use Swap to reverse the route.</li>
+        <li>Press <strong>Calculate Bus Distance</strong> — the result opens in the main calculator with Bus mode preselected, showing road distance and estimated travel time.</li>
+        <li>Compare the estimate with the operator's timetable before booking, and allow extra time to reach and leave the terminals.</li>
+      </ol>
+      <h2>How long does a bus journey take? Time by distance</h2>
+      <p>Quick reference at this calculator's 55 km/h planning average, with a faster 75 km/h motorway-express average for comparison:</p>
+      <table>
+        <tr><th>Bus distance</th><th>In miles</th><th>At 55 km/h (this calculator)</th><th>At 75 km/h (motorway express)</th></tr>
+        <tr><td>55 km</td><td>34.2 mi</td><td>1 h 00 min</td><td>0 h 44 min</td></tr>
+        <tr><td>110 km</td><td>68.4 mi</td><td>2 h 00 min</td><td>1 h 28 min</td></tr>
+        <tr><td>165 km</td><td>102.5 mi</td><td>3 h 00 min</td><td>2 h 12 min</td></tr>
+        <tr><td>220 km</td><td>136.7 mi</td><td>4 h 00 min</td><td>2 h 56 min</td></tr>
+        <tr><td>275 km</td><td>170.9 mi</td><td>5 h 00 min</td><td>3 h 40 min</td></tr>
+        <tr><td>330 km</td><td>205.1 mi</td><td>6 h 00 min</td><td>4 h 24 min</td></tr>
+        <tr><td>440 km</td><td>273.4 mi</td><td>8 h 00 min</td><td>5 h 52 min</td></tr>
+        <tr><td>550 km</td><td>341.8 mi</td><td>10 h 00 min</td><td>7 h 20 min</td></tr>
+      </table>
+      <h2>What average speed should you expect from a bus?</h2>
+      <p>Average speed is not cruising speed: it includes toll plazas, town sections, boarding and traffic. Typical planning averages are:</p>
+      <table>
+        <tr><th>Route type</th><th>Planning average</th></tr>
+        <tr><td>Motorway-heavy express coach</td><td>65–75 km/h</td></tr>
+        <tr><td>Mixed motorway and highway</td><td>55–65 km/h</td></tr>
+        <tr><td>Highway through towns</td><td>45–55 km/h</td></tr>
+        <tr><td>Hilly or mountain roads</td><td>30–45 km/h</td></tr>
+      </table>
+      <p>These are rough planning assumptions, not measured operator speeds — which is why this calculator uses a single cautious 55 km/h figure. For a mostly-motorway express, expect to beat the estimate; for a stopping service through towns, allow longer. Also add terminal time at both ends: on short routes, getting to and from the bus station can be a large share of the whole door-to-door journey.</p>
       <h2>Try a popular bus route</h2>
       <p class="try-links">
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=bus&amp;unit=km">Lahore → Islamabad by bus</a>
         <a href="/?from=Karachi%2C%20Pakistan&amp;to=Lahore%2C%20Pakistan&amp;mode=bus&amp;unit=km">Karachi → Lahore by bus</a>
         <a href="/?from=New%20York%2C%20USA&amp;to=Boston%2C%20USA&amp;mode=bus&amp;unit=km">New York → Boston by bus</a>
+        <a href="/?from=Karachi%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=bus&amp;unit=km">Karachi → Islamabad by bus</a>
+        <a href="/?from=Faisalabad%2C%20Pakistan&amp;to=Lahore%2C%20Pakistan&amp;mode=bus&amp;unit=km">Faisalabad → Lahore by bus</a>
+        <a href="/?from=Dubai%2C%20UAE&amp;to=Abu%20Dhabi%2C%20UAE&amp;mode=bus&amp;unit=km">Dubai → Abu Dhabi by bus</a>
       </p>
       <h2>Related tools</h2>
-      <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a></p>
+      <p><a href="/">Main Distance Calculator</a> · <a href="/tools/driving-distance-calculator.html">Driving Distance Calculator</a> · <a href="/tools/train-distance-calculator.html">Train Distance Calculator</a> · <a href="/tools/flight-distance-calculator.html">Flight Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a> · <a href="/tools/km-to-miles.html">Km to Miles Converter</a></p>
+      <p class="note">Last updated: 21 December 2026.</p>
     </div>
   </section>
 
@@ -182,7 +221,7 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>Is 55 km/h realistic for a bus?</h4>
-      <p>As a planning average, yes. Highway coaches cruise at around 80–96 km/h (50–60 mph) on open motorways, while city buses average far less, so 55 km/h is a deliberately cautious figure that already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the 5 hours 30 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops.</p>
+      <p>As a planning average, yes. Highway coaches cruise at around 80–96 km/h (50–60 mph) on open motorways, while city buses average far less, so 55 km/h is a deliberately cautious figure that already allows for stops, slower sections and traffic. An express motorway service will usually beat the estimate; a stopping local service will usually be slower. For example, New York to Boston is about 306 km by bus and scheduled coaches cover it in around 4 hours (fastest about 3 hours 55 minutes) — quicker than the about 5 hours 34 minutes this cautious 55 km/h figure gives, because it is a direct motorway service with few stops.</p>
     </div>
     <div class="faq-item">
       <h4>Do I need to add extra time for bus stops?</h4>
@@ -191,6 +230,14 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>Why does a bus take longer than a car?</h4>
       <p>Buses stop to pick up and drop off passengers, accelerate more slowly, and may include rest breaks on long journeys. Allow extra time over the driving figure and check the operator's timetable.</p>
+    </div>
+    <div class="faq-item">
+      <h4>How far can a bus travel in 4 hours?</h4>
+      <p>At this calculator's 55 km/h planning average, a bus covers about 220 km (136.7 miles) in 4 hours. A motorway express averaging 75 km/h would cover about 300 km in the same time, while a stopping service through towns would cover less.</p>
+    </div>
+    <div class="faq-item">
+      <h4>What is 55 km/h in mph?</h4>
+      <p>55 km/h is about 34.2 mph. That is the planning average used here for the whole journey including stops and slow sections — highway coaches cruise much faster, around 80–96 km/h (50–60 mph), on open motorways.</p>
     </div>
   </section>
 </main>
