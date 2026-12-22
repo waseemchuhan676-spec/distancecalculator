@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Driving Distance Calculator – Distance & Car Travel Time</title>
-<meta name="description" content="Calculate driving distance and car travel time between cities. Routing at a typical 80 km/h — times vary with traffic, roads, and stops.">
+<meta name="description" content="Driving distance calculator: road distance in km or miles and car travel time between two cities at a typical 80 km/h. No live traffic — add your breaks.">
 <meta name="keywords" content="driving distance calculator, driving distance between cities, driving distance between two cities, car travel time calculator, how long does it take to drive between cities, how far to drive between cities">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/driving-distance-calculator.html">
@@ -61,7 +61,7 @@ footer a{color:#93c5fd;text-decoration:none}
   "url":"https://distancecalculator-theta.vercel.app/tools/driving-distance-calculator.html",
   "applicationCategory":"TravelApplication",
   "description":"Calculate driving distance between cities and estimated car travel time with our driving distance calculator. Road routing geometry at a typical car cruising speed of 80 km/h — actual drive times vary with traffic, road conditions, and stops.",
-  "dateModified":"2026-12-10"
+  "dateModified":"2026-12-22"
 }
 </script>
 <script type="application/ld+json">
@@ -106,7 +106,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "Can I calculate driving distance between cities in different countries?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The calculator supports global locations including cities and towns worldwide, so you can estimate driving distance for international city pairs as well."
+        "text": "Yes, where a road route exists — the calculator supports cities and towns worldwide. If no road route can be returned, for example between places separated by sea, the main calculator shows an estimated route (straight-line distance × 1.25) and labels it as a fallback, so check the route type with your result."
       }
     },
     {
@@ -114,7 +114,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "Does this show the shortest driving distance between two points?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It shows the road driving distance between the two places you enter, following the road route a car would typically follow — not the straight-line distance. Live navigation apps may suggest a different route with current traffic, so treat this as a planning figure."
+        "text": "It shows the road driving distance for the route the OSRM router returns between the two places you enter — not the straight-line distance. Live navigation apps may suggest a different route with current traffic, tolls or closures, so treat this as a planning figure."
       }
     },
     {
@@ -138,7 +138,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "How far can I drive in a day?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired."
+        "text": "As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break after every two hours (three breaks in an 8-hour driving day), that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired."
       }
     },
     {
@@ -162,7 +162,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "How many kilometres are in a mile?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "One mile equals 1.609 kilometres. Multiply miles by 1.609 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles."
+        "text": "One mile equals exactly 1.609344 kilometres (about 1.609 km). Multiply miles by 1.609344 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles."
       }
     },
     {
@@ -179,6 +179,22 @@ footer a{color:#93c5fd;text-decoration:none}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Enter your starting city and destination city, then open the result in the main calculator with Car / Driving mode preselected — the road driving distance shown is your mileage. Switch the unit toggle to Miles to see the mileage in miles, or keep kilometres for the mileage in km."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the driving time include live traffic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Estimated driving time is road distance divided by a typical 80 km/h planning speed, with no live traffic, closures or roadworks. Add your rest breaks on top, and check a live navigation app on the day for current conditions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is the driving distance different from my map app or odometer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Small differences are normal: this calculator measures between the places as located by the geocoder and follows the route its router returns, while a map app may start from your exact address, avoid tolls, or reroute for live traffic, and an odometer counts every detour you actually drive. Compare like with like — same start point, same route — before treating a difference as an error."
       }
     }
   ]
@@ -218,7 +234,7 @@ footer a{color:#93c5fd;text-decoration:none}
         <button class="btn btn-primary" id="calcBtn" type="button">Calculate Driving Distance</button>
         <button class="btn btn-secondary" id="swapBtn" type="button">⇄ Swap</button>
       </div>
-      <p class="note" id="statusMsg">Enter two cities and calculate. The result opens in the main calculator with Car / Driving mode preselected.</p>
+      <p class="note" id="statusMsg" aria-live="polite">Enter two cities and calculate. The result opens in the main calculator with Car / Driving mode preselected.</p>
       <p class="note"><a href="/?mode=car">Open the main calculator with Car / Driving mode (no cities yet) →</a></p>
     </div>
 
@@ -226,7 +242,10 @@ footer a{color:#93c5fd;text-decoration:none}
       <h2>How driving distance between cities is calculated</h2>
       <p>Driving distance follows the road route a car would typically follow between the two places. The main calculator routes on real roads using OSRM (OpenStreetMap routing), so the figure is the road distance — not the straight-line distance. Estimated car travel time uses a typical car cruising speed of 80 km/h.</p>
       <p>The driving-time formula is simple: <strong>time = distance ÷ average speed</strong>. Average speed is not the speed limit — junctions, towns, traffic and stops pull it below the posted limit, so 80 km/h is used here as a planning average. On a fast motorway route the real average is higher: the Lahore–Islamabad route page, for example, gives about 4 hours 25 minutes for the same 375 km on the M-2.</p>
-      <p><strong>Honest note:</strong> actual drive times vary with traffic, road conditions, and stops, so this is a planning estimate, not an exact arrival time.</p>
+      <p><strong>Honest note:</strong> actual drive times vary with traffic, road conditions, and stops, so this is a planning estimate, not an exact arrival time. There is no live traffic, closure or roadworks data behind the estimate. If the routing service cannot return a road route — for example for an overseas pair with no road connection — the main calculator falls back to an estimate of straight-line distance × 1.25 and labels it “Estimated route (Fallback)”, so check the route type shown with your result.</p>
+      <h2>How to use this driving distance calculator</h2>
+      <p>1. Type your starting city (add the country if the name is common, for example “Cambridge, UK” rather than just “Cambridge”). 2. Type the destination city the same way, or use Swap to reverse the pair. 3. Press Calculate Driving Distance — the main calculator opens with Car / Driving mode preselected and shows the road distance, estimated driving time, the straight-line distance for comparison, the route type and the route on a map.</p>
+      <p>On that result page you can switch between kilometres and miles, add stops for a multi-stop road route, choose a round trip instead of one-way, and add your car’s fuel economy and local fuel price to estimate the trip fuel cost.</p>
       <h2>Try a popular driving route</h2>
       <p class="try-links">
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=car&amp;unit=km">Lahore → Islamabad by car</a>
@@ -251,8 +270,9 @@ footer a{color:#93c5fd;text-decoration:none}
       <p>For example, a 100 km drive takes about 1 hour at 100 km/h, 1 hour 15 minutes at 80 km/h, and 2 hours at 50 km/h — before any stops.</p>
       <h2>Worked example: 300 km with rest breaks</h2>
       <p>A 300 km drive at an average of 90 km/h takes 300 ÷ 90 = 3 hours 20 minutes of driving. With two 15-minute breaks, the trip takes 3 hours 50 minutes — leave at 08:30 and you arrive at about 12:20. The same maths at the 80 km/h planning speed: the 375 km Lahore–Islamabad drive is 375 ÷ 80 = about 4 hours 41 minutes before stops.</p>
+      <p>To get an arrival time, add driving time and breaks to your departure time: leave at 08:30 for the 300 km example above and 3 hours 50 minutes later is about 12:20. For a round trip, double the one-way figures — Lahore–Islamabad return is about 750 km (375 × 2), roughly 9 hours 23 minutes of driving at the 80 km/h planning speed before stops, and about 52.5 litres of fuel at 7 L/100 km (26.25 × 2).</p>
       <h2>Rest breaks and how far you can drive in a day</h2>
-      <p>The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving, and advises against long journeys between midnight and 6 am, when alertness is at its lowest. As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km; with a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. Split anything longer over two days rather than pushing through tired.</p>
+      <p>The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving, and advises against long journeys between midnight and 6 am, when alertness is at its lowest. As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km; with a 15-minute break after every two hours — three breaks, after 2, 4 and 6 hours, and none needed on arrival — that day runs to roughly 8 hours 45 minutes door to door. Split anything longer over two days rather than pushing through tired.</p>
       <h2>Popular driving distances</h2>
       <p>Typical road distances and driving times from our route guides. Times exclude rest stops — add breaks using the table above.</p>
       <div class="table-wrap"><table>
@@ -262,14 +282,14 @@ footer a{color:#93c5fd;text-decoration:none}
         <tr><td><a href="/routes/lahore-to-multan.html">Lahore → Multan</a></td><td>~330 km</td><td>about 3 h 46 min</td></tr>
         <tr><td><a href="/routes/karachi-to-lahore.html">Karachi → Lahore</a></td><td>~1,215 km</td><td>about 15 h 30 min</td></tr>
         <tr><td><a href="/routes/karachi-to-islamabad.html">Karachi → Islamabad</a></td><td>~1,418 km</td><td>about 16 h 30 min</td></tr>
-        <tr><td><a href="/distance/new-york-to-boston.html">New York → Boston</a></td><td>346 km (215 mi)</td><td>3.5–4.5 hours</td></tr>
-        <tr><td><a href="/distance/los-angeles-to-san-diego.html">Los Angeles → San Diego</a></td><td>193 km (120 mi)</td><td>2–3 hours</td></tr>
+        <tr><td><a href="/distance/new-york-to-boston.html">New York → Boston</a></td><td>346 km (215 mi)</td><td>3 h 45 min – 4 h 30 min</td></tr>
+        <tr><td><a href="/distance/los-angeles-to-san-diego.html">Los Angeles → San Diego</a></td><td>193 km (120 mi)</td><td>about 2 h 15 min (up to 3.5 h in traffic)</td></tr>
         <tr><td><a href="/distance/london-to-manchester.html">London → Manchester</a></td><td>335 km (208 mi)</td><td>4–4.5 hours</td></tr>
         <tr><td><a href="/distance/toronto-to-ottawa.html">Toronto → Ottawa</a></td><td>450 km (280 mi)</td><td>about 4.5 hours</td></tr>
         <tr><td><a href="/distance/sydney-to-canberra.html">Sydney → Canberra</a></td><td>280 km (174 mi)</td><td>3–3.5 hours</td></tr>
       </table></div>
       <h2>Kilometres to miles — quick conversion</h2>
-      <p>One mile equals 1.609 kilometres, so multiply kilometres by 0.621371 to get miles. For example, 100 km is 62.14 miles.</p>
+      <p>One mile equals exactly 1.609344 kilometres (about 1.609 km), so multiply kilometres by 0.621371 to get miles. For example, 100 km is 62.14 miles.</p>
       <div class="table-wrap"><table>
         <tr><th>Kilometres</th><th>Miles</th></tr>
         <tr><td>1 km</td><td>0.62 miles</td></tr>
@@ -284,6 +304,8 @@ footer a{color:#93c5fd;text-decoration:none}
       </table></div>
       <h2>How to estimate the fuel cost of a driving trip</h2>
       <p>If your car’s economy is in litres per 100 km, the fuel used is <strong>distance in km × L/100 km ÷ 100</strong>. For example, a 375 km trip at 7 L/100 km uses 375 × 7 ÷ 100 = 26.25 litres — multiply that by your local pump price per litre for the one-way cost, and double it for the return trip. Use our <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> to work it out for your car and price.</p>
+      <h2>What this calculator does not include</h2>
+      <p>The estimate uses a fixed 80 km/h planning speed, so it does not include live traffic, accidents, road closures, roadworks, weather, border checks, ferry crossings or time spent finding parking. Distances are measured between the places as the geocoder locates them, so starting from a suburb or a specific address can change the figure by several kilometres versus a city-centre to city-centre result. The route shown is the road route the router returns, which may differ from a navigation app’s live-traffic route or a toll-avoiding route, and your odometer will differ again if you detour for fuel or food. For a departure-day decision, check a live navigation app as well; use this page to plan and compare trips.</p>
       <h2>Related tools</h2>
       <p><a href="/">Main Distance Calculator</a> · <a href="/tools/travel-time-calculator.html">Travel Time Calculator</a> · <a href="/tools/fuel-cost-calculator.html">Fuel Cost Calculator</a> · <a href="/tools/halfway-point-calculator.html">Halfway Point Calculator</a></p>
     </div>
@@ -309,11 +331,11 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>Can I calculate driving distance between cities in different countries?</h4>
-      <p>Yes. The calculator supports global locations including cities and towns worldwide, so you can estimate driving distance for international city pairs as well.</p>
+      <p>Yes, where a road route exists — the calculator supports cities and towns worldwide. If no road route can be returned, for example between places separated by sea, the main calculator shows an estimated route (straight-line distance × 1.25) and labels it as a fallback, so check the route type with your result.</p>
     </div>
     <div class="faq-item">
       <h4>Does this show the shortest driving distance between two points?</h4>
-      <p>It shows the road driving distance between the two places you enter, following the road route a car would typically follow — not the straight-line distance. Live navigation apps may suggest a different route with current traffic, so treat this as a planning figure.</p>
+      <p>It shows the road driving distance for the route the OSRM router returns between the two places you enter — not the straight-line distance. Live navigation apps may suggest a different route with current traffic, tolls or closures, so treat this as a planning figure.</p>
     </div>
     <div class="faq-item">
       <h4>How do I find the driving distance between 2 places in miles by car?</h4>
@@ -325,7 +347,7 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>How far can I drive in a day?</h4>
-      <p>As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break every two hours, that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired.</p>
+      <p>As a planning guide, 8 hours of driving at the 80 km/h planning speed covers about 640 km. With a 15-minute break after every two hours (three breaks in an 8-hour driving day), that day runs to roughly 8 hours 45 minutes door to door. The UK Highway Code (Rule 91) recommends a minimum break of at least 15 minutes after every two hours of driving — split longer trips over two days rather than driving tired.</p>
     </div>
     <div class="faq-item">
       <h4>How do I calculate the fuel cost of a driving trip?</h4>
@@ -337,7 +359,7 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>How many kilometres are in a mile?</h4>
-      <p>One mile equals 1.609 kilometres. Multiply miles by 1.609 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles.</p>
+      <p>One mile equals exactly 1.609344 kilometres (about 1.609 km). Multiply miles by 1.609344 to get kilometres, and multiply kilometres by 0.621371 to get miles — for example, 100 km is 62.14 miles.</p>
     </div>
     <div class="faq-item">
       <h4>Can I use this as a highway distance calculator?</h4>
@@ -346,6 +368,14 @@ footer a{color:#93c5fd;text-decoration:none}
     <div class="faq-item">
       <h4>How do I find the mileage from one city to another?</h4>
       <p>Enter your starting city and destination city, then open the result in the main calculator with Car / Driving mode preselected — the road driving distance shown is your mileage. Switch the unit toggle to Miles to see the mileage in miles, or keep kilometres for the mileage in km.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Does the driving time include live traffic?</h4>
+      <p>No. Estimated driving time is road distance divided by a typical 80 km/h planning speed, with no live traffic, closures or roadworks. Add your rest breaks on top, and check a live navigation app on the day for current conditions.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Why is the driving distance different from my map app or odometer?</h4>
+      <p>Small differences are normal: this calculator measures between the places as located by the geocoder and follows the route its router returns, while a map app may start from your exact address, avoid tolls, or reroute for live traffic, and an odometer counts every detour you actually drive. Compare like with like — same start point, same route — before treating a difference as an error.</p>
     </div>
   </section>
 </main>
@@ -367,6 +397,11 @@ document.getElementById('calcBtn').addEventListener('click', function () {
     return;
   }
   window.location.href = '/?from=' + encodeURIComponent(from) + '&to=' + encodeURIComponent(to) + '&mode=car&unit=km';
+});
+['fromVal', 'toVal'].forEach(function (id) {
+  document.getElementById(id).addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { document.getElementById('calcBtn').click(); }
+  });
 });
 document.getElementById('swapBtn').addEventListener('click', function () {
   var f = document.getElementById('fromVal');
