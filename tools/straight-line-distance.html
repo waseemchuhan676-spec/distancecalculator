@@ -68,7 +68,7 @@ footer a{color:#93c5fd;text-decoration:none}
   "url":"https://distancecalculator-theta.vercel.app/tools/straight-line-distance.html",
   "applicationCategory":"TravelApplication",
   "description":"Calculate exact Great-Circle geodesic distance between two latitude and longitude points as the crow flies using the Haversine equation.",
-  "dateModified":"2026-12-13"
+  "dateModified":"2026-12-26"
 }
 </script>
 <script type="application/ld+json">
@@ -80,6 +80,7 @@ footer a{color:#93c5fd;text-decoration:none}
     {"@type":"Question","name":"How accurate is the Haversine formula?","acceptedAnswer":{"@type":"Answer","text":"The Haversine formula is exact for a perfect sphere. The Earth is slightly flattened at the poles, so a spherical result can differ from the more precise WGS 84 ellipsoid calculation by up to about 0.5%. For example, New York to London measures 5,570.2 km on the sphere and 5,585.2 km on the ellipsoid - a difference of about 15 km on a 5,570 km route."}},
     {"@type":"Question","name":"How much longer is driving distance than straight-line distance?","acceptedAnswer":{"@type":"Answer","text":"Typically 15% to 25% longer. Across 13 popular US routes the drive averaged 16% longer, ranging from 7% (Dallas to Houston) to 48% (Denver to Phoenix, where roads detour around the mountains). A quick rule of thumb is to multiply the straight-line distance by 1.2."}},
     {"@type":"Question","name":"How do I find the latitude and longitude of a place?","acceptedAnswer":{"@type":"Answer","text":"Right-click any point on Google Maps and the coordinates appear, or search for the place and read the coordinates from the URL. Then paste the latitude and longitude into the calculator above - or start from one of the preset routes."}},
+    {"@type":"Question","name":"How do you calculate as-the-crow-flies distance?","acceptedAnswer":{"@type":"Answer","text":"Enter the two places (or their latitude and longitude) in the calculator above and it applies the Haversine formula to the coordinates, giving the great-circle distance in kilometres, miles or nautical miles. By hand, the same formula uses each point's latitude and longitude in radians and Earth's radius of 6,371 km, as shown in the formula box on this page."}},
     {"@type":"Question","name":"Is the straight-line distance the same as the flight distance?","acceptedAnswer":{"@type":"Answer","text":"Almost, but not quite. Flights follow airways and wind patterns, so the flown distance is usually a little longer than the great-circle line. The flight time shown above is an estimate at a cruising speed of 850 km/h plus 30 minutes for climb and descent."}}
   ]
 }
@@ -106,7 +107,7 @@ footer a{color:#93c5fd;text-decoration:none}
   <section class="hero">
     <h1>Straight-Line Distance Calculator – As the Crow Flies</h1>
     <p>Calculate direct geodesic "as the crow flies" distance between any two coordinate points or major cities across the globe — this kilometer distance calculator shows the result in kilometres, miles or nautical miles.</p>
-    <p style="font-size:13px;color:#64748b">Updated 13 December 2026</p>
+    <p style="font-size:13px;color:#64748b">Updated 26 December 2026</p>
   </section>
 
   <section class="grid">
@@ -183,6 +184,7 @@ footer a{color:#93c5fd;text-decoration:none}
     <!-- Article Content -->
     <div class="card article">
       <h2>Understanding Straight-Line Geodesic Distance</h2>
+      <p>The <strong>as the crow flies distance</strong> between two places is the direct distance over the Earth's surface, ignoring every road, river and mountain in between — the path a crow would take flying in a straight line from one point to the other. This as-the-crow-flies calculator measures that direct distance between any two cities or coordinates, so you can compare it with the longer driving distance for the same trip.</p>
       <p>Because the Earth is a three-dimensional oblate spheroid, the shortest distance between any two points on its surface is an arc along a <strong>Great Circle</strong>, rather than a flat Euclidean straight line on a 2D map.</p>
 
       <div class="formula-box">
@@ -238,6 +240,8 @@ d = R ⋅ c<br>
       <p>Typically 15% to 25% longer. Across 13 popular US routes the drive averaged 16% longer, ranging from 7% (Dallas to Houston) to 48% (Denver to Phoenix, where roads detour around the mountains). A quick rule of thumb is to multiply the straight-line distance by 1.2.</p>
       <h3>How do I find the latitude and longitude of a place?</h3>
       <p>Right-click any point on Google Maps and the coordinates appear, or search for the place and read the coordinates from the URL. Then paste the latitude and longitude into the calculator above - or start from one of the preset routes.</p>
+      <h3>How do you calculate as-the-crow-flies distance?</h3>
+      <p>Enter the two places (or their latitude and longitude) in the calculator above and it applies the Haversine formula to the coordinates, giving the great-circle distance in kilometres, miles or nautical miles. By hand, the same formula uses each point's latitude and longitude in radians and Earth's radius of 6,371 km, as shown in the formula box on this page.</p>
       <h3>Is the straight-line distance the same as the flight distance?</h3>
       <p>Almost, but not quite. Flights follow airways and wind patterns, so the flown distance is usually a little longer than the great-circle line. The flight time shown above is an estimate at a cruising speed of 850 km/h plus 30 minutes for climb and descent.</p>
     </div>
