@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Travel Time Calculator – Drive Time, ETA & Breaks</title>
-<meta name="description" content="Work out how long a trip takes — enter distance and average speed to get drive time, rest breaks and arrival time (ETA). Free, no sign-up.">
+<meta name="description" content="Work out how long a trip takes — enter distance and average speed to get drive time, rest breaks and arrival time (ETA) in km or miles. Free, no sign-up.">
 <meta name="keywords" content="travel time calculator, driving time calculator, trip duration calculator, speed distance time calculator, eta calculator">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/travel-time-calculator.html">
@@ -72,7 +72,7 @@ footer a{color:#93c5fd;text-decoration:none}
   "url":"https://distancecalculator-theta.vercel.app/tools/travel-time-calculator.html",
   "applicationCategory":"TravelApplication",
   "description":"Calculate estimated travel duration, driving time, and arrival time based on journey distance and average travel speed.",
-  "dateModified":"2026-12-08"
+  "dateModified":"2026-12-26"
 }
 </script>
 <script type="application/ld+json">
@@ -126,6 +126,22 @@ footer a{color:#93c5fd;text-decoration:none}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "ETA means estimated time of arrival — the clock time you expect to reach your destination. It is your departure time plus your total travel time, including rest breaks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to drive 500 miles?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At an average of 65 mph, 500 miles takes 7 hours 42 minutes of driving; at 60 mph it takes 8 hours 20 minutes, and at 70 mph it takes 7 hours 9 minutes. Add rest breaks on top — three 15-minute breaks bring the 65 mph trip to about 8 hours 27 minutes door to door."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate my average speed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the total distance by the total time: average speed = distance ÷ time. For example, 240 miles covered in 5 hours is a 48 mph average. Include stops in the time if you want your door-to-door average."
       }
     }
   ]
@@ -205,7 +221,7 @@ footer a{color:#93c5fd;text-decoration:none}
         </div>
         <div class="eta-stat" id="resEtaWrap">
           <span>Estimated Arrival (ETA)</span>
-          <b id="resEtaFormatted">12:36 PM</b>
+          <b id="resEtaFormatted">12:37 PM</b>
         </div>
         <div class="result-stat" style="margin-top:10px">
           <span>Pure Moving Time</span>
@@ -327,6 +343,33 @@ Leave at 8:00 AM → arrive 2:30 PM
         </table>
       </div>
 
+      <h3>How Long Does It Take to Drive in Miles?</h3>
+      <p>The same moving-time answers in miles (no breaks included — add your stops on top). Times are rounded to the nearest minute.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Distance</th>
+              <th>At 55 mph</th>
+              <th>At 65 mph</th>
+              <th>At 75 mph</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>100 miles</td><td>1 hr 49 min</td><td>1 hr 32 min</td><td>1 hr 20 min</td></tr>
+            <tr><td>200 miles</td><td>3 hr 38 min</td><td>3 hr 5 min</td><td>2 hr 40 min</td></tr>
+            <tr><td>300 miles</td><td>5 hr 27 min</td><td>4 hr 37 min</td><td>4 hr</td></tr>
+            <tr><td>500 miles</td><td>9 hr 5 min</td><td>7 hr 42 min</td><td>6 hr 40 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So a 500-mile drive at a realistic 65 mph average is 7 hours 42 minutes of driving — with a 15-minute break every two hours (three breaks, 45 minutes) plan on about 8 hours 27 minutes door to door.</p>
+
+      <h3>Planning Backwards: Required Speed and Latest Departure</h3>
+      <p>The same formula works in reverse. To find the average speed you must hold, divide the distance by the moving time you have: required average speed = distance ÷ (time available − breaks). For example, covering 300 miles in 5 hours door to door with one 30-minute stop leaves 4 hours 30 minutes of driving, so you must average 300 ÷ 4.5 = about 67 mph while moving. If that number is above what the road realistically allows, leave earlier rather than planning to speed.</p>
+      <p>For your latest departure, subtract the total journey time (driving plus breaks) from the time you must arrive. Note that the calculator's ETA assumes departure and arrival are in the same time zone — if your trip crosses a time-zone boundary, adjust the arrival clock by the zone difference.</p>
+      <p><strong>Mixed-speed trips:</strong> never average the speeds themselves. Add each leg's time instead — 120 miles at 60 mph (2 hours) plus 120 miles at 40 mph (3 hours) is 240 miles in 5 hours, a 48 mph average, not 50 mph, because you spend longer at the slower speed.</p>
+
       <h2>Frequently Asked Questions</h2>
       <h3>How do you calculate travel time?</h3>
       <p>Divide the distance by your average speed to get the moving time, then add your rest breaks: total travel time = (distance ÷ speed) + breaks. Your arrival time (ETA) is your departure time plus the total travel time.</p>
@@ -341,7 +384,12 @@ Leave at 8:00 AM → arrive 2:30 PM
       <h3>What is an ETA?</h3>
       <p>ETA means estimated time of arrival — the clock time you expect to reach your destination. It is your departure time plus your total travel time, including rest breaks.</p>
 
-      <p style="font-size:13px">Last updated: 8 December 2026</p>
+      <h3>How long does it take to drive 500 miles?</h3>
+      <p>At an average of 65 mph, 500 miles takes 7 hours 42 minutes of driving; at 60 mph it takes 8 hours 20 minutes, and at 70 mph it takes 7 hours 9 minutes. Add rest breaks on top — three 15-minute breaks bring the 65 mph trip to about 8 hours 27 minutes door to door.</p>
+      <h3>How do I calculate my average speed?</h3>
+      <p>Divide the total distance by the total time: average speed = distance ÷ time. For example, 240 miles covered in 5 hours is a 48 mph average. Include stops in the time if you want your door-to-door average.</p>
+
+      <p style="font-size:13px">Last updated: 26 December 2026</p>
 
       <h3>Plan Your Route Accurately</h3>
       <p>Need accurate turnkey route measurements? Use our primary tools:</p>
