@@ -203,4 +203,14 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://distancecalculator-theta.vercel.app/blog/karachi-to-lahore-distance.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://distancecalculator-theta.vercel.app/blog/karachi-to-islamabad-distance.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
