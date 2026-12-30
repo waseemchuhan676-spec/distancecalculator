@@ -8,7 +8,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-F3Y265MHF4');</script>
 
 <title>Bike Distance &amp; Mileage Calculator – Bicycle Distance &amp; Time</title>
-<meta name="description" content="Calculate bike distance, bike mileage (km per litre) and cycling travel time between two cities, plus a quick estimator that solves distance, time or speed from the other two. Routing at a typical 16 km/h — times vary with route, terrain, and stops.">
+<meta name="description" content="Calculate bike distance, bike mileage (km per litre) and cycling travel time between two cities, plus a quick estimator that solves distance, time or speed from the other two. Road-route estimate at a typical 16 km/h — check the route before you ride.">
 <meta name="keywords" content="bike distance calculator, bicycle distance calculator, biking distance calculator, bike travel time calculator, how far by bike">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://distancecalculator-theta.vercel.app/tools/bike-distance-calculator.html">
@@ -62,8 +62,8 @@ footer a{color:#93c5fd;text-decoration:none}
   "name":"Bike Distance Calculator",
   "url":"https://distancecalculator-theta.vercel.app/tools/bike-distance-calculator.html",
   "applicationCategory":"TravelApplication",
-  "description":"Calculate bike distance and estimated cycling travel time between two cities. Cycling-friendly routing geometry at a typical cycling speed of 16 km/h — actual ride times vary with route, terrain, and stops.",
-  "dateModified":"2026-12-26"
+  "description":"Calculate bike distance and estimated cycling travel time between two cities. The estimate takes the public road route, adds a 6% allowance for cycle detours, and divides by a typical cycling speed of 16 km/h — actual ride times vary with route, terrain, and stops.",
+  "dateModified":"2026-12-30"
 }
 </script>
 <script type="application/ld+json">
@@ -76,7 +76,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "How do I calculate bike distance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Enter your starting city and destination city, then open the result in the main calculator with Bicycle mode preselected. Bike distance follows cycling-friendly routing geometry, and the estimated travel time uses a typical cycling speed of 16 km/h."
+        "text": "Enter your starting city and destination city, then open the result in the main calculator with Bicycle mode preselected. The bike distance is the public road route between the two places plus a 6% allowance for cycle detours, and the estimated travel time divides that distance by a typical cycling speed of 16 km/h."
       }
     },
     {
@@ -92,7 +92,7 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "Is bike distance the same as driving distance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not necessarily. Bike distance follows cycling-friendly routing geometry, while a car route may take a different road, so the two figures can differ for the same pair of cities. Use Bicycle mode for cycling trips and Car / Driving mode for road journeys."
+        "text": "Almost — deliberately. This calculator takes the same public road route a car would use and adds 6% for the detours and paths a cyclist often needs, so the bike figure is about 6% longer than the driving figure for the same pair of cities. It does not plan a cycle-safe route, so check the line on the map before you ride."
       }
     },
     {
@@ -149,7 +149,15 @@ footer a{color:#93c5fd;text-decoration:none}
       "name": "How do I allow for stops and hills?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing, and plan the ride for about 80% of the time you have so a delay does not make you late."
+        "text": "Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. Climbing slows you further: at a typical recreational climbing rate of 400–700 metres of ascent per hour, every 100 metres of climbing adds roughly 9–15 minutes. Plan the ride for about 80% of the time you have so a delay does not make you late."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator plan a cycle-safe route?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It estimates distance from the public road route plus 6%, so it does not check cycle lanes, road surface, elevation, or whether cycling is allowed on every road it follows — a motorway section, for example, may not be legal or safe to ride. Use it for distance and time planning, then check the actual route on a cycling map before you set off. If live routing is unavailable, the fallback estimate is the straight-line distance multiplied by 1.30, which is rougher still."
       }
     }
   ]
@@ -189,14 +197,15 @@ footer a{color:#93c5fd;text-decoration:none}
         <button class="btn btn-primary" id="calcBtn" type="button">Calculate Bike Distance</button>
         <button class="btn btn-secondary" id="swapBtn" type="button">⇄ Swap</button>
       </div>
-      <p class="note" id="statusMsg">Enter two cities and calculate. The result opens in the main calculator with Bicycle mode preselected.</p>
+      <p class="note" id="statusMsg">Enter two cities and calculate — add the country (for example "Lahore, Pakistan") so the right place is matched. The result opens in the main calculator with Bicycle mode preselected.</p>
       <p class="note"><a href="/?mode=bicycle">Open the main calculator with Bicycle mode (no cities yet) →</a></p>
     </div>
 
     <div class="card article">
       <h2>How bike distance between cities is calculated</h2>
-      <p>Bike distance follows cycling-friendly routing geometry — the path a cyclist would typically follow between the two places. Estimated travel time uses a typical cycling speed of 16 km/h.</p>
-      <p><strong>Honest note:</strong> actual ride times vary with route, terrain, fitness, and stops, so this is a planning estimate, not an exact schedule.</p>
+      <p>The main calculator routes the trip along the public road network (OpenStreetMap routing via OSRM) and adds a <strong>6% allowance</strong> for the detours, side roads and paths a cyclist often needs compared with the direct driving line. Estimated travel time is that distance divided by a typical cycling speed of <strong>16 km/h</strong>. If live routing is unavailable, the fallback is rougher: the straight-line distance between the two places multiplied by 1.30.</p>
+      <p><strong>Honest limits:</strong> this estimates distance and time — it does not plan a cycle-safe route. It does not check cycle lanes, road surface, elevation, or whether cycling is allowed on every road the route follows, and a motorway section may not be legal or safe to ride. Check the line on the map, and confirm the roads with a cycling map, before you set off. Actual ride times also vary with route, terrain, fitness, wind and stops, so treat the result as a planning estimate, not an exact schedule.</p>
+      <p>For a long trip the time shown is <em>pedalling</em> time, not days: divide it by the hours you realistically ride each day. For example, a 320 km ride at 16 km/h is 20 hours of pedalling — four days at five riding hours a day, before stops.</p>
       <h2>How far can you bike in an hour?</h2>
       <p>In one hour you cover your average speed, so the answer depends on the rider and the bike. On mostly flat terrain, these are realistic planning figures:</p>
       <table>
@@ -206,7 +215,7 @@ footer a{color:#93c5fd;text-decoration:none}
         <tr><td>Trained road cyclist</td><td>25–28 km/h</td><td>25–28 km</td></tr>
         <tr><td>E-bike with assistance</td><td>20–25 km/h</td><td>20–25 km</td></tr>
       </table>
-      <p>Our city-to-city time estimate uses 16 km/h, which sits inside the relaxed range — a deliberately cautious planning figure. Hills, wind, traffic lights and stops all lower your real average.</p>
+      <p>These are planning ranges, not measured norms for every rider. Our city-to-city time estimate uses 16 km/h, which sits inside the relaxed range — a deliberately cautious planning figure: in one GPS study of Dutch commuters (Twisk et al., 2021), conventional bicycles averaged 17.8 km/h in town including stops, and pedelecs 20.1 km/h. Hills, wind, traffic lights and stops all lower your real average, so use the average from a similar ride you have already done when you have one.</p>
       <h2>How long does a bike ride take?</h2>
       <p>Riding time is distance divided by average speed. These are riding times only, before stops:</p>
       <table>
@@ -217,11 +226,11 @@ footer a{color:#93c5fd;text-decoration:none}
         <tr><td>100 km</td><td>6 h 15 min</td><td>5 h</td><td>4 h</td></tr>
       </table>
       <h2>Allow for stops and hills</h2>
-      <p>Add your expected stop minutes on top of riding time — cafe breaks, traffic lights and map checks are not in the formula. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing. A good habit is to plan the ride for about 80% of the time you have, so a delay does not make you late.</p>
+      <p>Add your expected stop minutes on top of riding time — cafe breaks, traffic lights and map checks are not in the formula. Climbing slows you further: at a typical recreational climbing rate of 400–700 metres of ascent per hour, every 100 metres of climbing adds roughly 9–15 minutes. A good habit is to plan the ride for about 80% of the time you have, so a delay does not make you late.</p>
       <h2>Bike mileage calculator: distance per litre</h2>
       <p>For a motorbike, <strong>mileage</strong> (fuel average) is simply the distance travelled divided by the fuel used:</p>
       <p><strong>Mileage (km/L) = Distance travelled (km) ÷ Fuel used (litres)</strong></p>
-      <p>Worked example: if a bike covers 300 km on 10 litres of petrol, its mileage is 300 ÷ 10 = <strong>30 km per litre</strong>. To measure your own, fill the tank, note the odometer, ride normally, then refill and divide the kilometres covered by the litres it took to refill. For a bicycle there is no fuel, so "mileage" just means distance covered — use the calculator above for the bicycling distance between two places, which follows cycling-friendly roads and paths rather than the driving route a car would take, so the bicycling distance can differ from the driving distance for the same trip.</p>
+      <p>Worked example: if a bike covers 300 km on 10 litres of petrol, its mileage is 300 ÷ 10 = <strong>30 km per litre</strong>. To measure your own, use the tank-to-tank method: fill the tank to the same level, note the odometer, ride normally, then refill to that same level and divide the kilometres covered by the litres the refill took — the first fill is not counted, only the refill measures what you burned. A small bike tank makes filling-level differences swing the result, so average over a few tanks for a steadier figure. To convert, consumption in litres per 100 km is 100 ÷ mileage, so 30 km per litre is about 3.3 L/100 km. For a bicycle there is no fuel, so "mileage" just means distance covered — use the calculator above for the bicycling distance between two places, which is estimated from the public road route plus a 6% allowance for cycle detours, so it comes out about 6% longer than the driving distance for the same trip.</p>
       <h2>Try a popular bike route</h2>
       <p class="try-links">
         <a href="/?from=Lahore%2C%20Pakistan&amp;to=Islamabad%2C%20Pakistan&amp;mode=bicycle&amp;unit=km">Lahore → Islamabad by bike</a>
@@ -254,14 +263,15 @@ footer a{color:#93c5fd;text-decoration:none}
       <button class="btn btn-primary" id="estBtn" type="button">Estimate the missing value</button>
     </div>
     <p class="result" id="estResult">Enter any two values above.</p>
-    <p class="note">A planning estimate only — real rides vary with wind, hills, surface, traffic and stops.</p>
+    <p class="note">Worked examples: 2 hours at 16 km/h covers 32.0 km (19.9 miles); 50 km at 16 km/h takes 3 h 08 min of riding. To solve for speed, clear the pre-filled speed box first, then enter distance and time. Times are rounded to the nearest minute and miles use the exact conversion (1 mile = 1.609344 km).</p>
+    <p class="note">A planning estimate only — real rides vary with wind, hills, surface, traffic and stops. The time you enter decides what the answer means: enter moving time for a moving average, or total elapsed time (stops included) for a door-to-door average, which will come out slower.</p>
   </section>
 
   <section class="article">
     <h2>Frequently Asked Questions</h2>
     <div class="faq-item">
       <h4>How do I calculate bike distance?</h4>
-      <p>Enter your starting city and destination city, then open the result in the main calculator with Bicycle mode preselected. Bike distance follows cycling-friendly routing geometry, and the estimated travel time uses a typical cycling speed of 16 km/h.</p>
+      <p>Enter your starting city and destination city, then open the result in the main calculator with Bicycle mode preselected. The bike distance is the public road route between the two places plus a 6% allowance for cycle detours, and the estimated travel time divides that distance by a typical cycling speed of 16 km/h.</p>
     </div>
     <div class="faq-item">
       <h4>Is the bike travel time exact?</h4>
@@ -269,7 +279,7 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>Is bike distance the same as driving distance?</h4>
-      <p>Not necessarily. Bike distance follows cycling-friendly routing geometry, while a car route may take a different road, so the two figures can differ for the same pair of cities. Use Bicycle mode for cycling trips and Car / Driving mode for road journeys.</p>
+      <p>Almost — deliberately. This calculator takes the same public road route a car would use and adds 6% for the detours and paths a cyclist often needs, so the bike figure is about 6% longer than the driving figure for the same pair of cities. It does not plan a cycle-safe route, so check the line on the map before you ride.</p>
     </div>
     <div class="faq-item">
       <h4>Can I calculate bike distance between cities in different countries?</h4>
@@ -297,7 +307,11 @@ footer a{color:#93c5fd;text-decoration:none}
     </div>
     <div class="faq-item">
       <h4>How do I allow for stops and hills?</h4>
-      <p>Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. As a rough rule, allow about 10 extra minutes for every 100 metres of climbing, and plan the ride for about 80% of the time you have so a delay does not make you late.</p>
+      <p>Add your expected stop minutes on top of riding time — riding time is distance divided by speed, and stops are extra. Climbing slows you further: at a typical recreational climbing rate of 400–700 metres of ascent per hour, every 100 metres of climbing adds roughly 9–15 minutes. Plan the ride for about 80% of the time you have so a delay does not make you late.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Does this calculator plan a cycle-safe route?</h4>
+      <p>No. It estimates distance from the public road route plus 6%, so it does not check cycle lanes, road surface, elevation, or whether cycling is allowed on every road it follows — a motorway section, for example, may not be legal or safe to ride. Use it for distance and time planning, then check the actual route on a cycling map before you set off. If live routing is unavailable, the fallback estimate is the straight-line distance multiplied by 1.30, which is rougher still.</p>
     </div>
   </section>
 </main>
