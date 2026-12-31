@@ -433,7 +433,7 @@ footer p{margin:6px 0;text-align:center}
       "name":"Can I estimate fuel cost for a road trip?",
       "acceptedAnswer":{
         "@type":"Answer",
-        "text":"Yes. Check the 'Include fuel / trip cost' box, select your efficiency unit (km/L, L/100km, or MPG), enter your vehicle efficiency and fuel price, and choose your currency to get an instant cost and consumption estimate."
+        "text":"Yes. Check the 'Include trip fuel cost' box, select your efficiency unit (km/L, L/100km, or MPG), enter your vehicle efficiency and fuel price, and choose your currency to get an instant cost and consumption estimate."
       }
     },
     {
@@ -473,7 +473,7 @@ footer p{margin:6px 0;text-align:center}
       "name":"Can I calculate a multi-stop route (A to B via C)?",
       "acceptedAnswer":{
         "@type":"Answer",
-        "text":"Yes. Click Add stop under the destination field (up to 4 stops) to build a multi-stop route. The result shows the total distance and time plus a per-leg breakdown — distance, time, and fuel cost for each leg — and the share link keeps your stops."
+        "text":"Yes. Click “Add stop” under the destination field (up to 4 stops) to build a multi-stop route. The result shows the total distance and time plus a per-leg breakdown — distance, time, and fuel cost for each leg — and the share link keeps your stops."
       }
     },
     {
@@ -481,7 +481,7 @@ footer p{margin:6px 0;text-align:center}
       "name":"How do I calculate train travel distance?",
       "acceptedAnswer":{
         "@type":"Answer",
-        "text":"Enter your starting location and destination, select the Train mode, and click 'Calculate Distance'. Train travel distance is estimated as a rail corridor approximation using an express passenger train speed of 85 km/h. Live railway timetables are not integrated, so the result is a planning estimate, not a timetable lookup."
+        "text":"Enter your starting location and destination, select the Train mode, and click 'Calculate Distance'. Train travel distance is estimated as a rail corridor approximation — the public road route adjusted by a 0.96 factor — using an express passenger train speed of 85 km/h. Live railway timetables are not integrated, so the result is a planning estimate, not a timetable lookup."
       }
     },
     {
@@ -489,7 +489,7 @@ footer p{margin:6px 0;text-align:center}
       "name":"How do I calculate bus travel distance?",
       "acceptedAnswer":{
         "@type":"Answer",
-        "text":"Enter your starting location and destination, select the Bus mode, and click 'Calculate Distance'. Bus distance follows road routing geometry, with travel time estimated at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules."
+        "text":"Enter your starting location and destination, select the Bus mode, and click 'Calculate Distance'. Bus distance is the public road route plus a 3% allowance, with travel time estimated at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules."
       }
     },
     {
@@ -497,7 +497,7 @@ footer p{margin:6px 0;text-align:center}
       "name":"How do I calculate biking distance?",
       "acceptedAnswer":{
         "@type":"Answer",
-        "text":"Enter your starting location and destination, select the Bicycle mode, and click 'Calculate Distance'. Bike distance is estimated along cycling-friendly routing geometry at a typical cycling speed of 16 km/h. Use it for bike rides, cycling routes, and bicycle trip planning."
+        "text":"Enter your starting location and destination, select the Bicycle mode, and click 'Calculate Distance'. The bike distance is the public road route between the two places plus a 6% allowance for cycle detours, and the estimated travel time divides that distance by a typical cycling speed of 16 km/h. It does not plan a cycle-safe route, so check the actual route on a cycling map before you ride."
       }
     },
     {
@@ -537,7 +537,7 @@ footer p{margin:6px 0;text-align:center}
       "name": "What is the average distance between cities?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "There is no single average distance between cities — neighbouring cities can be a few kilometres apart, while cross-country or intercontinental city pairs are thousands of kilometres apart. Enter any two cities in the calculator to get the exact distance for that pair, in kilometres or miles."
+        "text": "There is no single average distance between cities — neighbouring cities can be a few kilometres apart, while cross-country or intercontinental city pairs are thousands of kilometres apart. Enter any two cities in the calculator to get the calculated distance for that pair, in kilometres or miles."
       }
     },
     {
@@ -546,6 +546,14 @@ footer p{margin:6px 0;text-align:center}
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Enter your starting city and destination, then click 'Calculate Distance' — the calculator shows the distance to your destination by road, straight line and flight, plus the estimated travel time and fuel cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is this distance calculator, and does it use live traffic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Road distance follows the public road route from OpenStreetMap routing (OSRM), and straight-line distance uses the haversine formula with an Earth radius of 6,371 km. Travel time is distance divided by a typical speed for the mode (for example 80 km/h driving and 16 km/h cycling) — live traffic, roadworks, and stops are not included, so treat times as planning estimates and check conditions before you travel."
       }
     }
   ]
@@ -1012,17 +1020,17 @@ footer p{margin:6px 0;text-align:center}
       </details>
       <details>
         <summary>How do I calculate train travel distance?</summary>
-        <p>Enter your starting location and destination, select the Train mode, and click 'Calculate Distance'. Train travel distance is estimated as a rail corridor approximation using an express passenger train speed of 85 km/h. Live railway timetables are not integrated, so the result is a planning estimate, not a timetable lookup.</p>
+        <p>Enter your starting location and destination, select the Train mode, and click 'Calculate Distance'. Train travel distance is estimated as a rail corridor approximation — the public road route adjusted by a 0.96 factor — using an express passenger train speed of 85 km/h. Live railway timetables are not integrated, so the result is a planning estimate, not a timetable lookup.</p>
         <p><a href="/?mode=train">Try the calculator with Train mode preselected →</a></p>
       </details>
       <details>
         <summary>How do I calculate bus travel distance?</summary>
-        <p>Enter your starting location and destination, select the Bus mode, and click 'Calculate Distance'. Bus distance follows road routing geometry, with travel time estimated at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules.</p>
+        <p>Enter your starting location and destination, select the Bus mode, and click 'Calculate Distance'. Bus distance is the public road route plus a 3% allowance, with travel time estimated at a typical bus cruising speed of 55 km/h. Actual bus journey times vary with stops, traffic, and route schedules.</p>
         <p><a href="/?mode=bus">Try the calculator with Bus mode preselected →</a></p>
       </details>
       <details>
         <summary>How do I calculate biking distance?</summary>
-        <p>Enter your starting location and destination, select the Bicycle mode, and click 'Calculate Distance'. Bike distance is estimated along cycling-friendly routing geometry at a typical cycling speed of 16 km/h. Use it for bike rides, cycling routes, and bicycle trip planning.</p>
+        <p>Enter your starting location and destination, select the Bicycle mode, and click 'Calculate Distance'. The bike distance is the public road route between the two places plus a 6% allowance for cycle detours, and the estimated travel time divides that distance by a typical cycling speed of 16 km/h. It does not plan a cycle-safe route, so check the actual route on a cycling map before you ride.</p>
         <p><a href="/?mode=bicycle">Try the calculator with Bicycle mode preselected →</a></p>
       </details>
       <details>
@@ -1042,14 +1050,18 @@ footer p{margin:6px 0;text-align:center}
         <summary>How do I calculate driving mileage between cities?</summary>
         <p>Driving mileage is the road distance you drive between two cities. Enter your starting city and destination, select the Car / Driving mode, and click 'Calculate Distance' — the road driving distance shown is your mileage. Use the KM / Miles toggle to see it in miles or kilometres, and the <a href="/tools/km-to-miles.html">kilometres-to-miles converter</a> if you need to convert a figure. For a round trip, use the One-way / Round-trip toggle to double the mileage. The same steps give you the mileage between two places anywhere in the world — in effect, a mileage calculator for any road trip.</p>
         <p><a href="/?mode=car">Try the calculator with Car mode preselected →</a></p>
+      </details>
       <details>
         <summary>What is the average distance between cities?</summary>
-        <p>There is no single average distance between cities — neighbouring cities can be a few kilometres apart, while cross-country or intercontinental city pairs are thousands of kilometres apart. Enter any two cities in the calculator to get the exact distance for that pair, in kilometres or miles.</p>
-      </details>
+        <p>There is no single average distance between cities — neighbouring cities can be a few kilometres apart, while cross-country or intercontinental city pairs are thousands of kilometres apart. Enter any two cities in the calculator to get the calculated distance for that pair, in kilometres or miles.</p>
       </details>
       <details>
         <summary>How do I find the distance from one city to another?</summary>
         <p>Enter your starting city and destination, then click 'Calculate Distance' — the calculator shows the distance to your destination by road, straight line and flight, plus the estimated travel time and fuel cost.</p>
+      </details>
+      <details>
+        <summary>How accurate is this distance calculator, and does it use live traffic?</summary>
+        <p>Road distance follows the public road route from OpenStreetMap routing (OSRM), and straight-line distance uses the haversine formula with an Earth radius of 6,371 km. Travel time is distance divided by a typical speed for the mode (for example 80 km/h driving and 16 km/h cycling) — live traffic, roadworks, and stops are not included, so treat times as planning estimates and check conditions before you travel.</p>
       </details>
     </div>
   </section>
